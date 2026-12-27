@@ -32,8 +32,8 @@ training a model on them for commercial purposes.
 **The scored exam is elsewhere.** The benchmark's own test uses other companies, which stay closed. None of them is here, so training here does not
 show a model any of them.
 
-The programs that read, score and draw them are code, and stay under Apache 2.0. So do the two files of totals, `site/first-run.json` and
-`site/forecasts.json`: they hold counts, shares and ranges over many companies, and no company's record, day or answer. Anyone may reuse them.
+The programs that read, score and draw them are code, and stay under Apache 2.0. So do the files of totals, `site/first-run.json`,
+`site/second-run.json`, `site/forecasts.json`, `data/informed-sealed.json`, `data/trained.json`, `data/trained-sealed.json` and `data/yardstick-days.json`: they hold counts, shares and ranges over many companies, and no company's record, day or answer. Anyone may reuse them.
 
 The recordings include outputs of AI models, at present Anthropic's Claude models. Their use may also be subject to the terms of the model's maker.
 

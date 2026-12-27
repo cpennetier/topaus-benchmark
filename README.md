@@ -206,6 +206,7 @@ It has a price: it rang before the problem had started in 40 cases of 1,041, the
 
 **Against the six models.** On 27 December, knowing all the results, I decided to let it read the closed companies too, once. For each model it was set to raise about as many false alarms.
 
+
 | | Named in time | The trained program | False alarms | The trained program | Difference in time (range) | What it says |
 | :-- | --: | --: | --: | --: | :-- | :-- |
 | Claude Opus 5.6 | 69 of 89 | 74 | 15 of 116 | 15 | -6 points (-13 to +7) | Cannot be told apart |
@@ -216,6 +217,8 @@ It has a price: it rang before the problem had started in 40 cases of 1,041, the
 | GPT-6 Luna | 24 of 89 | 48 | 101 of 116 | 102 | -27 points (-42 to -10) | Fewer than the trained program |
 
 **Why Astra's lead is not firm.** It rings so rarely that the program beside it hangs on a handful of false alarms. Set from another list of practice companies, the same program names 34 of the 44, and Astra cannot be told apart from it. With that other list, Opus still cannot be told apart from the program, and Sol names fewer (64 against 75, -24 to -1).
+
+*The data file `code/data/trained-sealed.json` keeps sentences that were fixed before the reading. For Astra and for Sol they claim more than this page does. This page's wording is the one to go by.*
 
 **Before the end of the problem.** The program named 99 of the 112, and Opus 92: they cannot be told apart. Nor can Astra, 47 against 45 of 56. It named more than Sol (84), Haiku and Luna. Sonnet named fewer too, 84 against 95, by its own margin of error (-20 to -1). But when the three Claude models are judged together the margin is wider, it touches zero, and the difference is no longer sure.
 
@@ -240,7 +243,7 @@ b507750f97d262bc4d4b05657aa7a46af1ca8b3967ee9e44714f187ac64d3fe7  prompts/watch.
 25493fcf8ccdc629c7929df30e08d984f1b1a2392879749181080a95976b7d1d  prompts/graded.md
 ```
 
-(The first command needs the packages of `code/pyproject.toml`.) What you cannot check is the date: the repository was private that day, so for the hour you have my word. The fingerprints of the key and of both results are printed, and will hold me to them the day they open.
+(The first command needs the packages of `code/pyproject.toml`; on macOS 27, take `scipy==1.16.3`, as in step 5 below.) What you cannot check is the date: the repository was private that day, so for the hour you have my word. The fingerprints of the key and of both results are printed, and will hold me to them the day they open.
 
 ## What is here
 
@@ -250,7 +253,7 @@ b507750f97d262bc4d4b05657aa7a46af1ca8b3967ee9e44714f187ac64d3fe7  prompts/watch.
 | `code/` | The rules (`PROTOCOL.md`), the code that runs the models, the scorer, the programs, the task package, and the source of the site with the totals of the result (`site/first-run.json`, `site/second-run.json`, `data/informed-sealed.json`, `data/trained.json`, `data/trained-sealed.json`) |
 | `kaggle-notebook/` | One short notebook: one company, what a model is given, and two simple visitors scored. No model, no Docker |
 
-**A larger set is on Kaggle:** these 44, and 986 more practice companies with their answers, at **<https://www.kaggle.com/datasets/christophepennetier/topaus-benchmark-practice-companies>**. No model has met the 986.
+**A larger set is on Kaggle:** these 44, and 986 more practice companies with their answers, at **<https://www.kaggle.com/datasets/christophepennetier/topaus-benchmark-practice-companies>**. My records show no AI model meeting the 986, and no result on them is reported.
 
 **Where the code is.** On Kaggle you have the companies and the notebook only. The code is at **<https://github.com/cpennetier/topaus-benchmark>**. The commands below start in that repository, which holds the 44 companies too.
 
@@ -258,7 +261,7 @@ b507750f97d262bc4d4b05657aa7a46af1ca8b3967ee9e44714f187ac64d3fe7  prompts/watch.
 
 Everything from here on is practice: the 44 open companies, with their answers.
 
-You need Docker running and Python 3.12 or later.
+You need Docker running and Python 3.12 or later, and Python 3.13 for steps 5 and 7.
 
 **1. Take two companies,** one with a problem and one without. Their names do not say which; I just did.
 

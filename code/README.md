@@ -226,6 +226,9 @@ are off unless asked for.
 
 `make test` runs the tests. They need no engine. Two of them read open runs that this repository does not hold, and are skipped unless `TOPAUS_BENCH_RUNS` names their folder.
 
+On a Mac, 23 tests of `tests/test_makers.py` fail when Python runs from an environment inside your home folder or a temporary one. They start small programs in a sandbox that hides those
+folders, and so hides that Python too. The benchmark is not at fault. With a Python installed elsewhere, such as Homebrew's with the packages in it, they pass. On other systems they are skipped.
+
 Licence of the code: Apache License 2.0 (`LICENSE`, `NOTICE`). The companies are data, and so is every file that holds a company's records, series
 or a model's answers about it: CC BY-NC 4.0 (`LICENSE-DATA`). For non-commercial purposes, anyone may run models on these companies, publish the
 results, and train or tune a model or an agent on them. An added permission lets anyone, a company too and for a commercial purpose too, evaluate
