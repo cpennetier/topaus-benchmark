@@ -1,0 +1,3 @@
+#!/bin/sh
+# Rebuild every number: ./reproduce --config releases/development.json
+exec env PYTHONPATH="$(dirname "$0")/src" "${PYTHON:-python3}" -m topaus_bench "$@"

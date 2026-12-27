@@ -1,0 +1,59 @@
+{
+ "what": "What the sealed run is bound to. The scorer refuses a run that differs from it. The hashes were committed in PROTOCOL.md, section 8, before any sealed company was built; the levels of the models were added later, as section 10 says.",
+ "key_sha256": "372725a80160cbb2157bc3b8c3c2ef2543b89dae72b79a1f78a37048e4db2a9a",
+ "release": "87368112d79a7b036618b71928e3db1d82d4be2824885ec6c1708a67aa04e0df",
+ "frozen_sha256": "128bc7a582ce03350c285ec161d77d306fc1a7419f44256483ecbc21d6a9ed38",
+ "engine": "614fa6ed926e0a3f3bdf2897a8e1ce9aeda817d4",
+ "engine_sha256": "02b94cd0e563a59fe6cdbf3a75fa843a8ba4ded400fde95ba33163628c51aa95",
+ "model_levels": {
+  "astra-graded": 0.9160000000000001,
+  "haiku-graded": 0.9800000000000001,
+  "helium-graded": 0.9950000000000001,
+  "luna-graded": 0.9950000000000001,
+  "opus-graded": 0.7980000000000002,
+  "sol-graded": 0.8700000000000001,
+  "sonnet-graded": 0.9800000000000001
+ },
+ "model_levels_from": {
+  "split": "rehearsal",
+  "companies": 44,
+  "quiet": 30,
+  "engine": "7ba173786603f56cf0ca632cf693fb64251373f7",
+  "results_sha256": "b6060a5e2da5eac853fcbe0de93db2b2046de84b78f2ab2c80a5fd18f0bb1148",
+  "written": "2026-12-24T08:14:56Z"
+ },
+ "second_run_levels_from": {
+  "sol-graded": {
+   "split": "rehearsal",
+   "companies": 44,
+   "quiet": 30,
+   "engine": "614fa6ed926e0a3f3bdf2897a8e1ce9aeda817d4",
+   "results_sha256": "0a3f3864444c5936d4bb99267293fbd3d137c5e8f811c983e80574a4d159f4e1",
+   "written": "2026-12-24T23:32:53Z"
+  },
+  "astra-graded": {
+   "split": "rehearsal",
+   "companies": 44,
+   "quiet": 30,
+   "engine": "614fa6ed926e0a3f3bdf2897a8e1ce9aeda817d4",
+   "results_sha256": "2ff62094f5e3ed61409c56abf778a30e490ad60d843d3288d4260686db477991",
+   "written": "2026-12-25T03:04:22Z"
+  },
+  "luna-graded": {
+   "split": "rehearsal",
+   "companies": 44,
+   "quiet": 30,
+   "engine": "614fa6ed926e0a3f3bdf2897a8e1ce9aeda817d4",
+   "results_sha256": "febc6b5acc646a7e8c28d2bfd554e88880103e2c8a2ea584267b3592ef824f5a",
+   "written": "2026-12-25T13:34:00Z"
+  },
+  "helium-graded": {
+   "split": "rehearsal",
+   "companies": 6,
+   "quiet": 3,
+   "engine": "614fa6ed926e0a3f3bdf2897a8e1ce9aeda817d4",
+   "results_sha256": "4a3b6747630c82b71967aa6dc33c48c9c3f6ac695fd7dfe7b09b6be1f53a0954",
+   "written": "2026-12-24T23:57:15Z"
+  }
+ }
+}

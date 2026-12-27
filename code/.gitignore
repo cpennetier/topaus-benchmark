@@ -1,0 +1,6 @@
+/build/
+/runs/
+/jobs/
+/harbor/
+__pycache__/
+.DS_Store

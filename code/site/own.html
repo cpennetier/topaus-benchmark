@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="{{policy}}">
+  <meta name="referrer" content="no-referrer">
+  <title>{{name}} on {{company}}</title>
+  <link rel="icon" href="data:,">
+  <style>{{style}}</style>
+</head>
+<body>
+  <a class="c-skip t-ui" href="#main">Skip to content</a>
+  <header class="c-header">
+    <p class="c-header__brand"><span class="wordmark">TOPAUS</span></p>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <section class="part" aria-labelledby="own-title">
+      <div class="page__top first">
+        <p class="t-overline">A run of your own, on one practice company</p>
+        <h1 class="t-title" id="own-title">{{name}}</h1>
+        <p class="t-lead" id="own-prompt">{{prompt}}</p>
+        <p class="t-small digest">SHA-256 of the full prompt: {{digest}}</p>
+        <p class="t-body">The company is {{company}}. {{promised}}</p>
+        <p class="t-small" id="own-ran">{{ran}}</p>
+        <p class="t-small" id="own-undrawn">{{undrawn}}</p>
+        <noscript><p class="t-body">This page draws its figures with a script, which is inside this file. Without scripts there is nothing to see.</p></noscript>
+      </div>
+      <div class="stage" id="stage-any"></div>
+    </section>
+  </main>
+
+  <footer class="c-footer">
+    <p class="t-small">Made on this computer from one run, and sent nowhere. The company and its people are invented; its data are under CC BY-NC 4.0: anyone may evaluate models on them and publish the results, and train on them for non-commercial purposes. Any other commercial use needs the author’s written permission.</p>
+  </footer>
+
+  {{stage}}
+  {{data}}
+  <script type="module">{{script}}</script>
+</body>
+</html>

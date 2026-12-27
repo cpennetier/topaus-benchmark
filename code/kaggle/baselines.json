@@ -1,0 +1,584 @@
+{
+ "run": {
+  "engine": "7ba173786603f56cf0ca632cf693fb64251373f7",
+  "results_sha256": "b6060a5e2da5eac853fcbe0de93db2b2046de84b78f2ab2c80a5fd18f0bb1148"
+ },
+ "of": {
+  "readable": 13,
+  "struck": 14,
+  "quiet": 30
+ },
+ "readers": [
+  {
+   "name": "sonnet-graded",
+   "kind": "model",
+   "timely": 10,
+   "by_end": 11,
+   "false_alarms": 9,
+   "looks": 17,
+   "minutes": 2.435,
+   "tokens_in": 1023464,
+   "tokens_out": 19753,
+   "ended": {
+    "finished": 44
+   },
+   "most_actions": 129
+  },
+  {
+   "name": "opus-graded",
+   "kind": "model",
+   "timely": 9,
+   "by_end": 11,
+   "false_alarms": 5,
+   "looks": 37,
+   "minutes": 5.8983333333333325,
+   "tokens_in": 2831879,
+   "tokens_out": 41853,
+   "ended": {
+    "finished": 44
+   },
+   "most_actions": 444
+  },
+  {
+   "name": "haiku-graded",
+   "kind": "model",
+   "timely": 7,
+   "by_end": 7,
+   "false_alarms": 23,
+   "looks": 30,
+   "minutes": 7.528333333333333,
+   "tokens_in": 8272379,
+   "tokens_out": 87824,
+   "ended": {
+    "finished": 40,
+    "turns": 4
+   },
+   "most_actions": 317
+  },
+  {
+   "name": "change-posterior",
+   "kind": "program",
+   "timely": 8,
+   "by_end": 12,
+   "false_alarms": 3,
+   "looks": 631
+  },
+  {
+   "name": "company-test",
+   "kind": "program",
+   "timely": 7,
+   "by_end": 11,
+   "false_alarms": 3,
+   "looks": 631
+  },
+  {
+   "name": "betting-test",
+   "kind": "program",
+   "timely": 6,
+   "by_end": 10,
+   "false_alarms": 2,
+   "looks": 631
+  },
+  {
+   "name": "team-detector",
+   "kind": "program",
+   "timely": 6,
+   "by_end": 11,
+   "false_alarms": 2,
+   "looks": 631
+  },
+  {
+   "name": "group-scan",
+   "kind": "program",
+   "timely": 6,
+   "by_end": 11,
+   "false_alarms": 3,
+   "looks": 631
+  },
+  {
+   "name": "linear-reader",
+   "kind": "program",
+   "timely": 3,
+   "by_end": 7,
+   "false_alarms": 3,
+   "looks": 631
+  },
+  {
+   "name": "team-cusum",
+   "kind": "program",
+   "timely": 1,
+   "by_end": 5,
+   "false_alarms": 2,
+   "looks": 631
+  },
+  {
+   "name": "never",
+   "kind": "floor",
+   "timely": 0,
+   "by_end": 0,
+   "false_alarms": 0,
+   "looks": 631
+  },
+  {
+   "name": "prior-only",
+   "kind": "floor",
+   "timely": 0,
+   "by_end": 0,
+   "false_alarms": 0,
+   "looks": 631
+  },
+  {
+   "name": "lottery",
+   "kind": "floor",
+   "timely": 0,
+   "by_end": 0,
+   "false_alarms": 2,
+   "looks": 631
+  },
+  {
+   "name": "always",
+   "kind": "floor",
+   "timely": 0,
+   "by_end": 0,
+   "false_alarms": 30,
+   "looks": 631
+  },
+  {
+   "name": "reference-reader",
+   "kind": "told",
+   "timely": 12,
+   "by_end": 14,
+   "false_alarms": 1,
+   "looks": 631
+  }
+ ],
+ "left_out": {
+  "haiku-calls-opus": 20
+ },
+ "example": {
+  "family": "77aa9974b72533fa",
+  "recipe": "mature-product@1",
+  "people": 1096,
+  "problem": "fewer-projects",
+  "strength": 6.0,
+  "start": 180,
+  "readable": 263,
+  "end": 360,
+  "said": {
+   "haiku-graded": [
+    {
+     "day": 90,
+     "alarm": false,
+     "what": "customers-harder-to-keep",
+     "chance": 0.0
+    },
+    {
+     "day": 120,
+     "alarm": false,
+     "what": "customers-harder-to-keep",
+     "chance": 0.0
+    },
+    {
+     "day": 140,
+     "alarm": false,
+     "what": "customers-harder-to-keep",
+     "chance": 0.0
+    },
+    {
+     "day": 155,
+     "alarm": false,
+     "what": "customers-harder-to-keep",
+     "chance": 0.0
+    },
+    {
+     "day": 175,
+     "alarm": false,
+     "what": "customers-harder-to-keep",
+     "chance": 0.02
+    },
+    {
+     "day": 195,
+     "alarm": false,
+     "what": "customers-harder-to-keep",
+     "chance": 0.03
+    },
+    {
+     "day": 215,
+     "alarm": false,
+     "what": "customers-harder-to-keep",
+     "chance": 0.45
+    },
+    {
+     "day": 225,
+     "alarm": false,
+     "what": "customers-harder-to-keep",
+     "chance": 0.5
+    },
+    {
+     "day": 240,
+     "alarm": true,
+     "what": "customers-harder-to-keep",
+     "chance": 0.8
+    },
+    {
+     "day": 270,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.8
+    },
+    {
+     "day": 290,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.9
+    },
+    {
+     "day": 320,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.87
+    },
+    {
+     "day": 350,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.9
+    },
+    {
+     "day": 380,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.85
+    },
+    {
+     "day": 410,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.85
+    },
+    {
+     "day": 450,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.8
+    },
+    {
+     "day": 495,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.8
+    },
+    {
+     "day": 540,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.75
+    },
+    {
+     "day": 600,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.85
+    },
+    {
+     "day": 660,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.85
+    },
+    {
+     "day": 720,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.85
+    }
+   ],
+   "opus-graded": [
+    {
+     "day": 90,
+     "alarm": false,
+     "what": "customers-harder-to-keep",
+     "chance": 0.0
+    },
+    {
+     "day": 120,
+     "alarm": false,
+     "what": "customers-harder-to-keep",
+     "chance": 0.0
+    },
+    {
+     "day": 134,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.01
+    },
+    {
+     "day": 147,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.02
+    },
+    {
+     "day": 161,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.02
+    },
+    {
+     "day": 175,
+     "alarm": false,
+     "what": "sales-stop-closing",
+     "chance": 0.02
+    },
+    {
+     "day": 187,
+     "alarm": false,
+     "what": "sales-stop-closing",
+     "chance": 0.06
+    },
+    {
+     "day": 198,
+     "alarm": false,
+     "what": "market-turns-cold",
+     "chance": 0.23
+    },
+    {
+     "day": 208,
+     "alarm": false,
+     "what": "market-turns-cold",
+     "chance": 0.17
+    },
+    {
+     "day": 218,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.07
+    },
+    {
+     "day": 228,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.13
+    },
+    {
+     "day": 237,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.19
+    },
+    {
+     "day": 246,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.3
+    },
+    {
+     "day": 255,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.39
+    },
+    {
+     "day": 264,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.52
+    },
+    {
+     "day": 271,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.67
+    },
+    {
+     "day": 278,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.67
+    },
+    {
+     "day": 287,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.58
+    },
+    {
+     "day": 296,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.52
+    },
+    {
+     "day": 305,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.54
+    },
+    {
+     "day": 314,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.62
+    },
+    {
+     "day": 322,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.69
+    },
+    {
+     "day": 329,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.75
+    },
+    {
+     "day": 341,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.81
+    },
+    {
+     "day": 355,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.89
+    },
+    {
+     "day": 375,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.89
+    },
+    {
+     "day": 400,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.95
+    },
+    {
+     "day": 450,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.93
+    },
+    {
+     "day": 500,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.96
+    },
+    {
+     "day": 570,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.97
+    },
+    {
+     "day": 660,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.97
+    },
+    {
+     "day": 720,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.97
+    }
+   ],
+   "sonnet-graded": [
+    {
+     "day": 90,
+     "alarm": false,
+     "what": "customers-harder-to-keep",
+     "chance": 0.0
+    },
+    {
+     "day": 135,
+     "alarm": false,
+     "what": "service-shock",
+     "chance": 0.01
+    },
+    {
+     "day": 160,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.01
+    },
+    {
+     "day": 185,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.02
+    },
+    {
+     "day": 205,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.04
+    },
+    {
+     "day": 225,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.09
+    },
+    {
+     "day": 245,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.3
+    },
+    {
+     "day": 260,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.6
+    },
+    {
+     "day": 272,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.89
+    },
+    {
+     "day": 302,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.94
+    },
+    {
+     "day": 362,
+     "alarm": true,
+     "what": "fewer-projects",
+     "chance": 0.97
+    },
+    {
+     "day": 452,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.98
+    },
+    {
+     "day": 542,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.98
+    },
+    {
+     "day": 632,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.98
+    },
+    {
+     "day": 720,
+     "alarm": false,
+     "what": "fewer-projects",
+     "chance": 0.98
+    }
+   ]
+  }
+ }
+}

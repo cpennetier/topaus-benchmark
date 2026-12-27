@@ -1,0 +1,23 @@
+[project]
+name = "topaus-bench"
+version = "2.0.0"
+description = "Does an investigator who watches a company through its records notice a change in time?"
+requires-python = ">=3.13"
+license = { text = "Apache-2.0 (code), CC-BY-NC-4.0 (data, see DATA-LICENCE.md)" }
+dependencies = ["numpy==2.3.5", "scipy==1.15.2", "pyarrow==22.0.0"]
+
+[project.optional-dependencies]
+test = ["pytest==9.0.1"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests", "kaggle"]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+markers = ["engine: needs a running topaus-api (set TOPAUS_API to its binary)"]

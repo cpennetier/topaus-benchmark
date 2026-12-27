@@ -1,0 +1,38 @@
+{
+ "name": "service-damage",
+ "status": "calibrated populations; of 24 comparisons held out, 10 passed, 8 missed and 6 were inconclusive",
+ "horizon": 720,
+ "visits": {"first": 90, "last": 720, "every": 1},
+ "recipes": {"series-a-product@1": null, "series-b-product@1": null, "growth-product@1": null, "growth-services@1": null, "mature-product@1": null},
+ "problems": {
+  "service-shock": {
+   "measure": "strength",
+   "doses": {
+    "3x-90d": {"size": 3.0, "days": 90},
+    "6x-90d": {"size": 6.0, "days": 90},
+    "10x-90d": {"size": 10.0, "days": 90},
+    "3x-180d": {"size": 3.0, "days": 180},
+    "6x-180d": {"size": 6.0, "days": 180},
+    "10x-180d": {"size": 10.0, "days": 180},
+    "3x-270d": {"size": 3.0, "days": 270},
+    "6x-270d": {"size": 6.0, "days": 270},
+    "10x-270d": {"size": 10.0, "days": 270}
+   },
+   "replicates": {"development": 30, "sealed": 0},
+   "max_strength": 10.0,
+   "least_person_days": 0
+  }
+ },
+ "first_start": 120,
+ "last_start": 450,
+ "faint_every": 2,
+ "false_alarm_budget": 0.1,
+ "resamples": 10000,
+ "populations": {
+  "series-a-product@1": "defc47161c9e10880489feadc8e5185d0d5e3d2582effea41683fa0007e8cb01",
+  "series-b-product@1": "61410138780ff978da7a8d384cb8aefe398768e141e3709f0d8a889e420465a5",
+  "growth-product@1": "206392f2df6d7ec9a0c2c7057f1749a51f0d20be13cc742c139b7ccab97e75be",
+  "growth-services@1": "b833629e3475b825cb8704f9f3d28674835865fc15fcaf798420f848bb8cd7a6",
+  "mature-product@1": "5003be273ce6f7c3f8d3e8c79ead03e2268292d173ea41c751be27a08c467bb5"
+ }
+}

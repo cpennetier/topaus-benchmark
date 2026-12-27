@@ -1,0 +1,35 @@
+{
+ "training": 40,
+ "per_cell": 2,
+ "forecasters": ["opus-graded", "sonnet-graded"],
+ "reader": "haiku-graded",
+ "usual": 0.9,
+ "study": {
+  "name": "anticipate",
+  "status": "calibrated populations; of 24 comparisons held out, 10 passed, 8 missed and 6 were inconclusive; development companies",
+  "question": "Can a model that reads a company's records say what a decision will change, better than the typical effect of such a decision, and does its explanation tell a reader more than its numbers?",
+  "recipes": ["series-b-product@1", "growth-product@1", "growth-services@1", "mature-product@1"],
+  "days": 720,
+  "draws": 0,
+  "first_day": 120,
+  "last_day": 360,
+  "horizons": [90, 360],
+  "decisions": {
+   "30% of building": {"among": "department", "share": 0.3, "department": "build"},
+   "30% of service": {"among": "department", "share": 0.3, "department": "serve"},
+   "30% of selling": {"among": "department", "share": 0.3, "department": "sell"},
+   "10% of the company": {"among": "company", "share": 0.1},
+   "one key person": {"among": "leads"}
+  },
+  "least_department": 10,
+  "contact_weeks": 4,
+  "sizes": [0.0, 1.0],
+  "resamples": 10000,
+  "populations": {
+   "series-b-product@1": "61410138780ff978da7a8d384cb8aefe398768e141e3709f0d8a889e420465a5",
+   "growth-product@1": "206392f2df6d7ec9a0c2c7057f1749a51f0d20be13cc742c139b7ccab97e75be",
+   "growth-services@1": "b833629e3475b825cb8704f9f3d28674835865fc15fcaf798420f848bb8cd7a6",
+   "mature-product@1": "5003be273ce6f7c3f8d3e8c79ead03e2268292d173ea41c751be27a08c467bb5"
+  }
+ }
+}

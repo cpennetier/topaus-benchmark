@@ -1,0 +1,32 @@
+{
+  "what": "Kinds of row that some run showed in struck companies and in none of its untouched ones, and that untouched companies show elsewhere. Each says how many untouched companies of the run below hold it, and what writes it. A kind that is neither in a run's own untouched companies nor here is a leak.",
+  "counted_in": {
+    "release": "dose-survey",
+    "engine": "7ba173786603f56cf0ca632cf693fb64251373f7",
+    "untouched": {
+      "growth-product@1": 360,
+      "growth-services@1": 342,
+      "mature-product@1": 348
+    }
+  },
+  "kinds": [
+    {"table": "company_log", "kind": "kind=1 a=empty b=empty figure=empty", "untouched": {"growth-product@1": 64, "growth-services@1": 52}, "why": "The board starts a raise when runway is short, or once by choice when the company grows well. A problem that costs money brings the first, and so does ordinary trading."},
+    {"table": "company_log", "kind": "kind=12 b=empty amount=empty until=empty figure=empty", "untouched": {"growth-product@1": 2, "growth-services@1": 3}, "why": "A project was asked for when no builder or no seat was free. The projects law writes it in any company that is full."},
+    {"table": "company_log", "kind": "kind=2 until=empty figure=empty", "untouched": {"growth-product@1": 5, "growth-services@1": 3}, "why": "A raise that succeeds closes as a round. The chance is drawn by the same law in both companies."},
+    {"table": "company_log", "kind": "kind=3 a=empty b=empty amount=empty until=empty figure=empty", "untouched": {"growth-product@1": 55, "growth-services@1": 38}, "why": "A raise that finds no money ends as failed. The chance is drawn by the same law in both companies."},
+    {"table": "company_log", "kind": "kind=6 a=empty b=empty amount=empty until=empty figure=empty", "untouched": {"growth-product@1": 54, "growth-services@1": 34, "mature-product@1": 54}, "why": "The board cuts when runway is short and either a raise has failed or the company raises no more money. Lost customers can bring that; ordinary trading does too."},
+    {"table": "decisions", "kind": "source=1 actor=empty act=0 function=empty decision_group=empty outcome=0", "untouched": {"growth-product@1": 54, "growth-services@1": 34, "mature-product@1": 54}, "why": "The board's own dismissals, one for each person of a cut. No plant issues a command."},
+    {"table": "decisions", "kind": "source=1 actor=empty act=1 function=empty outcome=1", "untouched": {"growth-product@1": 3, "mature-product@1": 2}, "why": "The board's split of a team that the engine refused: the new team. No plant issues a command."},
+    {"table": "decisions", "kind": "source=1 actor=empty act=2 function=empty outcome=1", "untouched": {"growth-product@1": 3, "mature-product@1": 2}, "why": "The board's split of a team that the engine refused: the moves into it. No plant issues a command."},
+    {"table": "ledger", "kind": "posting=23", "untouched": {"growth-product@1": 5, "growth-services@1": 3}, "why": "The money of a round that closed."},
+    {"table": "ledger", "kind": "posting=63", "untouched": {"growth-product@1": 78, "growth-services@1": 57, "mature-product@1": 117}, "why": "Severance, paid to whoever is let go, in a cut or alone."},
+    {"table": "people", "kind": "change=1 function=0 band=empty until=empty serial=empty cause=3", "untouched": {"growth-product@1": 54, "growth-services@1": 34, "mature-product@1": 54}, "why": "A person of this job family who left in a cut. The plant dismisses nobody; the board's cut does."},
+    {"table": "people", "kind": "change=1 function=1 band=empty until=empty serial=empty cause=3", "untouched": {"growth-product@1": 54, "growth-services@1": 29, "mature-product@1": 28}, "why": "A person of this job family who left in a cut. The plant dismisses nobody; the board's cut does."},
+    {"table": "people", "kind": "change=1 function=2 band=empty until=empty serial=empty cause=3", "untouched": {"growth-product@1": 54, "growth-services@1": 34, "mature-product@1": 54}, "why": "A person of this job family who left in a cut. The plant dismisses nobody; the board's cut does."},
+    {"table": "people", "kind": "change=1 function=3 band=empty until=empty serial=empty cause=3", "untouched": {"growth-product@1": 54, "growth-services@1": 27, "mature-product@1": 23}, "why": "A person of this job family who left in a cut. The plant dismisses nobody; the board's cut does."},
+    {"table": "runway", "kind": "runway_days=empty", "untouched": {"growth-product@1": 169, "growth-services@1": 147, "mature-product@1": 318}, "why": "Runway is empty when the company burns no cash: cash divided by nothing. A company that earns what it spends shows it."},
+    {"table": "teams", "kind": "kind=0 status=1 lead=empty", "untouched": {"growth-product@1": 47, "growth-services@1": 12}, "why": "A live team without a lead at the last close. In the companies counted here it is seen only after a cut."},
+    {"table": "teams", "kind": "kind=1 status=1 lead=empty", "untouched": {"growth-product@1": 54, "growth-services@1": 7}, "why": "A live team without a lead at the last close. In the companies counted here it is seen only after a cut."},
+    {"table": "teams", "kind": "kind=3 status=1 lead=empty", "untouched": {"growth-product@1": 50, "growth-services@1": 5}, "why": "A live team without a lead at the last close. In the companies counted here it is seen only after a cut."}
+  ]
+}

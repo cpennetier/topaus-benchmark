@@ -1,0 +1,32 @@
+The practice companies
+Copyright 2026 Christophe Pennetier
+
+WHAT THIS NOTICE COVERS
+The open practice companies of the Topaus benchmark, wherever they are published: the 44 in the folder companies/, and the 986 in the
+folder companies-986/ of the Kaggle dataset, with the tables of their answers that lie beside them. They are for practice and for training.
+
+THE LICENCE
+Their records, instructions and answers are data. They are under the Creative Commons Attribution-NonCommercial 4.0 International
+licence (CC BY-NC 4.0). Its full text is in the file LICENSE beside this one, and at https://creativecommons.org/licenses/by-nc/4.0/
+
+It covers the data only. Each company's folder also holds copies of the scorer and the tools: every .py and .sh file, the
+Dockerfiles, docker-compose.yaml, task.toml, requirements.txt and data/observables.json. Those keep their own licence, the
+Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+WHAT YOU MAY DO
+Under that licence, for non-commercial purposes, anyone may run models on these companies, publish the results, and train or tune a
+model or an agent on them.
+
+ONE PERMISSION MORE
+On top of what CC BY-NC 4.0 allows, and without taking anything away from it, I grant this: anyone, including a company, and
+for a commercial purpose too, may run models and other programs on these companies to evaluate them, and may publish the
+results. Please name the benchmark when you do.
+
+WHAT NEEDS MY WRITTEN PERMISSION
+Any other commercial use. For example: selling these companies, including them in a paid product, or training a model on them
+for commercial purposes.
+
+THE SCORED EXAM IS ELSEWHERE
+The benchmark's own test uses other companies, which stay closed. None of them is here, so training here does not show a model any of them.
+
+Every company and every person in these records is invented.

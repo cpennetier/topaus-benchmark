@@ -1,0 +1,30 @@
+{
+ "name": "decisions",
+ "status": "calibrated populations; of 24 comparisons held out, 10 passed, 8 missed and 6 were inconclusive",
+ "question": "What does a decision the company records cost it, against the same company without the decision, and from what size on?",
+ "recipes": ["series-a-product@1", "series-b-product@1", "growth-product@1", "growth-services@1", "mature-product@1"],
+ "days": 720,
+ "draws": 300,
+ "first_day": 120,
+ "last_day": 450,
+ "horizons": [90, 180, 360],
+ "decisions": {
+  "one ordinary person": {"among": "ordinary"},
+  "one key person": {"among": "leads"},
+  "the most connected person": {"among": "connected"},
+  "10% of a department": {"among": "department", "share": 0.1},
+  "30% of a department": {"among": "department", "share": 0.3},
+  "10% of the company": {"among": "company", "share": 0.1}
+ },
+ "least_department": 10,
+ "contact_weeks": 4,
+ "sizes": [0.0, 0.005, 0.01, 0.02, 0.04, 0.08, 0.16, 0.32],
+ "resamples": 10000,
+ "populations": {
+  "series-a-product@1": "defc47161c9e10880489feadc8e5185d0d5e3d2582effea41683fa0007e8cb01",
+  "series-b-product@1": "61410138780ff978da7a8d384cb8aefe398768e141e3709f0d8a889e420465a5",
+  "growth-product@1": "206392f2df6d7ec9a0c2c7057f1749a51f0d20be13cc742c139b7ccab97e75be",
+  "growth-services@1": "b833629e3475b825cb8704f9f3d28674835865fc15fcaf798420f848bb8cd7a6",
+  "mature-product@1": "5003be273ce6f7c3f8d3e8c79ead03e2268292d173ea41c751be27a08c467bb5"
+ }
+}

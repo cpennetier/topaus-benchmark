@@ -1,0 +1,294 @@
+{
+ "engine": "614fa6ed926e0a3f3bdf2897a8e1ce9aeda817d4",
+ "result_sha256": "80b80f50bbfbbf5b75a27da904a129499030a54d5b92bd2727d7223bbbe56531",
+ "passed": false,
+ "errors_allowed": 3,
+ "companies": 131341,
+ "kinds": 9,
+ "fitted": {
+  "held": 133,
+  "of": 133,
+  "by_design": 91,
+  "contact_ranges": 18
+ },
+ "drawn": {
+  "undelivered_work_at_renewal": [
+   0.0,
+   0.2444746713154018
+  ],
+  "leavers_replaced": [
+   0.26498034586198627,
+   0.75
+  ]
+ },
+ "kept_out": [
+  {
+   "kind": "bootstrapped@1",
+   "what": "layoffs_per_100_year",
+   "observed": 0.0,
+   "low": null,
+   "high": 16.4,
+   "error": null,
+   "error_that_decides": 1.9151718983557546,
+   "verdict": "inconclusive"
+  },
+  {
+   "kind": "growth-product-ai@1",
+   "what": "founding_share",
+   "observed": 0.6857142857142857,
+   "low": 0.67,
+   "high": 0.8,
+   "error": 0.0017813862808036694,
+   "error_that_decides": 0.015181240657698058,
+   "verdict": "passed"
+  },
+  {
+   "kind": "growth-product-ai@1",
+   "what": "layoffs_per_100_year",
+   "observed": 1.4808904276324686,
+   "low": null,
+   "high": 16.4,
+   "error": 0.03513413566124273,
+   "error_that_decides": 1.9151718983557546,
+   "verdict": "passed"
+  },
+  {
+   "kind": "growth-product-ai@1",
+   "what": "promotions_per_100_year",
+   "observed": 29.09090909090909,
+   "low": 14.6,
+   "high": 22.0,
+   "error": 3.5222271645268663,
+   "error_that_decides": 0.8641629297458894,
+   "verdict": "inconclusive"
+  },
+  {
+   "kind": "growth-product-ai@1",
+   "what": "turnover_per_100_year",
+   "observed": 18.810662238382914,
+   "low": 20.2,
+   "high": 30.2,
+   "error": 0.2837637510850264,
+   "error_that_decides": 1.1677877428998504,
+   "verdict": "missed"
+  },
+  {
+   "kind": "growth-product@1",
+   "what": "hires_per_head_year",
+   "observed": 0.3957197595974039,
+   "low": 0.288,
+   "high": 0.468,
+   "error": 0.0023242447407634875,
+   "error_that_decides": 0.021020179372197315,
+   "verdict": "passed"
+  },
+  {
+   "kind": "growth-product@1",
+   "what": "layoffs_per_100_year",
+   "observed": 0.5127502744800463,
+   "low": null,
+   "high": 16.4,
+   "error": 0.0035156226152194114,
+   "error_that_decides": 1.9151718983557546,
+   "verdict": "passed"
+  },
+  {
+   "kind": "growth-services@1",
+   "what": "hires_per_head_year",
+   "observed": 0.35522263693955813,
+   "low": 0.528,
+   "high": 0.708,
+   "error": 0.0017700198305274095,
+   "error_that_decides": 0.0210201793721973,
+   "verdict": "missed"
+  },
+  {
+   "kind": "growth-services@1",
+   "what": "layoffs_per_100_year",
+   "observed": 0.925894627803855,
+   "low": null,
+   "high": 24.8,
+   "error": 0.017144884589260712,
+   "error_that_decides": 2.896113602391629,
+   "verdict": "passed"
+  },
+  {
+   "kind": "growth-services@1",
+   "what": "turnover_per_100_year",
+   "observed": 15.40164461496896,
+   "low": 20.2,
+   "high": 30.2,
+   "error": 0.09155011929244766,
+   "error_that_decides": 1.1677877428998504,
+   "verdict": "missed"
+  },
+  {
+   "kind": "mature-product@1",
+   "what": "layoffs_per_100_year",
+   "observed": 2.1198363410242904,
+   "low": null,
+   "high": 16.4,
+   "error": 0.01668605342668768,
+   "error_that_decides": 1.9151718983557546,
+   "verdict": "passed"
+  },
+  {
+   "kind": "mature-product@1",
+   "what": "promotions_per_100_year",
+   "observed": 14.093428345209817,
+   "low": 11.9,
+   "high": 17.9,
+   "error": 0.05086520894707937,
+   "error_that_decides": 0.7006726457399101,
+   "verdict": "passed"
+  },
+  {
+   "kind": "mature-product@1",
+   "what": "turnover_per_100_year",
+   "observed": 18.93541109708709,
+   "low": 10.6,
+   "high": 15.8,
+   "error": 0.07396945936585946,
+   "error_that_decides": 0.6072496263079223,
+   "verdict": "missed"
+  },
+  {
+   "kind": "seed-product@2",
+   "what": "layoffs_per_100_year",
+   "observed": 0.0,
+   "low": null,
+   "high": 16.4,
+   "error": null,
+   "error_that_decides": 1.9151718983557546,
+   "verdict": "inconclusive"
+  },
+  {
+   "kind": "series-a-product@1",
+   "what": "layoffs_per_100_year",
+   "observed": 0.0,
+   "low": null,
+   "high": 16.4,
+   "error": null,
+   "error_that_decides": 1.9151718983557546,
+   "verdict": "inconclusive"
+  },
+  {
+   "kind": "series-a-product@1",
+   "what": "series_b",
+   "observed": 0.05867566316068003,
+   "low": 0.22,
+   "high": 0.4,
+   "error": 0.003369192577271683,
+   "error_that_decides": null,
+   "verdict": "missed"
+  },
+  {
+   "kind": "series-a-research@1",
+   "what": "layoffs_per_100_year",
+   "observed": 0.0,
+   "low": null,
+   "high": 16.4,
+   "error": null,
+   "error_that_decides": 1.9151718983557546,
+   "verdict": "inconclusive"
+  },
+  {
+   "kind": "series-a-research@1",
+   "what": "shutdown",
+   "observed": 0.004762849771780115,
+   "low": 0.08,
+   "high": 0.12,
+   "error": 0.002206511019192896,
+   "error_that_decides": null,
+   "verdict": "missed"
+  },
+  {
+   "kind": "series-a-research@1",
+   "what": "turnover_per_100_year",
+   "observed": 17.3108845150581,
+   "low": 13.4,
+   "high": 20.0,
+   "error": 0.1632356996753196,
+   "error_that_decides": 0.7707399103139013,
+   "verdict": "passed"
+  },
+  {
+   "kind": "series-b-product@1",
+   "what": "hires_per_head_year",
+   "observed": 0.2731695147810902,
+   "low": 0.288,
+   "high": 0.468,
+   "error": 0.005217923591099259,
+   "error_that_decides": 0.021020179372197315,
+   "verdict": "passed"
+  },
+  {
+   "kind": "series-b-product@1",
+   "what": "layoffs_per_100_year",
+   "observed": 0.0,
+   "low": null,
+   "high": 16.4,
+   "error": null,
+   "error_that_decides": 1.9151718983557546,
+   "verdict": "inconclusive"
+  },
+  {
+   "kind": "seed-product@2",
+   "what": "customers_kept_gap",
+   "observed": 0.16133333333333333,
+   "low": -0.1,
+   "high": 0.1,
+   "error": 0.0027215764147371178,
+   "error_that_decides": 0.02335575485799701,
+   "verdict": "missed"
+  },
+  {
+   "kind": "bootstrapped@1",
+   "what": "customers_kept",
+   "observed": 1.0344454584819807,
+   "low": 0.94,
+   "high": 1.14,
+   "error": 0.00078001749121699,
+   "error_that_decides": 0.023355754857997006,
+   "verdict": "passed",
+   "with": {
+    "kind": "bootstrapped@1",
+    "what": "customers_kept",
+    "observed": 0.9164729346499728,
+    "low": 0.82,
+    "high": 1.0,
+    "error": 0.0008151396438359149,
+    "error_that_decides": 0.021020179372197315,
+    "verdict": "passed"
+   }
+  },
+  {
+   "kind": null,
+   "what": "promotion_spread",
+   "observed": null,
+   "low": null,
+   "high": null,
+   "error": null,
+   "error_that_decides": null,
+   "verdict": "missed",
+   "outside": [
+    {
+     "bucket": "declining",
+     "quartile": "q1",
+     "observed": 9.382604355150683,
+     "low": 4.9,
+     "high": 8.9,
+     "error": 0.08584653626029361
+    },
+    {
+     "bucket": "flat",
+     "quartile": "q1",
+     "observed": 10.843373493975903,
+     "low": 6.6,
+     "high": 10.6,
+     "error": 0.05237172771963049
+    }
+   ]
+  }
+ ]
+}

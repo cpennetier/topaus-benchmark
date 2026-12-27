@@ -1,0 +1,16 @@
+{
+ "name": "fragile",
+ "status": "calibrated populations; of 24 comparisons held out, 10 passed, 8 missed and 6 were inconclusive",
+ "question": "Does a shock in a company close to the edge sometimes lead to a failed raise, a cut or a closure that its twin does not have?",
+ "recipes": ["seed-product@2"],
+ "horizon": 720,
+ "runway_months": [0, 6],
+ "sound_above": 18,
+ "window": [90, 540],
+ "problems": ["delivery-shock", "service-shock"],
+ "strengths": [6.0, 10.0],
+ "duration": 180,
+ "families": 150,
+ "screened_at_most": 3000,
+ "populations": {"seed-product@2": "28d5a6fbf7f38c463681ea9bede3ec99632108e56cbabdc3b0966f1c319ad751"}
+}

@@ -1,0 +1,1187 @@
+{
+ "what": "Second sealed run of the benchmark, read once on 26 December 2026: other makers' models on the companies of the first. Totals only: nothing here is about one company.",
+ "read_at_commit": "66b8236efea34187327bb8237c48f0ecfb1c5631",
+ "results_sha256": "c5f89769dc90566522bdf2cc58b813be698da2e5c5858086c8232b06b68df591",
+ "counts": {
+  "companies_met_by_each_model": 113,
+  "struck": 56,
+  "quiet": 57,
+  "struck_and_readable": 44,
+  "note": "The companies that all three models met. Each model's own are in models.<name>.met, and its scores are over those."
+ },
+ "models": {
+  "sol-graded": {
+   "name": "GPT-6.2 Sol",
+   "primary": {
+    "own": {
+     "count": 64,
+     "of": 89,
+     "share": 0.7191011235955056,
+     "low": 0.6179775280898876,
+     "high": 0.8089887640449438
+    },
+    "against_the_program": {
+     "model": {
+      "count": 64,
+      "of": 89
+     },
+     "program": {
+      "count": 53,
+      "of": 89
+     },
+     "difference_points": 12.359550561797752,
+     "interval_95_points": [
+      0.0,
+      29.213483146067414
+     ],
+     "interval_95_three_together_points": [
+      -2.247191011235955,
+      33.70786516853933
+     ],
+     "excludes_zero": false,
+     "excludes_zero_three_together": false,
+     "program_false_alarms_same_companies": {
+      "count": 14,
+      "of": 116
+     },
+     "only_the_model": 18,
+     "only_the_program": 7
+    }
+   },
+   "second": {
+    "own": {
+     "count": 84,
+     "of": 112,
+     "share": 0.75,
+     "low": 0.6696428571428571,
+     "high": 0.8303571428571429
+    },
+    "first_named_on_the_last_day": 0,
+    "against_the_program": {
+     "model": {
+      "count": 84,
+      "of": 112
+     },
+     "program": {
+      "count": 85,
+      "of": 112
+     },
+     "difference_points": -0.8928571428571428,
+     "interval_95_points": [
+      -7.142857142857142,
+      9.821428571428571
+     ],
+     "interval_95_three_together_points": [
+      -8.928571428571429,
+      12.5
+     ],
+     "excludes_zero": false,
+     "excludes_zero_three_together": false,
+     "program_false_alarms_same_companies": {
+      "count": 14,
+      "of": 116
+     },
+     "only_the_model": 6,
+     "only_the_program": 7
+    }
+   },
+   "false_alarms": {
+    "count": 15,
+    "of": 116,
+    "share": 0.12931034482758622,
+    "low": 0.07421602317190806,
+    "high": 0.2042956887519457
+   },
+   "alarms_before_the_start": {
+    "count": 5,
+    "of": 112,
+    "share": 0.044642857142857144,
+    "low": 0.014652114872299041,
+    "high": 0.10111007355718239
+   },
+   "middle_company": {
+    "looks": 44,
+    "tokens_read": 7452860,
+    "tokens_written": 34737,
+    "minutes": 15.935
+   },
+   "episodes": 228,
+   "ended_at_the_last_day": 228,
+   "met": {
+    "companies": 228,
+    "struck": 112,
+    "quiet": 116,
+    "struck_and_readable": 89
+   },
+   "program_at_its_frozen_level_as_said": {
+    "primary": {
+     "count": 48,
+     "of": 89
+    },
+    "second": {
+     "count": 83,
+     "of": 112
+    },
+    "false_alarms": {
+     "count": 9,
+     "of": 116
+    },
+    "alarms_before_the_start": {
+     "count": 2,
+     "of": 112
+    }
+   }
+  },
+  "astra-graded": {
+   "name": "GPT-6.3 Astra",
+   "primary": {
+    "own": {
+     "count": 37,
+     "of": 44,
+     "share": 0.8409090909090909,
+     "low": 0.7272727272727273,
+     "high": 0.9318181818181818
+    },
+    "against_the_program": {
+     "model": {
+      "count": 37,
+      "of": 44
+     },
+     "program": {
+      "count": 12,
+      "of": 44
+     },
+     "difference_points": 56.81818181818182,
+     "interval_95_points": [
+      36.36363636363637,
+      75.0
+     ],
+     "interval_95_three_together_points": [
+      31.818181818181817,
+      77.27272727272727
+     ],
+     "excludes_zero": true,
+     "excludes_zero_three_together": true,
+     "program_false_alarms_same_companies": {
+      "count": 0,
+      "of": 57
+     },
+     "only_the_model": 25,
+     "only_the_program": 0
+    }
+   },
+   "second": {
+    "own": {
+     "count": 47,
+     "of": 56,
+     "share": 0.8392857142857143,
+     "low": 0.7321428571428571,
+     "high": 0.9285714285714286
+    },
+    "first_named_on_the_last_day": 0,
+    "against_the_program": {
+     "model": {
+      "count": 47,
+      "of": 56
+     },
+     "program": {
+      "count": 32,
+      "of": 56
+     },
+     "difference_points": 26.785714285714285,
+     "interval_95_points": [
+      8.928571428571429,
+      53.57142857142857
+     ],
+     "interval_95_three_together_points": [
+      5.357142857142857,
+      58.92857142857143
+     ],
+     "excludes_zero": true,
+     "excludes_zero_three_together": true,
+     "program_false_alarms_same_companies": {
+      "count": 0,
+      "of": 57
+     },
+     "only_the_model": 16,
+     "only_the_program": 1
+    }
+   },
+   "false_alarms": {
+    "count": 2,
+    "of": 57,
+    "share": 0.03508771929824561,
+    "low": 0.0042778949405317705,
+    "high": 0.12107066319620115
+   },
+   "alarms_before_the_start": {
+    "count": 1,
+    "of": 56,
+    "share": 0.017857142857142856,
+    "low": 0.00045200153052082584,
+    "high": 0.0955259026323396
+   },
+   "middle_company": {
+    "looks": 48,
+    "tokens_read": 6701829,
+    "tokens_written": 20958,
+    "minutes": 13.901666666666667
+   },
+   "episodes": 113,
+   "ended_at_the_last_day": 113,
+   "met": {
+    "companies": 113,
+    "struck": 56,
+    "quiet": 57,
+    "struck_and_readable": 44
+   },
+   "program_at_its_frozen_level_as_said": {
+    "primary": {
+     "count": 20,
+     "of": 44
+    },
+    "second": {
+     "count": 41,
+     "of": 56
+    },
+    "false_alarms": {
+     "count": 3,
+     "of": 57
+    },
+    "alarms_before_the_start": {
+     "count": 1,
+     "of": 56
+    }
+   }
+  },
+  "luna-graded": {
+   "name": "GPT-6 Luna",
+   "primary": {
+    "own": {
+     "count": 24,
+     "of": 89,
+     "share": 0.2696629213483146,
+     "low": 0.1797752808988764,
+     "high": 0.3595505617977528
+    },
+    "against_the_program": {
+     "model": {
+      "count": 24,
+      "of": 89
+     },
+     "program": {
+      "count": 58,
+      "of": 89
+     },
+     "difference_points": -38.20224719101123,
+     "interval_95_points": [
+      -50.56179775280899,
+      -24.719101123595504
+     ],
+     "interval_95_three_together_points": [
+      -52.80898876404494,
+      -22.47191011235955
+     ],
+     "excludes_zero": true,
+     "excludes_zero_three_together": true,
+     "program_false_alarms_same_companies": {
+      "count": 110,
+      "of": 116
+     },
+     "only_the_model": 4,
+     "only_the_program": 38
+    }
+   },
+   "second": {
+    "own": {
+     "count": 29,
+     "of": 112,
+     "share": 0.25892857142857145,
+     "low": 0.17857142857142858,
+     "high": 0.3392857142857143
+    },
+    "first_named_on_the_last_day": 0,
+    "against_the_program": {
+     "model": {
+      "count": 29,
+      "of": 112
+     },
+     "program": {
+      "count": 69,
+      "of": 112
+     },
+     "difference_points": -35.714285714285715,
+     "interval_95_points": [
+      -46.42857142857143,
+      -24.107142857142858
+     ],
+     "interval_95_three_together_points": [
+      -49.107142857142854,
+      -21.428571428571427
+     ],
+     "excludes_zero": true,
+     "excludes_zero_three_together": true,
+     "program_false_alarms_same_companies": {
+      "count": 110,
+      "of": 116
+     },
+     "only_the_model": 4,
+     "only_the_program": 44
+    }
+   },
+   "false_alarms": {
+    "count": 101,
+    "of": 116,
+    "share": 0.8706896551724138,
+    "low": 0.7957043112480543,
+    "high": 0.925783976828092
+   },
+   "alarms_before_the_start": {
+    "count": 60,
+    "of": 112,
+    "share": 0.5357142857142857,
+    "low": 0.4390215756819867,
+    "high": 0.6304717593080735
+   },
+   "middle_company": {
+    "looks": 43,
+    "tokens_read": 7629398,
+    "tokens_written": 30779,
+    "minutes": 13.065
+   },
+   "episodes": 228,
+   "ended_at_the_last_day": 228,
+   "met": {
+    "companies": 228,
+    "struck": 112,
+    "quiet": 116,
+    "struck_and_readable": 89
+   },
+   "program_at_its_frozen_level_as_said": {
+    "primary": {
+     "count": 48,
+     "of": 89
+    },
+    "second": {
+     "count": 83,
+     "of": 112
+    },
+    "false_alarms": {
+     "count": 9,
+     "of": 116
+    },
+    "alarms_before_the_start": {
+     "count": 2,
+     "of": 112
+    }
+   }
+  }
+ },
+ "model_against_model": [
+  {
+   "first": "sol-graded",
+   "second": "astra-graded",
+   "primary": {
+    "first": {
+     "count": 31,
+     "of": 44
+    },
+    "second": {
+     "count": 37,
+     "of": 44
+    },
+    "difference_points": -13.636363636363635,
+    "interval_95_points": [
+     -27.27272727272727,
+     0.0
+    ],
+    "excludes_zero": false
+   },
+   "false_alarms": {
+    "first": 5,
+    "second": 2,
+    "of": 57
+   },
+   "together": {
+    "low": -29.545454545454547,
+    "high": 2.272727272727273,
+    "excludes_zero": false,
+    "computed": "Fixed before the reading (PROTOCOL.md, section 10). In percentage points; the three pairs inside the second run hold together at 95% (Bonferroni)."
+   },
+   "say": "cannot be told apart",
+   "would_stand_with_all_twelve": true
+  },
+  {
+   "first": "sol-graded",
+   "second": "luna-graded",
+   "primary": {
+    "first": {
+     "count": 64,
+     "of": 89
+    },
+    "second": {
+     "count": 24,
+     "of": 89
+    },
+    "difference_points": 44.9438202247191,
+    "interval_95_points": [
+     32.58426966292135,
+     57.30337078651685
+    ],
+    "excludes_zero": true
+   },
+   "false_alarms": {
+    "first": 15,
+    "second": 101,
+    "of": 116
+   },
+   "together": {
+    "low": 30.337078651685395,
+    "high": 59.55056179775281,
+    "excludes_zero": true,
+    "computed": "Fixed before the reading (PROTOCOL.md, section 10). In percentage points; the three pairs inside the second run hold together at 95% (Bonferroni)."
+   },
+   "say": "first named more",
+   "would_stand_with_all_twelve": true
+  },
+  {
+   "first": "astra-graded",
+   "second": "luna-graded",
+   "primary": {
+    "first": {
+     "count": 37,
+     "of": 44
+    },
+    "second": {
+     "count": 9,
+     "of": 44
+    },
+    "difference_points": 63.63636363636363,
+    "interval_95_points": [
+     50.0,
+     77.27272727272727
+    ],
+    "excludes_zero": true
+   },
+   "false_alarms": {
+    "first": 2,
+    "second": 50,
+    "of": 57
+   },
+   "together": {
+    "low": 45.45454545454545,
+    "high": 79.54545454545455,
+    "excludes_zero": true,
+    "computed": "Fixed before the reading (PROTOCOL.md, section 10). In percentage points; the three pairs inside the second run hold together at 95% (Bonferroni)."
+   },
+   "say": "first named more",
+   "would_stand_with_all_twelve": true
+  }
+ ],
+ "program": {
+  "name": "Bayesian change reader",
+  "at_its_frozen_level": {
+   "primary": {
+    "count": 20,
+    "of": 44,
+    "share": 0.45454545454545453,
+    "low": 0.3181818181818182,
+    "high": 0.5909090909090909
+   },
+   "second": {
+    "count": 41,
+    "of": 56,
+    "share": 0.7321428571428571,
+    "low": 0.625,
+    "high": 0.8392857142857143
+   },
+   "false_alarms": {
+    "count": 3,
+    "of": 57,
+    "share": 0.05263157894736842
+   },
+   "alarms_before_the_start": {
+    "count": 1,
+    "of": 56,
+    "share": 0.017857142857142856
+   }
+  }
+ },
+ "sooner": {
+  "model": "sol-graded",
+  "status": "Descriptive. No interval, and no test. Which model stands first was fixed before the reading.",
+  "program_level": "its frozen level, not the one matched to the model",
+  "unit": "companies, not percentage points",
+  "counting": "both sides as said, one rule",
+  "same_companies": [
+   {
+    "named": "in time: at most 30 days after the evidence",
+    "model": 31,
+    "program": 20,
+    "of": 44,
+    "model_less_program": 11
+   },
+   {
+    "named": "before the problem ended",
+    "model": 37,
+    "program": 36,
+    "of": 44,
+    "model_less_program": 1
+   }
+  ],
+  "by_problem": [
+   {
+    "problem": "delivery-shock",
+    "name": "building work failing",
+    "model": 9,
+    "program": 6,
+    "of": 16,
+    "other_models": {
+     "astra-graded": 12,
+     "luna-graded": 3
+    }
+   },
+   {
+    "problem": "customers-harder-to-keep",
+    "name": "customers leaving",
+    "model": 9,
+    "program": 3,
+    "of": 10,
+    "other_models": {
+     "astra-graded": 10,
+     "luna-graded": 4
+    }
+   },
+   {
+    "problem": "service-shock",
+    "name": "customer work failing",
+    "model": 5,
+    "program": 3,
+    "of": 9,
+    "other_models": {
+     "astra-graded": 7,
+     "luna-graded": 0
+    }
+   },
+   {
+    "problem": "market-turns-cold",
+    "name": "a cold market",
+    "model": 6,
+    "program": 6,
+    "of": 6,
+    "other_models": {
+     "astra-graded": 6,
+     "luna-graded": 2
+    }
+   },
+   {
+    "problem": "sales-stop-closing",
+    "name": "sales not closing",
+    "model": 2,
+    "program": 2,
+    "of": 2,
+    "other_models": {
+     "astra-graded": 1,
+     "luna-graded": 0
+    }
+   },
+   {
+    "problem": "fewer-projects",
+    "name": "fewer projects",
+    "model": 0,
+    "program": 0,
+    "of": 1,
+    "other_models": {
+     "astra-graded": 1,
+     "luna-graded": 0
+    }
+   }
+  ],
+  "from": "results.json, fields timely_as_said and by_end_as_said of investigators.sol-graded.as_declared and investigators.change-posterior.at_budget, on the readable companies that all three models of the second run met"
+ },
+ "across_runs": {
+  "note": "Joins two runs. Each pair is on the companies that both met.",
+  "pairs": [
+   {
+    "first": "sol-graded",
+    "second": "opus-graded",
+    "primary": {
+     "first": {
+      "count": 64,
+      "of": 89
+     },
+     "second": {
+      "count": 69,
+      "of": 89
+     },
+     "difference_points": -5.617977528089887,
+     "interval_95_points": [
+      -13.48314606741573,
+      2.247191011235955
+     ],
+     "excludes_zero": false
+    },
+    "false_alarms": {
+     "first": 15,
+     "second": 15,
+     "of": 116
+    },
+    "together": {
+     "low": -17.97752808988764,
+     "high": 5.617977528089887,
+     "excludes_zero": false,
+     "computed": "Fixed before the reading (PROTOCOL.md, section 10). In percentage points; the nine pairs that join the two runs hold together at 95% (Bonferroni)."
+    },
+    "say": "cannot be told apart",
+    "would_stand_with_all_twelve": true
+   },
+   {
+    "first": "sol-graded",
+    "second": "sonnet-graded",
+    "primary": {
+     "first": {
+      "count": 64,
+      "of": 89
+     },
+     "second": {
+      "count": 59,
+      "of": 89
+     },
+     "difference_points": 5.617977528089887,
+     "interval_95_points": [
+      -3.3707865168539324,
+      14.606741573033707
+     ],
+     "excludes_zero": false
+    },
+    "false_alarms": {
+     "first": 15,
+     "second": 25,
+     "of": 116
+    },
+    "together": {
+     "low": -6.741573033707865,
+     "high": 17.97752808988764,
+     "excludes_zero": false,
+     "computed": "Fixed before the reading (PROTOCOL.md, section 10). In percentage points; the nine pairs that join the two runs hold together at 95% (Bonferroni)."
+    },
+    "say": "cannot be told apart",
+    "would_stand_with_all_twelve": true
+   },
+   {
+    "first": "sol-graded",
+    "second": "haiku-graded",
+    "primary": {
+     "first": {
+      "count": 64,
+      "of": 89
+     },
+     "second": {
+      "count": 25,
+      "of": 89
+     },
+     "difference_points": 43.82022471910113,
+     "interval_95_points": [
+      31.46067415730337,
+      56.17977528089888
+     ],
+     "excludes_zero": true
+    },
+    "false_alarms": {
+     "first": 15,
+     "second": 98,
+     "of": 116
+    },
+    "together": {
+     "low": 25.842696629213485,
+     "high": 60.67415730337079,
+     "excludes_zero": true,
+     "computed": "Fixed before the reading (PROTOCOL.md, section 10). In percentage points; the nine pairs that join the two runs hold together at 95% (Bonferroni)."
+    },
+    "say": "first named more",
+    "would_stand_with_all_twelve": true
+   },
+   {
+    "first": "astra-graded",
+    "second": "opus-graded",
+    "primary": {
+     "first": {
+      "count": 37,
+      "of": 44
+     },
+     "second": {
+      "count": 36,
+      "of": 44
+     },
+     "difference_points": 2.272727272727273,
+     "interval_95_points": [
+      -6.8181818181818175,
+      11.363636363636363
+     ],
+     "excludes_zero": false
+    },
+    "false_alarms": {
+     "first": 2,
+     "second": 8,
+     "of": 57
+    },
+    "together": {
+     "low": -11.363636363636363,
+     "high": 15.909090909090908,
+     "excludes_zero": false,
+     "computed": "Fixed before the reading (PROTOCOL.md, section 10). In percentage points; the nine pairs that join the two runs hold together at 95% (Bonferroni)."
+    },
+    "say": "cannot be told apart",
+    "would_stand_with_all_twelve": true
+   },
+   {
+    "first": "astra-graded",
+    "second": "sonnet-graded",
+    "primary": {
+     "first": {
+      "count": 37,
+      "of": 44
+     },
+     "second": {
+      "count": 27,
+      "of": 44
+     },
+     "difference_points": 22.727272727272727,
+     "interval_95_points": [
+      6.8181818181818175,
+      38.63636363636363
+     ],
+     "excludes_zero": true
+    },
+    "false_alarms": {
+     "first": 2,
+     "second": 9,
+     "of": 57
+    },
+    "together": {
+     "low": 2.272727272727273,
+     "high": 43.18181818181818,
+     "excludes_zero": true,
+     "computed": "Fixed before the reading (PROTOCOL.md, section 10). In percentage points; the nine pairs that join the two runs hold together at 95% (Bonferroni)."
+    },
+    "say": "first named more",
+    "would_stand_with_all_twelve": false
+   },
+   {
+    "first": "astra-graded",
+    "second": "haiku-graded",
+    "primary": {
+     "first": {
+      "count": 37,
+      "of": 44
+     },
+     "second": {
+      "count": 10,
+      "of": 44
+     },
+     "difference_points": 61.36363636363637,
+     "interval_95_points": [
+      45.45454545454545,
+      77.27272727272727
+     ],
+     "excludes_zero": true
+    },
+    "false_alarms": {
+     "first": 2,
+     "second": 45,
+     "of": 57
+    },
+    "together": {
+     "low": 38.63636363636363,
+     "high": 81.81818181818183,
+     "excludes_zero": true,
+     "computed": "Fixed before the reading (PROTOCOL.md, section 10). In percentage points; the nine pairs that join the two runs hold together at 95% (Bonferroni)."
+    },
+    "say": "first named more",
+    "would_stand_with_all_twelve": true
+   },
+   {
+    "first": "luna-graded",
+    "second": "opus-graded",
+    "primary": {
+     "first": {
+      "count": 24,
+      "of": 89
+     },
+     "second": {
+      "count": 69,
+      "of": 89
+     },
+     "difference_points": -50.56179775280899,
+     "interval_95_points": [
+      -62.92134831460674,
+      -38.20224719101123
+     ],
+     "excludes_zero": true
+    },
+    "false_alarms": {
+     "first": 101,
+     "second": 15,
+     "of": 116
+    },
+    "together": {
+     "low": -67.41573033707866,
+     "high": -33.70786516853933,
+     "excludes_zero": true,
+     "computed": "Fixed before the reading (PROTOCOL.md, section 10). In percentage points; the nine pairs that join the two runs hold together at 95% (Bonferroni)."
+    },
+    "say": "second named more",
+    "would_stand_with_all_twelve": true
+   },
+   {
+    "first": "luna-graded",
+    "second": "sonnet-graded",
+    "primary": {
+     "first": {
+      "count": 24,
+      "of": 89
+     },
+     "second": {
+      "count": 59,
+      "of": 89
+     },
+     "difference_points": -39.325842696629216,
+     "interval_95_points": [
+      -50.56179775280899,
+      -28.08988764044944
+     ],
+     "excludes_zero": true
+    },
+    "false_alarms": {
+     "first": 101,
+     "second": 25,
+     "of": 116
+    },
+    "together": {
+     "low": -55.0561797752809,
+     "high": -23.595505617977526,
+     "excludes_zero": true,
+     "computed": "Fixed before the reading (PROTOCOL.md, section 10). In percentage points; the nine pairs that join the two runs hold together at 95% (Bonferroni)."
+    },
+    "say": "second named more",
+    "would_stand_with_all_twelve": true
+   },
+   {
+    "first": "luna-graded",
+    "second": "haiku-graded",
+    "primary": {
+     "first": {
+      "count": 24,
+      "of": 89
+     },
+     "second": {
+      "count": 25,
+      "of": 89
+     },
+     "difference_points": -1.1235955056179776,
+     "interval_95_points": [
+      -12.359550561797752,
+      10.112359550561797
+     ],
+     "excludes_zero": false
+    },
+    "false_alarms": {
+     "first": 101,
+     "second": 98,
+     "of": 116
+    },
+    "together": {
+     "low": -16.853932584269664,
+     "high": 14.606741573033707,
+     "excludes_zero": false,
+     "computed": "Fixed before the reading (PROTOCOL.md, section 10). In percentage points; the nine pairs that join the two runs hold together at 95% (Bonferroni)."
+    },
+    "say": "cannot be told apart",
+    "would_stand_with_all_twelve": true
+   }
+  ]
+ },
+ "both_runs": {
+  "note": "Joins two runs, on the companies that all six models met. As said, no interval, and the order ranks nobody.",
+  "counts": {
+   "companies": 113,
+   "struck": 56,
+   "quiet": 57,
+   "struck_and_readable": 44
+  },
+  "rows": {
+   "opus-graded": {
+    "name": "Opus 5.6",
+    "primary": {
+     "count": 36,
+     "of": 44
+    },
+    "second": {
+     "count": 45,
+     "of": 56
+    },
+    "false_alarms": {
+     "count": 8,
+     "of": 57
+    },
+    "alarms_before_the_start": {
+     "count": 1,
+     "of": 56
+    },
+    "run": "first"
+   },
+   "sonnet-graded": {
+    "name": "Sonnet 5.6",
+    "primary": {
+     "count": 27,
+     "of": 44
+    },
+    "second": {
+     "count": 39,
+     "of": 56
+    },
+    "false_alarms": {
+     "count": 9,
+     "of": 57
+    },
+    "alarms_before_the_start": {
+     "count": 6,
+     "of": 56
+    },
+    "run": "first"
+   },
+   "haiku-graded": {
+    "name": "Haiku 5.5",
+    "primary": {
+     "count": 10,
+     "of": 44
+    },
+    "second": {
+     "count": 14,
+     "of": 56
+    },
+    "false_alarms": {
+     "count": 45,
+     "of": 57
+    },
+    "alarms_before_the_start": {
+     "count": 31,
+     "of": 56
+    },
+    "run": "first"
+   },
+   "sol-graded": {
+    "name": "GPT-6.2 Sol",
+    "primary": {
+     "count": 31,
+     "of": 44
+    },
+    "second": {
+     "count": 41,
+     "of": 56
+    },
+    "false_alarms": {
+     "count": 5,
+     "of": 57
+    },
+    "alarms_before_the_start": {
+     "count": 3,
+     "of": 56
+    },
+    "run": "second"
+   },
+   "astra-graded": {
+    "name": "GPT-6.3 Astra",
+    "primary": {
+     "count": 37,
+     "of": 44
+    },
+    "second": {
+     "count": 47,
+     "of": 56
+    },
+    "false_alarms": {
+     "count": 2,
+     "of": 57
+    },
+    "alarms_before_the_start": {
+     "count": 1,
+     "of": 56
+    },
+    "run": "second"
+   },
+   "luna-graded": {
+    "name": "GPT-6 Luna",
+    "primary": {
+     "count": 9,
+     "of": 44
+    },
+    "second": {
+     "count": 12,
+     "of": 56
+    },
+    "false_alarms": {
+     "count": 50,
+     "of": 57
+    },
+    "alarms_before_the_start": {
+     "count": 34,
+     "of": 56
+    },
+    "run": "second"
+   },
+   "change-posterior": {
+    "name": "Bayesian change reader",
+    "primary": {
+     "count": 20,
+     "of": 44
+    },
+    "second": {
+     "count": 41,
+     "of": 56
+    },
+    "false_alarms": {
+     "count": 3,
+     "of": 57
+    },
+    "alarms_before_the_start": {
+     "count": 1,
+     "of": 56
+    },
+    "run": "both"
+   }
+  }
+ },
+ "first_look": {
+  "note": "A first look at a model that met few companies: in no comparison, and no verdict.",
+  "model": "helium-graded",
+  "best_program_there": "company-test",
+  "counts": {
+   "companies": 40,
+   "struck": 20,
+   "quiet": 20,
+   "struck_and_readable": 13
+  },
+  "rows": {
+   "helium-graded": {
+    "name": "Gemini Helium",
+    "primary": {
+     "count": 10,
+     "of": 13,
+     "low": 0.46186846076595905,
+     "high": 0.9496189265088485
+    },
+    "second": {
+     "count": 13,
+     "of": 20,
+     "low": 0.4078114654671719,
+     "high": 0.8460907952154588
+    },
+    "false_alarms": {
+     "count": 11,
+     "of": 20,
+     "low": 0.3152781330405485,
+     "high": 0.7694221032240758
+    },
+    "alarms_before_the_start": {
+     "count": 3,
+     "of": 20,
+     "low": 0.032070937185463715,
+     "high": 0.37892682654531396
+    }
+   },
+   "company-test": {
+    "name": "Whole-company test",
+    "primary": {
+     "count": 7,
+     "of": 13,
+     "low": 0.25134548227030357,
+     "high": 0.807767558198712
+    },
+    "second": {
+     "count": 9,
+     "of": 20,
+     "low": 0.23057789677592416,
+     "high": 0.6847218669594515
+    },
+    "false_alarms": {
+     "count": 3,
+     "of": 20,
+     "low": 0.032070937185463715,
+     "high": 0.37892682654531396
+    },
+    "alarms_before_the_start": {
+     "count": 1,
+     "of": 20,
+     "low": 0.0012650894979498047,
+     "high": 0.24873276277202777
+    }
+   },
+   "change-posterior": {
+    "name": "Bayesian change reader",
+    "primary": {
+     "count": 4,
+     "of": 13,
+     "low": 0.09092039457209661,
+     "high": 0.6142616617507044
+    },
+    "second": {
+     "count": 13,
+     "of": 20,
+     "low": 0.4078114654671719,
+     "high": 0.8460907952154588
+    },
+    "false_alarms": {
+     "count": 0,
+     "of": 20,
+     "low": 0.0,
+     "high": 0.16843347098308528
+    },
+    "alarms_before_the_start": {
+     "count": 0,
+     "of": 20,
+     "low": 0.0,
+     "high": 0.16843347098308528
+    }
+   }
+  }
+ },
+ "episodes": {
+  "sol-graded": {
+   "kept": 228,
+   "lost": 0,
+   "companies": 0,
+   "met_again": 0,
+   "given_up": 0,
+   "waiting": 0,
+   "foreign_tool": 0
+  },
+  "astra-graded": {
+   "kept": 113,
+   "lost": 0,
+   "companies": 0,
+   "met_again": 0,
+   "given_up": 0,
+   "waiting": 0,
+   "foreign_tool": 0
+  },
+  "luna-graded": {
+   "kept": 228,
+   "lost": 0,
+   "companies": 0,
+   "met_again": 0,
+   "given_up": 0,
+   "waiting": 0,
+   "foreign_tool": 0
+  },
+  "helium-graded": {
+   "kept": 40,
+   "lost": 1,
+   "companies": 1,
+   "met_again": 1,
+   "given_up": 0,
+   "waiting": 0,
+   "foreign_tool": 0
+  }
+ }
+}

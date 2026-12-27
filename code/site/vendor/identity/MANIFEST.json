@@ -1,0 +1,25 @@
+{
+ "identity": "aquia-identity",
+ "version": "0.5.0",
+ "commit": "f3af88f5c88f035136e032e2dd0e8f1cf1ea0323",
+ "files": {
+  "specimen/fonts/LICENSE-ibm-plex-mono.txt": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+  "specimen/fonts/LICENSE-newsreader.txt": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7",
+  "specimen/fonts/LICENSE-source-sans-3.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+  "specimen/fonts/ibm-plex-mono-latin-400-normal.woff2": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
+  "specimen/fonts/ibm-plex-mono-latin-500-normal.woff2": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22",
+  "specimen/fonts/newsreader-latin-ext-wght-italic.woff2": "d8c263970d52e0b94b3d5d4250d5962fe39f8f3b6fa9ad13b406d73ff3f4b036",
+  "specimen/fonts/newsreader-latin-ext-wght-normal.woff2": "ac6fa9ed533278f4c8fd3ae44a1fc78c7df736040237ab86fc1160d020af0af2",
+  "specimen/fonts/newsreader-latin-wght-italic.woff2": "48bc8861b9b2ca9300747cad4fd6a3b4ac3028d364df00bd1b72097baa75e509",
+  "specimen/fonts/newsreader-latin-wght-normal.woff2": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757",
+  "specimen/fonts/source-sans-3-latin-ext-wght-italic.woff2": "6fe10a66ec416f77a26309b645471d032ad8175063bb605b886e9b7e57efaaa8",
+  "specimen/fonts/source-sans-3-latin-ext-wght-normal.woff2": "a85a7459bdb3cdc1136751e151a506bae653fc29ada3ca86237477df6f1b59e6",
+  "specimen/fonts/source-sans-3-latin-wght-italic.woff2": "9a15dafc2c2b2414aaa9d6c30830d9aab4361329d8495b1574633603b994b411",
+  "specimen/fonts/source-sans-3-latin-wght-normal.woff2": "7a19a7027e125257d310c6dbd78ae3a30b5ea1e3794d60b12bb28227a003bfda",
+  "system/base.css": "eec1b44b5a6595e2952f67553496d3a1ac6d377269dedc2ec504b55caad9e70f",
+  "system/components.css": "a2a06d785a70301f269960c294c7a35b9b6ced4a3c84f667d711716ffb327874",
+  "system/fonts.css": "3867a81e02c58b4c468ac5a031d62b2dbaff5516a4a5402d664faab25c001445",
+  "system/type.css": "69e01122c053f60978c88be803cf14a061e2dd4f91dd6d9dfb03be3552515ccb",
+  "tokens/tokens.css": "c97d6e1bf68930821911138de21583cf16df2ae81e2cd62b4a7cb38256f4a592"
+ }
+}

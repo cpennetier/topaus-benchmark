@@ -1,0 +1,904 @@
+{
+ "version": "topaus-observables@1",
+ "rule": "Every file and column the engine serves is listed here with its reason. One that is not listed stops the run: somebody must decide first.",
+ "never": [
+  "the plant",
+  "the draw number",
+  "the recipe's settings",
+  "private commands",
+  "the twin"
+ ],
+ "files": {
+  "people.arrow": {
+   "table": "people",
+   "permitted": true,
+   "row": "One personnel decision on its day.",
+   "why": "The HR system.",
+   "columns": {
+    "day": {
+     "permitted": true,
+     "why": "every system dates its rows"
+    },
+    "person": {
+     "permitted": true,
+     "why": "employee number"
+    },
+    "change": {
+     "permitted": true,
+     "why": "the kind of decision"
+    },
+    "team": {
+     "permitted": true,
+     "why": "the team it concerns"
+    },
+    "function": {
+     "permitted": true,
+     "why": "job family"
+    },
+    "band": {
+     "permitted": true,
+     "why": "pay band"
+    },
+    "until": {
+     "permitted": true,
+     "why": "last working day given with a notice"
+    },
+    "serial": {
+     "permitted": true,
+     "why": "requisition number of the hire"
+    },
+    "cause": {
+     "permitted": true,
+     "why": "HR records why a person left"
+    }
+   },
+   "codes": {
+    "change": {
+     "0": "notice given",
+     "1": "departed",
+     "2": "arrived",
+     "3": "promoted",
+     "4": "named lead"
+    },
+    "function": {
+     "0": "build",
+     "1": "serve",
+     "2": "manage",
+     "3": "sell"
+    },
+    "cause": {
+     "0": "not written",
+     "1": "resigned",
+     "2": "dismissed",
+     "3": "cut",
+     "4": "company wound down",
+     "5": "let go in probation",
+     "6": "let go for performance",
+     "7": "let go for budget"
+    }
+   }
+  },
+  "laws.arrow": {
+   "table": "company_log",
+   "permitted": true,
+   "row": "One company-level event on its day.",
+   "why": "The company's own log of plans, rounds, cuts, team changes and projects, and the market's public surveys.",
+   "columns": {
+    "day": {
+     "permitted": true,
+     "why": "every system dates its rows"
+    },
+    "kind": {
+     "permitted": true,
+     "why": "the kind of event"
+    },
+    "subject": {
+     "permitted": true,
+     "why": "what it concerns"
+    },
+    "a": {
+     "permitted": true,
+     "why": "first detail, by kind"
+    },
+    "b": {
+     "permitted": true,
+     "why": "second detail, by kind"
+    },
+    "amount": {
+     "permitted": true,
+     "why": "cents, or units of work for a project"
+    },
+    "until": {
+     "permitted": true,
+     "why": "the day it takes effect or is decided"
+    },
+    "figure": {
+     "permitted": true,
+     "why": "a published market indicator"
+    }
+   },
+   "codes": {
+    "kind": {
+     "0": "hire committed (subject: requisition, a: function, b: band, until: arrival)",
+     "1": "raise started (amount: cents asked, until: decision day)",
+     "2": "round closed (a: stage, b: 1 when at a lower price, amount: cents)",
+     "3": "raise failed",
+     "4": "loan drawn (amount: cents)",
+     "5": "plan set (subject: heads, a: stance, b: thousandths of a hire a day)",
+     "6": "cut decided (subject: people)",
+     "7": "team split (subject: team, a: new lead, b: people moved)",
+     "8": "project arrived (subject: project, a: seats, amount: units of work, until: opening day)",
+     "9": "market indicator (figure)",
+     "10": "pay survey (subject: band, amount: cents a year)",
+     "11": "team retired (subject: team)",
+     "12": "project request not opened (a: 0 no builder, 1 no seat)"
+    }
+   }
+  },
+  "commands.arrow": {
+   "table": "decisions",
+   "permitted": true,
+   "row": "One management decision and its outcome.",
+   "why": "The record of decisions taken by the board and managers.",
+   "columns": {
+    "index": {
+     "permitted": false,
+     "why": "the engine's place for a command; its high bit marks which mechanism issued it"
+    },
+    "submitted_day": {
+     "permitted": true,
+     "why": "day decided"
+    },
+    "effect_day": {
+     "permitted": true,
+     "why": "day it was to take effect"
+    },
+    "outcome_day": {
+     "permitted": true,
+     "why": "day it was applied or refused"
+    },
+    "source": {
+     "permitted": true,
+     "why": "who decided"
+    },
+    "actor": {
+     "permitted": true,
+     "why": "the person, when one is named"
+    },
+    "act": {
+     "permitted": true,
+     "why": "the kind of decision"
+    },
+    "target": {
+     "permitted": true,
+     "why": "what it concerns, by act"
+    },
+    "arg0": {
+     "permitted": true,
+     "why": "first detail, by act"
+    },
+    "arg1": {
+     "permitted": true,
+     "why": "second detail, by act; empty for a hire"
+    },
+    "arg2": {
+     "permitted": true,
+     "why": "third detail, by act"
+    },
+    "arg3": {
+     "permitted": true,
+     "why": "fourth detail, by act"
+    },
+    "function": {
+     "permitted": true,
+     "why": "a hire's job family"
+    },
+    "group": {
+     "permitted": true,
+     "why": "decisions taken together",
+     "as": "decision_group"
+    },
+    "outcome": {
+     "permitted": true,
+     "why": "applied or refused"
+    },
+    "reason": {
+     "permitted": false,
+     "why": "the engine's own refusal sentence, which can name a setting"
+    }
+   },
+   "codes": {
+    "source": {
+     "0": "outside request",
+     "1": "board",
+     "2": "manager",
+     "3": "agent"
+    },
+    "outcome": {
+     "0": "applied",
+     "1": "refused"
+    },
+    "act": {
+     "0": "dismiss (target: person)",
+     "1": "form team (target: model team, arg0: lead)",
+     "2": "transfer (target: person, arg0: new team, 65535 when none is named)",
+     "3": "name lead (target: team, arg0: person)",
+     "4": "hire (target: team, arg0: skill, arg2 and arg3: yearly pay in cents, high and low words)",
+     "5": "retain (target: person)",
+     "6": "promote (target: person, arg0: band)",
+     "7": "change pay (target: person, arg0 and arg1: yearly pay in cents, high and low words)",
+     "8": "hand over (target: customer, arg0: from, arg1: to, arg2: days)",
+     "9": "set customer request (target: customer, arg0: units a day)",
+     "10": "staff (target: person, arg0: project, arg1: share of 65535)",
+     "11": "queue order (target: team)",
+     "12": "plan (arg0: heads, arg1: stance, arg2: thousandths of a hire a day)",
+     "13": "freeze hiring (arg0: days)",
+     "14": "cost line",
+     "18": "cancel hire",
+     "19": "raise",
+     "20": "borrow",
+     "21": "cut (arg0: people)"
+    }
+   }
+  },
+  "events.arrow": {
+   "table": "operations_events",
+   "permitted": true,
+   "row": "One operations event on its day.",
+   "why": "Escalations and renewal decisions, as the operations and customer systems hold them.",
+   "columns": {
+    "day": {
+     "permitted": true,
+     "why": "every system dates its rows"
+    },
+    "kind": {
+     "permitted": true,
+     "why": "the kind of event"
+    },
+    "entity": {
+     "permitted": true,
+     "why": "the queue or customer"
+    },
+    "order": {
+     "permitted": false,
+     "why": "the engine's global sequence number; no company keeps it"
+    },
+    "arg": {
+     "permitted": true,
+     "why": "detail, by kind"
+    }
+   },
+   "codes": {
+    "kind": {
+     "1": "escalation to a manager (entity: queue; manager = arg & 65535; trigger = (arg >> 16) & 255, 0 backlog, 1 failed work)",
+     "2": "renewal decided (entity: customer, arg: 1 renewed, 0 lost)"
+    }
+   }
+  },
+  "counts.arrow": {
+   "table": "activity",
+   "permitted": true,
+   "row": "One owner's activity on one day.",
+   "why": "Message counts from the communication system and task counts from the work tracker.",
+   "columns": {
+    "day": {
+     "permitted": true,
+     "why": "every system dates its rows"
+    },
+    "what": {
+     "permitted": true,
+     "why": "talk or work"
+    },
+    "owner": {
+     "permitted": true,
+     "why": "what kind of owner"
+    },
+    "entity": {
+     "permitted": true,
+     "why": "the owner's number"
+    },
+    "kind": {
+     "permitted": true,
+     "why": "for talk, its kind"
+    },
+    "count": {
+     "permitted": true,
+     "why": "conversations, or tasks done",
+     "as": "n"
+    },
+    "outside": {
+     "permitted": true,
+     "why": "conversations outside working hours"
+    },
+    "across_inside": {
+     "permitted": true,
+     "why": "conversations across teams, in hours"
+    },
+    "across_outside": {
+     "permitted": true,
+     "why": "conversations across teams, out of hours"
+    },
+    "asked": {
+     "permitted": true,
+     "why": "units of work requested"
+    },
+    "done": {
+     "permitted": true,
+     "why": "units of work done"
+    },
+    "failed": {
+     "permitted": true,
+     "why": "tasks that failed"
+    },
+    "returned": {
+     "permitted": true,
+     "why": "units returned as failed"
+    },
+    "lapsed": {
+     "permitted": true,
+     "why": "units given up or expired"
+    }
+   },
+   "codes": {
+    "what": {
+     "0": "talk",
+     "1": "work"
+    },
+    "owner": {
+     "0": "team",
+     "1": "project",
+     "2": "queue"
+    },
+    "kind": {
+     "0": "direct",
+     "1": "group",
+     "2": "meeting"
+    }
+   }
+  },
+  "hours.arrow": {
+   "table": "hours",
+   "permitted": true,
+   "row": "Minutes one team or function spent on one use on one day.",
+   "why": "The time tracker, by team and by job family, never by person.",
+   "columns": {
+    "day": {
+     "permitted": true,
+     "why": "every system dates its rows"
+    },
+    "scope": {
+     "permitted": true,
+     "why": "team or function"
+    },
+    "entity": {
+     "permitted": true,
+     "why": "the team or function"
+    },
+    "use": {
+     "permitted": true,
+     "why": "what the time went to",
+     "as": "used_for"
+    },
+    "minutes": {
+     "permitted": true,
+     "why": "minutes"
+    }
+   },
+   "codes": {
+    "scope": {
+     "0": "team",
+     "1": "function (0 build, 1 serve, 2 manage, 3 sell)"
+    },
+    "used_for": {
+     "0": "meeting",
+     "1": "handover",
+     "2": "managing",
+     "3": "review",
+     "4": "training received",
+     "5": "training given",
+     "6": "talk",
+     "7": "work",
+     "8": "free"
+    }
+   }
+  },
+  "series.arrow": {
+   "table": "headcount",
+   "permitted": true,
+   "row": "The company at one close.",
+   "why": "Counts any HR and customer system gives.",
+   "columns": {
+    "day": {
+     "permitted": true,
+     "why": "every system dates its rows"
+    },
+    "present": {
+     "permitted": true,
+     "why": "people present"
+    },
+    "teams": {
+     "permitted": true,
+     "why": "teams ever formed"
+    },
+    "customers": {
+     "permitted": true,
+     "why": "live customers"
+    }
+   },
+   "codes": {}
+  },
+  "contracts.arrow": {
+   "table": "contracts",
+   "permitted": true,
+   "row": "One change to a customer's contract.",
+   "why": "The customer system.",
+   "columns": {
+    "day": {
+     "permitted": true,
+     "why": "every system dates its rows"
+    },
+    "customer": {
+     "permitted": true,
+     "why": "customer number"
+    },
+    "change": {
+     "permitted": true,
+     "why": "the kind of change"
+    },
+    "annual_cents": {
+     "permitted": true,
+     "why": "contract value a year"
+    },
+    "ask": {
+     "permitted": true,
+     "why": "units of work a day it buys"
+    },
+    "asked": {
+     "permitted": true,
+     "why": "units requested over the ended term"
+    },
+    "delivered": {
+     "permitted": true,
+     "why": "units delivered over the ended term"
+    },
+    "failed": {
+     "permitted": true,
+     "why": "units failed over the ended term"
+    }
+   },
+   "codes": {
+    "change": {
+     "0": "signed",
+     "1": "renewed",
+     "2": "expanded",
+     "3": "lost",
+     "4": "ended with the company"
+    }
+   }
+  },
+  "entries.arrow": {
+   "table": "ledger",
+   "permitted": true,
+   "row": "One posting of the cash book.",
+   "why": "The company's own books.",
+   "columns": {
+    "day": {
+     "permitted": true,
+     "why": "every system dates its rows"
+    },
+    "posting": {
+     "permitted": true,
+     "why": "the account"
+    },
+    "scope": {
+     "permitted": true,
+     "why": "always the company"
+    },
+    "cents": {
+     "permitted": true,
+     "why": "the amount"
+    }
+   },
+   "codes": {
+    "posting": {
+     "10": "revenue collected",
+     "23": "funding round received",
+     "25": "loan received",
+     "27": "debt repaid",
+     "39": "pay",
+     "45": "overhead",
+     "51": "cost of revenue",
+     "57": "interest",
+     "63": "severance",
+     "83": "recruiting",
+     "117": "AI spending",
+     "118": "AI spending reversed"
+    }
+   }
+  },
+  "economy.arrow": {
+   "table": "finances",
+   "permitted": true,
+   "row": "The company's money at one close.",
+   "why": "The company's own books.",
+   "columns": {
+    "day": {
+     "permitted": true,
+     "why": "every system dates its rows"
+    },
+    "revenue": {
+     "permitted": true,
+     "why": "revenue of the day, cents"
+    },
+    "pay": {
+     "permitted": true,
+     "why": "pay of the day, cents"
+    },
+    "cash": {
+     "permitted": true,
+     "why": "cash at the close, cents"
+    }
+   },
+   "codes": {}
+  },
+  "health.arrow": {
+   "table": "runway",
+   "permitted": true,
+   "row": "Runway at one close.",
+   "why": "Figures a finance team computes from its own books.",
+   "columns": {
+    "day": {
+     "permitted": true,
+     "why": "every system dates its rows"
+    },
+    "distress": {
+     "permitted": false,
+     "why": "a score of the engine's own laws, held by no company"
+    },
+    "runway_days": {
+     "permitted": true,
+     "why": "cash divided by burn, days"
+    },
+    "burn_cents": {
+     "permitted": true,
+     "why": "cash burned, cents"
+    }
+   },
+   "codes": {}
+  },
+  "reports.arrow": {
+   "table": "reporting_lines",
+   "permitted": true,
+   "row": "A person's manager from a day on.",
+   "why": "The HR system.",
+   "columns": {
+    "day": {
+     "permitted": true,
+     "why": "every system dates its rows"
+    },
+    "person": {
+     "permitted": true,
+     "why": "employee number"
+    },
+    "manager": {
+     "permitted": true,
+     "why": "their manager"
+    },
+    "leads": {
+     "permitted": true,
+     "why": "the team they lead"
+    }
+   },
+   "codes": {}
+  },
+  "talk-week.arrow": {
+   "table": "weekly_contacts",
+   "permitted": true,
+   "row": "How often two people were in contact in one week.",
+   "why": "Metadata of the communication and calendar systems; never content.",
+   "columns": {
+    "week": {
+     "permitted": true,
+     "why": "week number, seven days from day 0"
+    },
+    "source": {
+     "permitted": true,
+     "why": "who opened, or the lower number of a meeting pair",
+     "as": "person_a"
+    },
+    "target": {
+     "permitted": true,
+     "why": "the other person",
+     "as": "person_b"
+    },
+    "channel": {
+     "permitted": true,
+     "why": "how"
+    },
+    "count": {
+     "permitted": true,
+     "why": "contacts",
+     "as": "n"
+    }
+   },
+   "codes": {
+    "channel": {
+     "0": "conversation",
+     "1": "one-to-one meeting",
+     "2": "group meeting"
+    }
+   }
+  },
+  "projects.arrow": {
+   "table": "projects",
+   "permitted": true,
+   "row": "One project ever opened or scheduled.",
+   "why": "The project tracker.",
+   "columns": {
+    "id": {
+     "permitted": true,
+     "why": "project number",
+     "as": "project"
+    },
+    "opened": {
+     "permitted": true,
+     "why": "opening day"
+    },
+    "seats": {
+     "permitted": true,
+     "why": "people it needs"
+    },
+    "closed": {
+     "permitted": true,
+     "why": "closing day"
+    },
+    "outcome": {
+     "permitted": true,
+     "why": "done or lapsed"
+    },
+    "queue_ids": {
+     "permitted": true,
+     "why": "its work queues, as a list",
+     "as": "queues"
+    }
+   },
+   "codes": {}
+  },
+  "project_staff.arrow": {
+   "table": "project_staff",
+   "permitted": true,
+   "row": "A person on a project's roster on the day it opened or closed.",
+   "why": "An operations system knows who owns a queue and who is staffed on a project.",
+   "columns": {
+    "day": {
+     "permitted": true,
+     "why": "every system dates its rows"
+    },
+    "project": {
+     "permitted": true,
+     "why": "project number"
+    },
+    "change": {
+     "permitted": true,
+     "why": "which roster"
+    },
+    "person": {
+     "permitted": true,
+     "why": "employee number; empty when the project has nobody"
+    }
+   },
+   "codes": {
+    "change": {
+     "0": "the roster it opened with",
+     "1": "the roster it closed with"
+    }
+   }
+  },
+  "customer_teams.arrow": {
+   "table": "customer_teams",
+   "permitted": true,
+   "row": "The team that serves a customer, from a day on.",
+   "why": "The customer system.",
+   "columns": {
+    "day": {
+     "permitted": true,
+     "why": "every system dates its rows"
+    },
+    "customer": {
+     "permitted": true,
+     "why": "customer number"
+    },
+    "team": {
+     "permitted": true,
+     "why": "its team"
+    }
+   },
+   "codes": {}
+  },
+  "founder_skills.arrow": {
+   "table": "founder_skills",
+   "permitted": true,
+   "row": "A skill of a person present on day 0.",
+   "why": "The HR system's skills list, without a level.",
+   "columns": {
+    "person": {
+     "permitted": true,
+     "why": "employee number"
+    },
+    "skill": {
+     "permitted": true,
+     "why": "skill number"
+    }
+   },
+   "codes": {}
+  },
+  "queues.arrow": {
+   "table": "queues",
+   "permitted": true,
+   "row": "A work queue and its owner.",
+   "why": "An operations system knows who owns a queue and who is staffed on a project.",
+   "columns": {
+    "day": {
+     "permitted": true,
+     "why": "every system dates its rows"
+    },
+    "queue": {
+     "permitted": true,
+     "why": "queue number"
+    },
+    "owner_family": {
+     "permitted": true,
+     "why": "team or project"
+    },
+    "owner": {
+     "permitted": true,
+     "why": "the owner's number"
+    },
+    "kind": {
+     "permitted": true,
+     "why": "job family of the work"
+    }
+   },
+   "codes": {
+    "owner_family": {
+     "1": "team",
+     "2": "project"
+    },
+    "kind": {
+     "0": "build",
+     "1": "serve",
+     "2": "manage",
+     "3": "sell"
+    }
+   }
+  },
+  "roster.json": {
+   "table": "roster",
+   "permitted": true,
+   "row": "A person present at the last close.",
+   "why": "The HR system's list of today.",
+   "columns": {
+    "person": {
+     "permitted": true,
+     "why": "employee number"
+    },
+    "team": {
+     "permitted": true,
+     "why": "their team"
+    },
+    "function": {
+     "permitted": true,
+     "why": "job family"
+    },
+    "band": {
+     "permitted": true,
+     "why": "pay band"
+    },
+    "arrival": {
+     "permitted": true,
+     "why": "day they arrived; 0 for people present at the start"
+    }
+   },
+   "codes": {
+    "function": {
+     "0": "build",
+     "1": "serve",
+     "2": "manage",
+     "3": "sell"
+    }
+   }
+  },
+  "teams.json": {
+   "table": "teams",
+   "permitted": true,
+   "row": "A team at the last close.",
+   "why": "The HR system's list of today.",
+   "columns": {
+    "team": {
+     "permitted": true,
+     "why": "team number"
+    },
+    "kind": {
+     "permitted": true,
+     "why": "job family of the team"
+    },
+    "status": {
+     "permitted": true,
+     "why": "live or dissolved"
+    },
+    "lead": {
+     "permitted": true,
+     "why": "its lead"
+    },
+    "size": {
+     "permitted": true,
+     "why": "people present"
+    }
+   },
+   "codes": {
+    "status": {
+     "1": "live",
+     "2": "dissolved"
+    },
+    "kind": {
+     "0": "build",
+     "1": "serve",
+     "2": "manage",
+     "3": "sell"
+    }
+   }
+  },
+  "customers.json": {
+   "table": "customers",
+   "permitted": true,
+   "row": "A live customer at the last close.",
+   "why": "The customer system's list of today.",
+   "columns": {
+    "customer": {
+     "permitted": true,
+     "why": "customer number"
+    },
+    "team": {
+     "permitted": true,
+     "why": "the team that serves it"
+    }
+   },
+   "codes": {}
+  },
+  "renewal_windows.arrow": {
+   "table": null,
+   "permitted": false,
+   "why": "a calibration summary over fixed windows of the whole run"
+  },
+  "holder_exposure.arrow": {
+   "table": null,
+   "permitted": false,
+   "why": "a calibration summary over the whole run"
+  },
+  "customer_retention.arrow": {
+   "table": null,
+   "permitted": false,
+   "why": "a calibration summary over the whole run"
+  },
+  "ai.arrow": {
+   "table": null,
+   "permitted": false,
+   "why": "the AI switch is off in every benchmark company"
+  },
+  "working_heads.arrow": {
+   "table": null,
+   "permitted": false,
+   "why": "written only with the AI switch, which is off"
+  },
+  "review_by_team.arrow": {
+   "table": null,
+   "permitted": false,
+   "why": "written only with the AI switch, which is off"
+  },
+  "review_by_kind.arrow": {
+   "table": null,
+   "permitted": false,
+   "why": "written only with the AI switch, which is off"
+  }
+ }
+}

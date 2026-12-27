@@ -1,0 +1,19 @@
+# Harbor adds the `main` service, where the agent works. The company lives in its own container.
+services:
+  main:
+    depends_on:
+      company:
+        condition: service_healthy
+
+  company:
+    build:
+      context: ./company
+    # Named here, the company keeps its own network and so its name. Without this Harbor puts it behind the guard that
+    # holds the agent's network, where nobody can call it.
+    networks:
+      - default
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8000), 2).close()"]
+      interval: 2s
+      timeout: 5s
+      retries: 30

@@ -1,0 +1,975 @@
+/* The story page: the identity's tokens and components, plus where they stand and how a figure is painted. */
+
+.page {
+  display: grid;
+  gap: var(--space-section);
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: var(--space-7) var(--gutter) var(--space-8);
+}
+
+.page [hidden] {
+  display: none;
+}
+
+.part,
+.stage,
+.case,
+.revealed,
+.another,
+.plain,
+.lanes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.page__top > * + *,
+.c-state > * + * {
+  margin-top: var(--space-4);
+}
+
+.part > .c-opener,
+.revealed > .c-opener {
+  margin-bottom: 0;
+}
+
+.c-state__error {
+  color: var(--signal);
+}
+
+.clock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.clock > .c-range {
+  flex: 1 1 100%;
+}
+
+.ask {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: var(--border);
+}
+
+.another {
+  padding-top: var(--space-5);
+  border-top: var(--border);
+}
+
+.choose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5) var(--space-6);
+}
+
+.limits {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure);
+  margin: 0;
+  padding-left: var(--space-4);
+}
+
+.plain ul {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
+}
+
+/* A figure's strips, on one day axis */
+
+.lane__title {
+  margin: 0;
+}
+
+.record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+}
+
+.record > .lane {
+  grid-column: 1 / -1;
+}
+
+.record > p {
+  margin: 0;
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+}
+
+.row > p {
+  margin: 0;
+}
+
+.plot svg,
+.rows svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+
+:is(.plot, .rows) text {
+  stroke: var(--paper-2);
+  stroke-width: var(--space-1);
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+:is(.plot, .rows) :is(line, path) {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: var(--stroke-hair);
+}
+
+:is(.plot, .rows) .grid {
+  stroke: var(--rule);
+}
+
+:is(.plot, .rows) .axis {
+  stroke: var(--ash);
+}
+
+:is(.plot, .rows) .line {
+  stroke-width: var(--stroke-line);
+  stroke-linejoin: round;
+}
+
+:is(.plot, .rows) .line--nothing {
+  stroke: var(--ink);
+  stroke-width: var(--stroke-bold);
+}
+
+:is(.plot, .rows) .line--subject {
+  stroke: var(--data-1);
+  stroke-width: var(--stroke-bold);
+  transition: stroke var(--dur-move) var(--ease);
+}
+
+:is(.plot, .rows) .line--other {
+  stroke: var(--data-muted);
+}
+
+:is(.plot, .rows) .line--base {
+  stroke: var(--ash);
+  stroke-width: var(--stroke-hair);
+  stroke-dasharray: var(--dash-construction);
+}
+
+:is(.plot, .rows) .leader {
+  stroke: var(--rule-strong);
+}
+
+:is(.plot, .rows) .window {
+  stroke: var(--ash);
+  stroke-width: var(--stroke-bold);
+}
+
+.plot .dot,
+.rows .dot {
+  stroke: var(--paper-2);
+  stroke-width: var(--stroke-hair);
+}
+
+.dot--nothing {
+  fill: var(--ink);
+}
+
+.dot--subject {
+  fill: var(--data-1);
+}
+
+.dot--other {
+  fill: var(--data-muted);
+}
+
+.plot .gold {
+  fill: var(--gold);
+  stroke: var(--paper-2);
+  stroke-width: var(--stroke-line);
+}
+
+.plot .alarm {
+  fill: var(--data-1);
+  stroke: var(--paper-2);
+  stroke-width: var(--stroke-hair);
+}
+
+.plot .you {
+  fill: var(--paper-2);
+  stroke: var(--ink);
+  stroke-width: var(--stroke-line);
+}
+
+.plot .label--nothing {
+  fill: var(--ink);
+}
+
+.plot .label--subject {
+  fill: var(--accent);
+}
+
+/* One section alone in the window, for a recording of the screen */
+
+.clip .c-header,
+.clip .c-skip,
+.clip #why {
+  display: none;
+}
+
+.clip .page {
+  min-height: 100vh;
+  align-content: center;
+  padding-block: var(--space-5);
+}
+
+@media (min-width: 36rem) {
+  .choose {
+    grid-template-columns: repeat(2, minmax(0, var(--measure-narrow)));
+  }
+
+  .clock > .c-range {
+    flex: 1 1 var(--c-term);
+    min-width: var(--c-term);
+  }
+
+  .row {
+    grid-template-columns: minmax(0, var(--c-term)) minmax(0, 1fr);
+  }
+
+  .row__said {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.plot, .rows) .line--subject {
+    transition: none;
+  }
+}
+
+/* The stage: the figure takes the page's width, and what it says now is read from across a room */
+
+.stage .c-figure {
+  max-width: none;
+}
+
+.readout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.readout p {
+  margin: 0;
+}
+
+.key {
+  display: inline-block;
+  width: var(--space-4);
+  height: var(--stroke-bold);
+  margin-right: var(--space-2);
+  vertical-align: middle;
+}
+
+.key--nothing {
+  background: var(--ink);
+}
+
+.key--subject {
+  background: var(--data-1);
+}
+
+.plot .fill--subject {
+  fill: var(--accent-wash);
+  stroke: none;
+}
+
+/* The name. A logo keeps the face it was drawn in: the app's own wordmark, outside the identity's three families
+   (the owner's brand exception; the values are the app's --wordmark tokens). */
+.wordmark {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; /* identity-allow: T-1 the TOPAUS wordmark is a trademark and keeps its own face */
+  font-size: 1.5rem; /* identity-allow: T-2 the wordmark's one size, as in the app */
+  font-weight: 600; /* identity-allow: T-3 the wordmark's weight, as in the app */
+  letter-spacing: 0.06em; /* identity-allow: T-6 the wordmark's own tracking, as in the app */
+  color: var(--ink);
+}
+
+.prose {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--measure);
+}
+
+.prose > * {
+  margin: 0;
+}
+
+
+/* What pressing does and what to watch for, beside the control. Play is the first thing to find. */
+
+.cue {
+  flex: 1 1 100%;
+  max-width: var(--measure);
+  margin: 0;
+}
+
+.clock > .c-button--primary {
+  min-width: var(--c-term);
+  min-height: var(--space-7);
+}
+
+/* The three parts, and where the reader is among them */
+
+.acts {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+  border-bottom: var(--border);
+}
+
+.acts__list {
+  display: flex;
+  gap: var(--space-5);
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  list-style: none;
+}
+
+.acts__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--c-target);
+  color: var(--ash);
+  text-decoration: none;
+  border-bottom: var(--c-mark-rule) solid transparent;
+}
+
+.acts__link:hover {
+  color: var(--ink);
+}
+
+.acts__link[aria-current] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.clip .acts {
+  display: none;
+}
+
+/* The opening: four drawn steps */
+
+.steps,
+.pieces {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step,
+.piece {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+:is(.step, .piece) > * {
+  margin: 0;
+}
+
+.piece {
+  padding-top: var(--space-3);
+  border-top: var(--border);
+}
+
+.sketch {
+  display: block;
+  width: 100%;
+  max-width: var(--c-term);
+  height: auto;
+  overflow: visible;
+}
+
+.sketch--wide {
+  max-width: none;
+}
+
+.sketch :is(path, rect, circle) {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--stroke-line);
+  stroke-linejoin: round;
+}
+
+.sketch .sketch__subject {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.sketch .sketch__lens {
+  fill: var(--paper);
+}
+
+.sketch .sketch__subject-line {
+  stroke: var(--accent);
+  stroke-width: var(--stroke-bold);
+}
+
+.sketch .sketch__axis {
+  stroke: var(--ash);
+  stroke-width: var(--stroke-hair);
+}
+
+.wide {
+  max-width: none;
+}
+
+.roads-key {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+}
+
+@media (min-width: 36rem) {
+  .steps,
+  .pieces {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 56rem) {
+  .steps,
+  .pieces {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* A part reached by a link stops under the line of the three parts, not behind it. */
+
+.part,
+.stage,
+.c-figure {
+  scroll-margin-top: var(--space-7);
+}
+
+/* The names of a strip's lines stand above the strip, never on a line. */
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+}
+
+.key-entry {
+  display: inline-flex;
+  align-items: center;
+}
+
+.key--other {
+  background: var(--data-muted);
+}
+
+.key--square {
+  width: var(--space-2);
+  height: var(--space-2);
+  border: var(--stroke-line) solid var(--ink);
+  background: var(--paper-2);
+}
+
+.lanes + .lanes,
+.lane + .lane__title {
+  margin-top: var(--space-3);
+}
+
+.key--base {
+  height: 0;
+  border-top: var(--stroke-hair) dashed var(--ash);
+}
+
+.marks {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+/* What only a script can serve is not offered without one. */
+
+html:not(.js) .js-only {
+  display: none;
+}
+
+/* A figure that holds a table or a wide strip takes one column that may shrink: it never widens the page. */
+
+.c-figure.wide {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.shows {
+  max-width: var(--measure);
+  margin: 0;
+}
+
+/* The first screen, and the cue that says: scroll. It moves a few times, rests, and leaves once the reader has scrolled. */
+
+.first {
+  display: grid;
+  align-content: center;
+  min-height: 70svh;
+}
+
+.scroll-cue {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--accent);
+}
+
+/* A cue that has left keeps its place: the page does not move under the reader. */
+
+.page .scroll-cue[hidden] {
+  display: flex;
+  visibility: hidden;
+}
+
+.scroll-cue svg {
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-5);
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--stroke-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: cue var(--dur-move) var(--ease) 0s 8 alternate;
+}
+
+@keyframes cue {
+  from {
+    transform: translateY(calc(-1 * var(--c-nudge)));
+  }
+
+  to {
+    transform: translateY(var(--c-nudge));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue svg {
+    animation: none;
+  }
+}
+
+/* The pinned figure: it stays in the window while the text beside it scrolls, and the scroll is its clock. */
+
+.watch__steps {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.watch__step {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  max-width: var(--measure);
+  padding-top: var(--space-3);
+  border-top: var(--border-strong);
+}
+
+.watch__step > *,
+.watch__stage > p {
+  margin: 0;
+}
+
+.watch__stage {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.track {
+  position: relative;
+  height: var(--c-mark-rule);
+  background: var(--rule);
+}
+
+.track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: block;
+  background: var(--accent);
+}
+
+.js .watch__stage {
+  position: sticky;
+  top: var(--acts-height, var(--c-target));
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 62svh;
+  padding-block: var(--space-3) var(--space-2);
+  background: var(--paper);
+  border-bottom: var(--border);
+}
+
+.js .watch__plot {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.js .watch__steps {
+  gap: 0;
+  padding-top: 25svh;
+}
+
+.js .watch__step {
+  min-height: 70svh;
+}
+
+.clip .watch__stage {
+  position: static;
+}
+
+@media (min-width: 56rem) {
+  .js .watch {
+    display: grid;
+    grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+    gap: 0 var(--col-gap);
+  }
+
+  .js .watch__stage {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    height: calc(100svh - var(--acts-height, var(--c-target)));
+    border-bottom: 0;
+  }
+
+  .js .watch__steps {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: 55svh;
+  }
+
+  .js .watch__step {
+    min-height: 95svh;
+  }
+}
+
+/* The scene: one strip an adviser, side by side where there is room; the choice; the verdict */
+
+.advisers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5) var(--col-gap);
+}
+
+.adviser {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-top: var(--space-3);
+  border-top: var(--border-strong);
+}
+
+.adviser > p {
+  margin: 0;
+}
+
+.adviser[data-calls='true'] {
+  border-top-color: var(--accent);
+  box-shadow: inset 0 var(--c-mark-rule) 0 0 var(--accent);
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.choices .c-button {
+  justify-content: flex-start;
+  height: auto;
+  min-height: var(--c-target);
+  text-align: left;
+  white-space: normal;
+}
+
+.verdict {
+  padding-block: var(--space-6);
+}
+
+#scene-figure > .c-figure__head {
+  max-width: none;
+}
+
+.verdict .c-band__inner > * + * {
+  margin-top: var(--space-4);
+}
+
+.verdict [tabindex='-1']:focus {
+  outline: none;
+}
+
+@media (min-width: 56rem) {
+  .advisers,
+  .choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .js .adviser__says {
+    min-height: calc(2 * var(--lh-body) * 1em);
+  }
+}
+
+/* The result: one square a company, every reader once, on the same companies in the same order */
+
+.readers {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.reader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2) var(--col-gap);
+  align-items: start;
+  padding-top: var(--space-3);
+  border-top: var(--border);
+}
+
+.reader p {
+  margin: 0;
+}
+
+.reader__part,
+.reader__read {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.squares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.squares--wide {
+  max-width: calc(15 * var(--space-3) + 14 * var(--space-1));
+}
+
+.sq {
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: var(--radius);
+}
+
+.sq--hit {
+  background: var(--accent);
+}
+
+.sq--miss {
+  border: var(--border-strong);
+}
+
+.sq--rang {
+  background: var(--signal);
+}
+
+.sq--calm {
+  border: var(--border);
+}
+
+.sq--spent {
+  background: var(--ash);
+}
+
+.sq--shown {
+  outline: var(--stroke-line) solid var(--ink);
+  outline-offset: var(--stroke-line);
+}
+
+.readers + .keys {
+  margin-top: var(--space-4);
+}
+
+.key-entry > .sq {
+  margin-right: var(--space-2);
+}
+
+/* Side by side only where the last column has room for its words: `test_no_piece_that_cannot_break_is_wider_than_its_column` counts it. */
+@media (min-width: 68rem) {
+  .reader {
+    grid-template-columns: 11rem 14rem 16rem minmax(0, 1fr);
+  }
+}
+
+/* The trail: a bar a look, and under it one look told in words. */
+
+.plot .look--told,
+.plot .look--other {
+  stroke-width: var(--space-1);
+}
+
+.plot .look--told {
+  stroke: var(--data-1);
+}
+
+.plot .look--other {
+  stroke: var(--data-muted);
+}
+
+.look,
+.path {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.look > *,
+.look p,
+.path p {
+  max-width: var(--measure);
+  margin: 0;
+}
+
+[data-role='look-body'] {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.look__questions {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.look__missed {
+  padding-left: var(--space-4);
+  border-left: var(--stroke-bold) solid var(--data-1);
+}
+
+.look__note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.paths {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 56rem) {
+  .paths {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A table of days where there is no room for its columns: one day a block, its label before each figure, nothing to scroll sideways. */
+
+.stage .c-expand__body {
+  max-width: none;
+}
+
+/* A figure and what it is counted of are read as one, and so is a model's name with its hyphen: never cut by the end of a line. */
+
+.figure,
+.whole {
+  white-space: nowrap;
+}
+
+/* Words break over lines, in a heading and in a cell; a figure does not. So no table needs more room than its longest words and figures. */
+
+.c-table.days :is(th, td).c-table__num {
+  white-space: normal;
+}
+
+/* What decides between columns and blocks is the room the table has, not the window. No table of the page needs as much as the break to stand in columns:
+   `test_no_table_is_wider_than_its_box_at_any_width` counts it on every page that can be. */
+
+.c-table-wrap {
+  container: c-table / inline-size;
+}
+
+@container c-table (max-width: 56rem) {
+  .days thead {
+    position: absolute;
+    width: var(--stroke-hair);
+    height: var(--stroke-hair);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .days tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+    padding-block: var(--space-3);
+    border-top: var(--border);
+  }
+
+  .days--pairs tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .days--pairs th {
+    grid-column: 1 / -1;
+  }
+
+  .c-table.days :is(th, td),
+  .c-table.days :is(th, td).c-table__num {
+    display: block;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .c-table.days td:empty {
+    display: none;
+  }
+
+  .days [data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--ash);
+  }
+}
+
+/* The digest of a prompt, on the page of one run: one long word. */
+.digest {
+  overflow-wrap: anywhere;
+}

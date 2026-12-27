@@ -1,0 +1,13 @@
+# The one engine whose runs are shown: the release's. A folder made by another is refused, so that no number of
+# an older engine can be printed. Change it only with the release.
+commit = "614fa6ed926e0a3f3bdf2897a8e1ce9aeda817d4"
+
+# An earlier commit shown to build the same companies. It is accepted for the tests beside the benchmark, and for nothing else.
+[[same_companies]]
+commit = "7ba173786603f56cf0ca632cf693fb64251373f7"
+# Every version of every company of the rehearsal that had been built with it, built again with the release's engine on 24 December 2026, and compared in
+# everything that is measured of them. 13 of them first differed in the days of changes that companies make by themselves, which later code of the benchmark dates
+# otherwise; built by both engines with one code they are equal.
+rebuilt = 191
+equal = 191
+# Beside them, twenty families compared in every record (`data/same-engine.json`): 19 equal, and one company that closes, which the earlier engine could not read to its last day.

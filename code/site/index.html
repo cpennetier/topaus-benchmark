@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Topaus: watch a machine change its mind</title>
+  <meta name="description" content="A company starts to go wrong on a day nobody announces. AI models read its records as the days pass and say what they believe. Two of them disagree. Make your own call, then see the truth.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/identity/system/fonts.css">
+  <link rel="stylesheet" href="vendor/identity/tokens/tokens.css">
+  <link rel="stylesheet" href="vendor/identity/system/base.css">
+  <link rel="stylesheet" href="vendor/identity/system/type.css">
+  <link rel="stylesheet" href="vendor/identity/system/components.css">
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="c-skip t-ui" href="#main">Skip to content</a>
+  <header class="c-header">
+    <a class="c-header__brand" href="./" aria-label="Topaus, top of the page"><span class="wordmark">TOPAUS</span></a>
+  </header>
+
+  <nav class="acts" aria-label="The three parts of this page">
+    <ol class="acts__list t-ui">
+      <li><a class="acts__link" href="#why" data-to="understand">Understand</a></li>
+      <li><a class="acts__link" href="#roads" data-to="anticipate">Anticipate</a></li>
+      <li><a class="acts__link" href="#where" data-to="where">Where this goes</a></li>
+    </ol>
+  </nav>
+
+  <main id="main" class="page" tabindex="-1">
+    <section class="part" id="why" data-act="understand" aria-labelledby="top-title">
+      <div class="page__top first">
+        <p class="t-overline">A simulator of companies, a benchmark for AI, and its first results</p>
+        <h1 class="t-title" id="top-title">Watch a machine change its mind.</h1>
+        <p class="t-ui scroll-cue js-only" data-cue><svg viewBox="0 0 16 26" aria-hidden="true" focusable="false"><path d="M8 2v21M2 17l6 6 6-6"/></svg><span>Scroll down to move forward in time. Scroll up to go back.</span></p>
+        <p class="t-lead">A company starts to go wrong on a day nobody announces. AI models read its records as the days pass, and say what they believe. One morning two of them call you, and they do not agree.</p>
+        <p class="t-small">By Christophe Pennetier</p>
+      </div>
+      <div class="prose">
+        <p class="t-overline">The question</p>
+        <h2 class="t-h2">Can an AI understand an organization well enough to notice trouble early, from its records alone, without crying wolf?</h2>
+        <p class="t-body">It is the first step of a longer question: understand an organization, then anticipate what a decision will do to it, then help the people who decide. This page measures the first step, shows the second in part, and says where the work goes.</p>
+        <p class="t-body">Other benchmarks ask whether an AI can run a business: a vending machine in Vending-Bench, a produce wholesaler in ORO’s SMB Bench, a trading house in NanoCorp’s OpiumBench. Decision Assistants trains models to foresee what a choice leads to. This one asks what comes before both: does the machine understand the organization in front of it?</p>
+      </div>
+      <h2 class="t-h3" id="how-title">How the test works</h2>
+      <ol class="steps" aria-labelledby="how-title">
+        <li class="step">
+          <svg class="sketch" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><path d="M60 14V26M28 38V32H92V38M60 26V38M14 58V52H42V58M28 44V52M78 58V52H106V58M92 44V52"/><rect x="53" y="6" width="14" height="8"/><rect x="21" y="38" width="14" height="6"/><rect x="53" y="38" width="14" height="6"/><rect x="85" y="38" width="14" height="6"/><rect x="8" y="58" width="12" height="6"/><rect x="36" y="58" width="12" height="6"/><rect x="72" y="58" width="12" height="6"/><rect x="100" y="58" width="12" height="6"/></svg>
+          <p class="t-body">A simulator builds a company, day by day: people, teams, projects, customers, invoices. The company is not real, and that is the point: it can be built again.</p>
+        </li>
+        <li class="step">
+          <svg class="sketch" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><path d="M60 14V26M28 38V32H92V38M60 26V38M14 58V52H42V58M28 44V52M78 58V52H106V58M92 44V52"/><rect x="53" y="6" width="14" height="8"/><rect x="21" y="38" width="14" height="6"/><rect x="53" y="38" width="14" height="6"/><rect class="sketch__subject" x="85" y="38" width="14" height="6"/><rect x="8" y="58" width="12" height="6"/><rect x="36" y="58" width="12" height="6"/><rect x="72" y="58" width="12" height="6"/><rect x="100" y="58" width="12" height="6"/></svg>
+          <p class="t-body">In some of the companies, one thing is made to go wrong, from a day nobody announces. In the others, nothing is touched.</p>
+        </li>
+        <li class="step">
+          <svg class="sketch" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><path d="M10 12H78M10 22H64M10 32H78M10 42H56M10 52H70M10 62H48"/><circle class="sketch__lens" cx="82" cy="38" r="17"/><path d="M94 50L110 66"/></svg>
+          <p class="t-body">A reader goes through the records. An AI model looks on the days it chooses; a short program reads every day. Each time, the reader says how likely each explanation is, and whether it calls management.</p>
+        </li>
+        <li class="step">
+          <svg class="sketch" viewBox="0 0 120 72" aria-hidden="true" focusable="false"><path d="M8 60H112M8 60V8"/><path d="M8 16H52V16L60 50H112"/><path class="sketch__subject-line" d="M8 54H52L60 22H112"/><path d="M52 60V64H74V60"/></svg>
+          <p class="t-body">It is scored on naming the right problem, on naming it early, and on staying silent where nothing is wrong.</p>
+        </li>
+      </ol>
+      <div class="prose">
+        <p class="t-body">The results are further down. First, one company, as one model saw it. Every company you can play or replay on this page is an open practice company: its answers are public, and the numbers drawn from it are practice numbers. The result itself comes from other companies, which stay closed. {{with a problem}}</p>
+        <p class="t-small">{{scene rule}}</p>
+      </div>
+    </section>
+
+    <section class="part" id="watch" data-act="understand" data-part aria-labelledby="watch-title">
+      <div class="c-opener">
+        <p class="t-overline">Understand: one company, day by day</p>
+        <h2 class="t-h2" id="watch-title">The scroll is the clock.</h2>
+        <p class="t-body">The figure stays in place while you read. Scrolling down moves the days forward; scrolling up moves them back. The text beside it says what the model believed on the days the figure is showing.</p>
+        <p class="t-small shows" id="watch-shows">{{watch shows}}</p>
+      </div>
+      <div class="watch">
+        <div class="watch__stage">
+          <p class="t-h2 js-only" id="watch-day" aria-hidden="true"></p>
+          <p class="t-figure-title js-only" id="watch-live"></p>
+          <div class="track js-only" aria-hidden="true"><i id="watch-track"></i></div>
+          <p class="t-small scroll-cue js-only" data-cue><svg viewBox="0 0 16 26" aria-hidden="true" focusable="false"><path d="M8 2v21M2 17l6 6 6-6"/></svg><span>Keep scrolling: the curve follows you, day by day, both ways.</span></p>
+          <div class="plot watch__plot js-only" id="watch-plot"></div>
+          <noscript><p class="t-small">The figure follows the scroll and needs scripts. The paragraphs say what it shows, in order.</p></noscript>
+        </div>
+        <div class="watch__steps">{{watch}}</div>
+      </div>
+    </section>
+
+    <section class="part" id="scene" data-act="understand" data-part aria-labelledby="scene-heading">
+      <div class="c-opener">
+        <p class="t-overline">Your call</p>
+        <h2 class="t-h2" id="scene-heading">Your advisers do not agree.</h2>
+        <p class="t-body">You run this company. The AI models below read its records for you, each on the days it chooses, and each tells you what it believes. The figure stands on the day two of them call you with different names for the problem. Choose whom to believe before you know. Then the rest of the year plays, and the page says what was true.</p>
+      </div>
+      <figure class="c-figure wide" id="scene-figure" aria-labelledby="scene-title">
+        <div class="c-figure__head">
+          <p class="t-figure-number"></p>
+          <p class="t-h3" id="scene-title" aria-live="polite"></p>
+        </div>
+        <p class="t-small shows" id="scene-shows"></p>
+        <div class="clock js-only" role="group" aria-label="The days">
+          <button class="c-button t-ui" type="button" id="scene-play" data-play="Replay the days" data-pause="Pause" data-resume="Resume" data-again="Replay the days">Replay the days</button>
+          <input class="c-range" type="range" step="1" id="scene-day" aria-label="Day">
+          <p class="t-small cue" id="scene-cue"
+             data-asked="The days stand on the morning of the question. Replay them or drag the day, then choose below."
+             data-after="The rest of the year is playing. Pause it when you want to look."
+             data-revealed="What was true is under the figure. Drag the day to go back over the year."></p>
+        </div>
+        <div class="c-figure__graphic"><div class="advisers" id="scene-lanes"></div><noscript>{{advisers}}</noscript></div>
+        <div class="ask js-only" id="scene-ask">
+          <h3 class="t-h3" id="scene-question" tabindex="-1"></h3>
+          <p class="t-small cue">One answer. The recording does not react to it: you will see what each choice was worth, not a company that obeys you.</p>
+          <div class="choices" id="scene-choices"></div>
+        </div>
+        <p class="t-body" id="scene-chosen" hidden></p>
+        <figcaption class="c-figure__foot">
+          <p class="t-caption">Recordings, not a script: each model read this company once, without seeing the others. An answer stands until the next one. Past doubts stay on the figure: an adviser’s record is part of what you know.</p>
+          <span class="c-chip t-overline"><span class="c-chip__mark c-chip__mark--measured" aria-hidden="true"></span>Recorded</span>
+        </figcaption>
+      </figure>
+      <p class="t-small" id="scene-open">Practice numbers, on open practice companies: not the result.</p>
+      <section class="c-band on-dark verdict" id="scene-verdict" aria-labelledby="verdict-title" hidden>
+        <div class="c-band__inner">
+          <p class="t-overline">What was true</p>
+          <h3 class="t-h2" id="verdict-title" tabindex="-1"></h3>
+          <p class="t-body" id="verdict-words"></p>
+          <button class="c-button c-button--on-dark t-ui" type="button" id="scene-again">Choose again</button>
+        </div>
+      </section>
+      <figure class="c-figure wide" id="cost-figure" aria-labelledby="cost-title" aria-describedby="cost-caption" hidden>
+        <div class="c-figure__head">
+          <p class="t-figure-number"></p>
+          <p class="t-figure-title" id="cost-title"></p>
+        </div>
+        <p class="t-small shows" id="cost-shows"></p>
+        <div class="c-table-wrap" tabindex="0" role="region" aria-labelledby="cost-title"><table class="c-table days" id="cost-table"></table></div>
+        <figcaption class="c-figure__foot">
+          <p class="t-caption" id="cost-caption"></p>
+          <span class="c-chip t-overline"><span class="c-chip__mark c-chip__mark--measured" aria-hidden="true"></span>Measured in the simulator</span>
+        </figcaption>
+      </figure>
+      <figure class="c-figure wide" id="paths-figure" aria-labelledby="paths-title" aria-describedby="paths-caption" hidden>
+        <div class="c-figure__head">
+          <p class="t-figure-number"></p>
+          <p class="t-figure-title" id="paths-title"></p>
+        </div>
+        <p class="t-small shows" id="paths-shows"></p>
+        <div class="paths" id="paths"></div>
+        <figcaption class="c-figure__foot">
+          <p class="t-caption" id="paths-caption"></p>
+          <span class="c-chip t-overline"><span class="c-chip__mark c-chip__mark--measured" aria-hidden="true"></span>Recorded</span>
+        </figcaption>
+      </figure>
+      <div class="stage" id="stage-path" hidden></div>
+      <noscript><div class="prose"><p class="t-overline">What was true</p>{{scene truth}}</div></noscript>
+    </section>
+
+    <section class="part" id="twice" data-act="understand" data-part aria-labelledby="twice-title">
+      <div class="c-opener">
+        <p class="t-overline">How the truth is known</p>
+        <h2 class="t-h2" id="twice-title">Every company exists twice.</h2>
+        <p class="t-body">How can anybody say what was true? By something no real company allows. These companies are simulated, so the same company can be built again, with the same people and the same luck, without its problem. The truth here is not an opinion: it is the difference between the two versions.</p>
+        <p class="t-body">The figure draws both versions of the company you just judged, on the same days. Until the problem starts you will see one line, because the two are the same company, exactly. Watch for the day it becomes two.</p>
+      </div>
+      <div class="clock js-only"><button class="c-button c-button--primary t-ui" type="button" id="twice-show">Show the two versions</button><p class="t-small cue">It draws the company you just judged, with its problem and without.</p></div>
+      <div class="stage" id="stage-twice"></div>
+    </section>
+
+    <section class="part" id="result" data-act="understand" data-part aria-labelledby="result-title">
+      <div class="c-opener">
+        <p class="t-overline">The result</p>
+      </div>
+      {{result}}
+      <div class="c-opener">
+        <p class="t-overline">The practice companies</p>
+        <h3 class="t-h3" id="practice-title">The same question on open practice companies.</h3>
+        <p class="t-body">{{practice models}} A reader does well in two ways at once: it names the problem in time where there is one, and it does not call management where there is none. Beside both stands how much it had to read to get there.</p>
+      </div>
+      <figure class="c-figure wide" id="readers-figure" aria-labelledby="readers-title" aria-describedby="readers-caption">
+        <div class="c-figure__head">
+          <p class="t-figure-number"></p>
+          <p class="t-figure-title" id="readers-title">{{readers title}}</p>
+        </div>
+        <p class="t-small shows">{{readers shows}}</p>
+        <div class="c-figure__graphic">{{readers}}</div>
+        <figcaption class="c-figure__foot">
+          <p class="t-caption" id="readers-caption">{{readers caption}}</p>
+          <span class="c-chip t-overline"><span class="c-chip__mark c-chip__mark--measured" aria-hidden="true"></span>Practice numbers</span>
+        </figcaption>
+      </figure>
+      <div class="prose">
+        <p class="t-body">{{readers doubt}}</p>
+        <p class="t-body">{{readers reading}}</p>
+        <p class="t-small">{{practice}} {{readers status}}</p>
+        <p class="t-body">Seeing what is happening is not yet knowing what a decision will do. That is the second step.</p>
+      </div>
+    </section>
+
+    <section class="part" id="roads" data-act="anticipate" data-part aria-labelledby="roads-title">
+      <div class="c-opener">
+        <p class="t-overline">Anticipate: measured in part</p>
+        <h2 class="t-h2" id="roads-title">Now the company decides something.</h2>
+        <p class="t-body">Building a company twice answers that too. Take one company on one day, let it decide, and build it again on every road it could have taken, the road where it does nothing included. What each road cost is then a measurement, not a forecast.</p>
+        <p class="t-body">Here is one such company on the day of its decision. Before the figure draws anything, choose.</p>
+      </div>
+      <div class="stage" id="stage-roads">
+        <div class="c-state" id="roads-loading" aria-busy="true"><span class="c-loading-rule" aria-hidden="true"></span><p class="t-body" role="status">Reading the study…</p></div>
+        <div class="case" id="roads-case" hidden>
+          <p class="t-body" id="roads-intro"></p>
+          <div class="ask">
+            <h3 class="t-h3" id="roads-question"></h3>
+            <p class="t-small cue">One answer. Then every road is drawn from the day of the decision, against the road where nothing is done.</p>
+            <div class="c-button-row" id="roads-options"></div>
+          </div>
+          <figure class="c-figure" id="roads-figure" hidden>
+            <div class="c-figure__head">
+              <p class="t-figure-number"></p>
+              <p class="t-h2" id="roads-finding" aria-live="polite"></p>
+            </div>
+            <p class="t-small shows" id="roads-shows"></p>
+            <div class="clock" role="group" aria-label="The days after the decision">
+              <button class="c-button c-button--primary t-ui" type="button" id="roads-play" data-play="Play" data-pause="Pause" data-again="Play again">Play</button>
+              <input class="c-range" type="range" step="1" id="roads-day" aria-label="Days after the decision">
+              <p class="t-small cue">Every road starts as one line. Watch which leaves first, and how far.</p>
+            </div>
+            <div class="c-figure__graphic"><div class="plot" id="roads-plot"></div></div>
+            <figcaption class="c-figure__foot">
+              <p class="t-caption" id="roads-caption"></p>
+              <span class="c-chip t-overline"><span class="c-chip__mark c-chip__mark--measured" aria-hidden="true"></span>Measured in the simulator</span>
+            </figcaption>
+          </figure>
+          <p class="t-lead" id="roads-yours" hidden></p>
+          <figure class="c-figure" id="costs-figure" hidden>
+            <div class="c-figure__head">
+              <p class="t-figure-number"></p>
+              <p class="t-figure-title" id="costs-finding"></p>
+            </div>
+            <p class="t-small shows" id="costs-shows"></p>
+            <div class="c-figure__graphic"><div class="rows" id="costs-rows"></div></div>
+            <figcaption class="c-figure__foot">
+              <p class="t-caption" id="costs-caption"></p>
+              <span class="c-chip t-overline"><span class="c-chip__mark c-chip__mark--measured" aria-hidden="true"></span>Measured in the simulator</span>
+            </figcaption>
+          </figure>
+          <p class="t-body" id="costs-people" hidden></p>
+          <p class="t-body" id="costs-later" hidden></p>
+        </div>
+      </div>
+      <div class="prose">
+        <p class="t-body">{{forecasts}}</p>
+      </div>
+    </section>
+
+    <section class="part" id="where" data-act="where" data-part aria-labelledby="where-title">
+      <div class="c-opener">
+        <p class="t-overline">Where this goes: a direction, not a result</p>
+        <h2 class="t-h2" id="where-title">A place to be wrong cheaply.</h2>
+        <p class="t-body">A company cannot be built twice. A simulated one can, as often as the question needs. That gives four things, in this order. The first two exist and are what you have just used. The last two are where the work is going, and nothing on this page claims them.</p>
+      </div>
+      <figure class="c-figure wide" aria-labelledby="pieces-title">
+        <div class="c-figure__head">
+          <p class="t-figure-number"></p>
+          <p class="t-figure-title" id="pieces-title">The simulator gives the experiment; the benchmark measures; a training ground would develop the skill; a product would make it useful.</p>
+        </div>
+        <p class="t-small shows">What this shows: the four pieces of the work, in the order they depend on each other, each marked as existing or intended.</p>
+        <div class="c-figure__graphic">
+          <ol class="pieces">
+            <li class="piece"><p class="t-h4">The simulator</p><p class="t-small">The experimental environment: any company, built again on any road.</p><p class="t-overline">Exists</p></li>
+            <li class="piece"><p class="t-h4">The benchmark</p><p class="t-small">The measure: who understands what is happening, and how early.</p><p class="t-overline">Exists</p></li>
+            <li class="piece"><p class="t-h4">A training ground</p><p class="t-small">Where a model could practise on companies whose answers are known.</p><p class="t-overline">Intended</p></li>
+            <li class="piece"><p class="t-h4">A product</p><p class="t-small">An assistant judged on whether its advice beat the user’s own choice.</p><p class="t-overline">Intended</p></li>
+          </ol>
+        </div>
+        <figcaption class="c-figure__foot">
+          <p class="t-caption">Read in order: each piece needs the one before it.</p>
+          <span class="c-chip t-overline"><span class="c-chip__mark c-chip__mark--open" aria-hidden="true"></span>Direction</span>
+        </figcaption>
+      </figure>
+      <figure class="c-figure wide" aria-labelledby="reorg-title" aria-describedby="reorg-caption">
+        <div class="c-figure__head">
+          <p class="t-figure-number"></p>
+          <p class="t-figure-title" id="reorg-title">One company reorganizes its customer service: one past, and every road it could take.</p>
+        </div>
+        <p class="t-small shows">What this shows: a drawing, not data. One line is the company up to the day it decides; from that day, one line for each road it could take.</p>
+        <div class="c-figure__graphic">
+          <svg class="sketch sketch--wide" viewBox="0 0 640 220" role="img" aria-label="A drawing: one line until the day of the decision, then five lines parting, one for each road.">
+            <path class="sketch__axis" d="M40 190H620M300 24V190"/>
+            <path d="M40 120H300"/>
+            <path d="M300 120C380 120 470 116 600 112"/>
+            <path d="M300 120C380 124 470 150 600 160"/>
+            <path d="M300 120C380 112 470 84 600 70"/>
+            <path d="M300 120H400C460 120 520 100 600 92"/>
+            <path class="sketch__subject-line" d="M300 120C380 104 470 60 600 40"/>
+          </svg>
+          <p class="t-small">At the right edge, from top to bottom:</p>
+          <ol class="roads-key t-small">
+            <li>the road an assistant would advise</li>
+            <li>another reorganization</li>
+            <li>the same reorganization, later</li>
+            <li>as it was, doing nothing</li>
+            <li>the reorganization as decided</li>
+          </ol>
+        </div>
+        <figcaption class="c-figure__foot">
+          <p class="t-caption" id="reorg-caption">A drawing of the experiment, not data. It would settle three things: whether the forecast was right, whether another road would have done better, and whether the advice beat the choice the user would have made alone.</p>
+          <span class="c-chip t-overline"><span class="c-chip__mark c-chip__mark--hypothesis" aria-hidden="true"></span>Illustrative</span>
+        </figcaption>
+      </figure>
+      <div class="prose">
+        <p class="t-body">The limit, plainly. A simulator establishes the consequences of its own laws, exactly. Whether those laws are a company’s is another question. {{limit}} Nothing here is a claim about a real company.</p>
+      </div>
+    </section>
+
+    <section class="part" id="limits" data-act="where" data-part aria-labelledby="limits-title">
+      <div class="c-opener">
+        <p class="t-overline">Read this before you quote it</p>
+        <h2 class="t-h2" id="limits-title">What this page cannot do.</h2>
+        <p class="t-body">A result is worth what its limits are worth. These are the ones to keep in mind before repeating a number from this page.</p>
+      </div>
+      <p class="t-small" id="status"></p>
+      <ul class="t-body limits">
+        <li>It is a recording. Nothing here is computed while you watch, and no company can be made or changed from this page.</li>
+        <li>The companies are simulated. They behave like companies; they are nobody’s company.</li>
+        <li>Every company you can play or replay here is an open practice company. No closed company is shown.</li>
+        <li>Nothing is tracked, and nothing is loaded from anywhere else.{{links}}</li>
+      </ul>
+      <section class="another" aria-labelledby="another-title">
+        <h3 class="t-h3" id="another-title">Replay another</h3>
+        <p class="t-body" id="another-count"></p>
+        <p class="t-body">Choose one. It first plays the company’s own figures and asks for your call; then it plays what the reader believed, and shows what was true.</p>
+        <form class="choose" id="choose">
+          <div class="c-field">
+            <label class="t-ui" for="company">Company</label>
+            <div class="c-field__select">
+              <select class="c-field__input t-body" id="company"></select>
+              <span class="c-field__caret t-ui" aria-hidden="true">▾</span>
+            </div>
+          </div>
+          <div class="c-field">
+            <label class="t-ui" for="by">Reader</label>
+            <div class="c-field__select">
+              <select class="c-field__input t-body" id="by"></select>
+              <span class="c-field__caret t-ui" aria-hidden="true">▾</span>
+            </div>
+          </div>
+        </form>
+        <div class="stage" id="stage-any"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="c-footer">
+    <div class="c-footer__top">
+      <p class="c-footer__brand"><span class="wordmark">TOPAUS</span></p>
+      <a class="c-link t-link" href="#main">Back to top</a>
+    </div>{{footer}}
+  </footer>
+
+  <template id="stage">
+    <div class="c-state" data-role="loading" aria-busy="true">
+      <span class="c-loading-rule" aria-hidden="true"></span>
+      <p class="t-body" role="status">Reading the recorded case…</p>
+    </div>
+    <div class="c-state" data-role="failed" hidden>
+      <p class="c-state__error t-body" role="alert">This recorded case could not be read. Nothing else on the page depends on it.</p>
+    </div>
+    <div class="case" data-role="case" hidden>
+      <figure class="c-figure wide">
+        <div class="c-figure__head">
+          <p class="t-figure-number"></p>
+          <p class="t-h2" data-role="title" aria-live="polite"></p>
+        </div>
+        <p class="t-small shows" data-role="shows"></p>
+        <div class="clock" role="group" aria-label="The days">
+          <button class="c-button c-button--primary t-ui" type="button" data-role="play" data-play="Play" data-pause="Pause" data-again="Play again">Play</button>
+          <input class="c-range" type="range" step="1" data-role="day" aria-label="Day">
+          <p class="t-small cue" data-role="cue"
+             data-records="Press Play. The company’s figures run, then stop on the day of the question. You can also drag the days."
+             data-asked="The figures have stopped. Your answer is below."
+             data-revealed="Play again, or drag the days. Under the figure: what was true of this company, and how each call is judged."></p>
+        </div>
+        <div class="readout" data-role="readout" hidden>
+          <div class="readout__item"><p class="t-stat" data-role="nothing"></p><p class="t-small"><span class="key key--nothing" aria-hidden="true"></span><span data-role="nothing-name"></span></p></div>
+          <div class="readout__item" data-role="favourite-item"><p class="t-stat" data-role="favourite"></p><p class="t-small"><span class="key key--subject" aria-hidden="true"></span><span data-role="favourite-name"></span></p></div>
+        </div>
+        <div class="c-figure__graphic"><div class="plot" data-role="plot"></div></div>
+        <figcaption class="c-figure__foot">
+          <p class="t-caption" data-role="caption"></p>
+          <span class="c-chip t-overline"><span class="c-chip__mark c-chip__mark--measured" aria-hidden="true"></span><span data-role="chip" data-revealed="Revealed">Recorded</span></span>
+        </figcaption>
+        <details class="c-expand" data-role="numbers">
+          <summary class="c-expand__summary t-ui">The numbers</summary>
+          <div class="c-expand__body"><p class="t-small" data-role="table-note"></p><div class="c-table-wrap" tabindex="0" role="region" aria-label="What it said, day by day"><table class="c-table days days--pairs" data-role="table"></table></div></div>
+        </details>
+      </figure>
+      <p class="t-small" data-role="open">Practice numbers, on open practice companies: not the result.</p>
+      <p class="t-small" data-role="intro"></p>
+      <div class="ask" data-role="ask" hidden>
+        <h3 class="t-h3" data-role="question"></h3>
+        <p class="t-small cue">One answer. It is drawn on the figure and judged by the rule the machine is judged by. Then the machine’s own reading of the same days plays.</p>
+        <div class="c-button-row" data-role="options"></div>
+      </div>
+      <div class="ask" data-role="then" hidden>
+        <p class="t-body" data-role="picked"></p>
+        <button class="c-button c-button--primary t-ui" type="button" data-role="reveal" aria-expanded="false">Show what was true</button>
+        <p class="t-small cue">This replay has not told you yet whether the company was changed. One press does, and judges both calls: its, and yours.</p>
+        <p class="c-state__error t-body" role="alert" data-role="reveal-failed" hidden>The truth of this case could not be read.</p>
+      </div>
+      <section class="revealed" data-role="revealed" tabindex="-1" hidden>
+        <div class="c-opener">
+          <p class="t-overline">Revealed</p>
+          <h3 class="t-h2" data-role="statement"></h3>
+        </div>
+        <p class="t-lead" data-role="verdict"></p>
+        <p class="t-body" data-role="yours"></p>
+        <dl class="c-definitions" data-role="facts"></dl>
+        <p class="t-small" data-role="chosen"></p>
+      </section>
+      <p class="t-body" data-role="no-trail" hidden></p>
+      <figure class="c-figure wide" data-role="trail" hidden>
+        <div class="c-figure__head">
+          <p class="t-figure-number"></p>
+          <p class="t-h3" data-role="trail-title"></p>
+        </div>
+        <p class="t-small shows" data-role="trail-shows"></p>
+        <div class="c-figure__graphic"><div class="plot" data-role="trail-plot"></div></div>
+        <div class="c-button-row">
+          <button class="c-button t-ui" type="button" data-role="earlier"></button>
+          <button class="c-button t-ui" type="button" data-role="later"></button>
+          <button class="c-button t-ui" type="button" data-role="to-call" hidden></button>
+        </div>
+        <div class="look" data-role="look">
+          <h4 class="t-h4" data-role="look-title" aria-live="polite"></h4>
+          <div data-role="look-body"></div>
+          <details class="c-expand" data-role="look-note" hidden>
+            <summary class="c-expand__summary t-ui" data-role="look-note-name"></summary>
+            <div class="c-expand__body"><p class="t-small look__note" data-role="look-note-words"></p></div>
+          </details>
+        </div>
+        <p class="t-body look__missed" data-role="trail-missed" hidden></p>
+        <figcaption class="c-figure__foot">
+          <p class="t-caption" data-role="trail-caption"></p>
+          <span class="c-chip t-overline"><span class="c-chip__mark c-chip__mark--measured" aria-hidden="true"></span>Recorded</span>
+        </figcaption>
+      </figure>
+    </div>
+  </template>
+</body>
+</html>

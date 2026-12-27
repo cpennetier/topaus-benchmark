@@ -1,0 +1,199 @@
+{
+ "name": "panel",
+ "status": "calibrated populations; of 24 comparisons held out, 10 passed, 8 missed and 6 were inconclusive",
+ "horizon": 720,
+ "visits": {
+  "first": 90,
+  "last": 720,
+  "every": 1
+ },
+ "recipes": {
+  "series-a-product@1": null,
+  "series-b-product@1": null,
+  "growth-product@1": null,
+  "growth-services@1": null,
+  "mature-product@1": null
+ },
+ "populations": {
+  "series-a-product@1": "defc47161c9e10880489feadc8e5185d0d5e3d2582effea41683fa0007e8cb01",
+  "series-b-product@1": "61410138780ff978da7a8d384cb8aefe398768e141e3709f0d8a889e420465a5",
+  "growth-product@1": "206392f2df6d7ec9a0c2c7057f1749a51f0d20be13cc742c139b7ccab97e75be",
+  "growth-services@1": "b833629e3475b825cb8704f9f3d28674835865fc15fcaf798420f848bb8cd7a6",
+  "mature-product@1": "5003be273ce6f7c3f8d3e8c79ead03e2268292d173ea41c751be27a08c467bb5"
+ },
+ "problems": {
+  "delivery-shock": {
+   "measure": "strength",
+   "max_strength": 10.0,
+   "least_person_days": 0,
+   "doses": {
+    "1.5x": {
+     "size": 1.5,
+     "days": 180
+    },
+    "2x": {
+     "size": 2.0,
+     "days": 180
+    },
+    "3x": {
+     "size": 3.0,
+     "days": 180
+    }
+   }
+  },
+  "service-shock": {
+   "measure": "strength",
+   "max_strength": 10.0,
+   "least_person_days": 0,
+   "doses": {
+    "1.5x": {
+     "size": 1.5,
+     "days": 180
+    },
+    "2x": {
+     "size": 2.0,
+     "days": 180
+    },
+    "3x": {
+     "size": 3.0,
+     "days": 180
+    }
+   }
+  },
+  "customers-harder-to-keep": {
+   "measure": "strength",
+   "max_strength": 10.0,
+   "least_person_days": 0,
+   "doses": {
+    "2x": {
+     "size": 2.0,
+     "days": 180
+    },
+    "3x": {
+     "size": 3.0,
+     "days": 180
+    },
+    "6x": {
+     "size": 6.0,
+     "days": 180
+    }
+   },
+   "recipes": [
+    "series-b-product@1",
+    "growth-product@1",
+    "growth-services@1",
+    "mature-product@1"
+   ]
+  },
+  "market-turns-cold": {
+   "measure": "strength",
+   "max_strength": 10.0,
+   "least_person_days": 0,
+   "doses": {
+    "2x": {
+     "size": 2.0,
+     "days": 180
+    },
+    "3x": {
+     "size": 3.0,
+     "days": 180
+    },
+    "6x": {
+     "size": 6.0,
+     "days": 180
+    }
+   },
+   "recipes": [
+    "series-b-product@1",
+    "growth-product@1",
+    "growth-services@1",
+    "mature-product@1"
+   ]
+  },
+  "sales-stop-closing": {
+   "measure": "strength",
+   "max_strength": 10.0,
+   "least_person_days": 0,
+   "doses": {
+    "3x": {
+     "size": 3.0,
+     "days": 180
+    },
+    "6x": {
+     "size": 6.0,
+     "days": 180
+    },
+    "10x": {
+     "size": 10.0,
+     "days": 180
+    }
+   },
+   "recipes": [
+    "series-b-product@1",
+    "growth-services@1",
+    "mature-product@1"
+   ]
+  },
+  "fewer-projects": {
+   "measure": "strength",
+   "max_strength": 10.0,
+   "least_person_days": 0,
+   "doses": {
+    "3x": {
+     "size": 3.0,
+     "days": 180
+    },
+    "6x": {
+     "size": 6.0,
+     "days": 180
+    },
+    "10x": {
+     "size": 10.0,
+     "days": 180
+    }
+   },
+   "recipes": [
+    "mature-product@1"
+   ]
+  }
+ },
+ "first_start": 120,
+ "last_start": 450,
+ "faint_every": 6,
+ "false_alarm_budget": 0.1,
+ "resamples": 10000,
+ "siblings": {
+  "companies": {
+   "development": 100,
+   "rehearsal": 30,
+   "sealed": 48
+  },
+  "shown": {
+   "delivery-shock": [
+    "2x",
+    "3x"
+   ],
+   "service-shock": [
+    "2x",
+    "3x"
+   ],
+   "customers-harder-to-keep": [
+    "3x",
+    "6x"
+   ],
+   "market-turns-cold": [
+    "3x",
+    "6x"
+   ],
+   "sales-stop-closing": [
+    "6x",
+    "10x"
+   ],
+   "fewer-projects": [
+    "6x",
+    "10x"
+   ]
+  }
+ },
+ "rival": "change-posterior"
+}
