@@ -12,6 +12,16 @@ Why simulated? Because in a real company nobody knows the day a problem began, s
 
 By Christophe Pennetier.
 
+## Watch it
+
+Five short films, one idea each:
+
+- [The benchmark in a minute](https://www.youtube.com/watch?v=zNOEdcL0a9c): something is wrong in a company, and no record says so. Would an AI notice in time?
+- [The twin](https://www.youtube.com/watch?v=wFuEsYUFlrk): the same company built twice, with one problem planted in one of the two.
+- [The smoke detector](https://www.youtube.com/watch?v=CDlMkb3Escc): how to compare an AI with a program, and why false alarms come first.
+- [The model that calls everybody](https://www.youtube.com/watch?v=Ppu1wzRb3CE): what false alarms look like in 116 healthy companies.
+- [Two makers, too close to call](https://www.youtube.com/watch?v=9PvFCbiL67c): Claude Opus 5.6 and GPT-6.3 Astra on the same 44 problems.
+
 ## How one test works
 
 Take one of the practice companies, `company-2d888b59be7e6ce2`. It has 39 people on the eve of the problem, and it lives for 720 days in my simulator.
