@@ -8,14 +8,14 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 
 from topaus_bench.scoring import TIMELY_DAYS
-from topaus_bench.story import (KIND_OF_WORK, POINTS, RANGE, SHORT, SURE, TOGETHER, TOOLS, _capital, _companies, _days, _gap, _listed, amount, percent, points, rounded)
+from topaus_bench.story import (KIND_OF_WORK, NUMBERS, POINTS, RANGE, SHORT, SURE, TOGETHER, TOOLS, _capital, _companies, _days, _gap, _listed, amount, percent, points, rounded)
 
 # The order in which models stand, everywhere: the order of the two runs. It was fixed before the second was read, and it ranks nobody.
 FIXED = ("opus-graded", "sonnet-graded", "haiku-graded", "sol-graded", "astra-graded", "luna-graded")
 RIVAL, INFORMED, TRAINED = "change-posterior", "change-posterior-informed", "change-posterior-learned"
 HOLDS = f"{SURE} times in a hundred"
-COUNTED = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
 HALF = 0.5
+TENTHS = 10
 FEW = 0.1          # a share of false alarms under which their count is small enough to move by luck
 NONE = "–"
 LOUDEST = 2         # how many models are looked at to say what ringing often goes with
@@ -41,11 +41,20 @@ TOLD = (
 
 
 def count(number: int) -> str:
-    return COUNTED[number] if number < len(COUNTED) else f"{number:,}"
+    return NUMBERS[number] if number in NUMBERS else f"{number:,}"
 
 
 def _of(c: Mapping) -> str:
     return f"{c['count']} of {c['of']}"
+
+
+def tenths(alarms: Sequence[Mapping]) -> str:
+    """How often several models raised a false alarm, as a share that holds for each of them; nothing where that is not more than half."""
+    least = min((a["share"] for a in alarms), default=0)
+    if least <= HALF:
+        return ""
+    whole = int(TENTHS * least)
+    return f"in {'more than' if TENTHS * least > whole else 'at least'} {count(whole)} in ten healthy companies"
 
 
 def side(versus: Mapping) -> int:
@@ -242,8 +251,8 @@ def result(first: Mapping, second: Mapping, asked_as: Mapping[str, Mapping], pro
     # The models that met fewer companies, each with what it met.
     part = [m for m in order if met[m]["companies"] < everybody["companies"]]
     shown, days = order[0], plan["yardstick"]
-    loud = lambda m: model[m]["false_alarms"]["share"] > HALF  # noqa: E731
     noisy = [m for m in order if side(early[m]) < 0]
+    often = tenths([model[m]["false_alarms"] for m in noisy])
     joined = second["both_runs"]
     both = joined["counts"]
     spent = {m: model[m]["middle_company"] for m in order}
@@ -270,7 +279,7 @@ def result(first: Mapping, second: Mapping, asked_as: Mapping[str, Mapping], pro
         f"{_listed(more)} named more problems in time than the rival, set to about as many false alarms. Luck alone does not explain it."
         + (" Beside a stronger program, trained on this simulator and described below, no such lead holds firm." if beaten else "") if more else "",
         f"{_listed(same)} cannot be told apart from the rival. That does not make them equal: the test cannot say which is ahead." if same else "",
-        (f"{_listed(fewer)} named fewer" + (f", and raised the alarm almost everywhere: in {_listed([_of(model[m]['false_alarms']) for m in noisy])} healthy companies. After how many of those would you still pick up?" if all(map(loud, noisy)) else
+        (f"{_listed(fewer)} named fewer" + (f", and raised the alarm {often}, {_listed([_of(model[m]['false_alarms']) for m in noisy])}. After how many of those would you still pick up?" if often else
                                             f". The false alarms: {_listed([_of(model[m]['false_alarms']) for m in noisy])} healthy companies.")) if fewer else "",
         (f"The model that named the most in each of the two runs: on the {best['primary']['first']['of']} problems that both met, {name[best['first']]} named {best['primary']['first']['count']} and {name[best['second']]} {best['primary']['second']['count']}. "
          + ("The two cannot be told apart." if not best["together"]["excludes_zero"] else f"{pair_word(name[best['first']], name[best['second']], best)}, by more than luck explains.")),
@@ -299,7 +308,7 @@ def result(first: Mapping, second: Mapping, asked_as: Mapping[str, Mapping], pro
         ("h2", "result-title", f"{_capital(count(len(more)))} of the {count(len(order))} AI models named more problems in time than one short program with no AI in it."),
         ("lead", "result-short", " ".join(s for s in (
             f"{_listed(more)} did." if more else "", f"This test cannot tell {_listed(same)} from the short program." if same else "",
-            f"{_listed(fewer)} named fewer" + (", and raised the alarm in most of the companies where nothing was wrong." if all(map(loud, noisy)) else ".") if fewer else "",
+            f"{_listed(fewer)} named fewer" + (f", and raised the alarm {often.replace('healthy companies', 'of the companies where nothing was wrong')}." if often else ".") if fewer else "",
             "Beside a stronger program, which had studied this simulator first, no model is firmly ahead." if beaten else "",
             "Here is what was counted, what each side knew, and how far this can be trusted.") if s)),
         ("h3", None, "How an answer can be graded"),

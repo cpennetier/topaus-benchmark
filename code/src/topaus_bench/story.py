@@ -1092,10 +1092,20 @@ def _gap(difference: float) -> str:
     return f"{said} point{'' if said.lstrip('+' + MINUS) == str(1) else 's'}"
 
 
-def limit(checked: Mapping) -> str:
-    """How far the simulator's companies were found to resemble real ones, from the record of that check."""
-    kept = checked["kept_out"]
-    count = lambda verdict: sum(k["verdict"] == verdict for k in kept)  # noqa: E731
-    return (f"Its companies were compared with published figures about real companies. The simulator was tuned on {checked['fitted']['of']} such comparisons, "
-            f"{checked['fitted']['by_design']} of them limits it was built to stay inside, and it matches {checked['fitted']['held']} of them: that shows only that the tuning worked. "
-            f"The real test is the {len(kept)} comparisons kept out of the tuning: it matched {count('passed')}, missed {count('missed')}, and {count('inconclusive')} could not be settled.")
+NUMBERS = dict(enumerate(("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")))
+
+
+def limit(checked: Mapping, used: str) -> str:
+    """How far the simulator's companies resemble real ones, from the record of that check: what was done, and what it shows, without its counts, which the
+    protocol gives. `used` is how many of the kinds of company the test uses, in words. No sentence says or implies that the check is passed while it is not."""
+    found = {verdict: any(k["verdict"] == verdict for k in checked["kept_out"]) for verdict in ("passed", "missed", "inconclusive")}
+    open_ = found["missed"] or found["inconclusive"]
+    short = " and ".join(s for s in ("others do not yet" if found["missed"] else "", "others cannot be settled yet" if found["inconclusive"] and not found["missed"] else "a few cannot be settled" if found["inconclusive"] else "") if s)
+    aside = ("all agree today" if not open_ else f"some agree today, {short}" if found["passed"] else f"none agrees today: {short}")
+    return (f"The simulator makes {NUMBERS[checked['kinds']]} kinds of company, from start-ups of a few people to mature firms, and this test uses {used} of them. Within a kind each company is drawn at random, "
+            "inside limits set with the help of figures published about real companies. So a question can be put to hundreds of companies, and answered with a margin of error. "
+            "The method is the usual one: tune on some published figures, then compare with others that were kept aside. That the first agree shows only that the tuning worked. "
+            f"Of those kept aside, {aside}. "
+            + ("That is where the work is, and I look for more figures to compare with. " if open_ else "I look for more figures to compare with. ")
+            + "The companies are plausible. They are not real, and no amount of agreement would make them so. "
+            + "The exact counts are in the written rules of the test (PROTOCOL.md).")

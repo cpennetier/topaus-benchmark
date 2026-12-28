@@ -672,15 +672,34 @@ def test_a_study_of_another_engine_than_the_releases_is_refused(tmp_path, monkey
         assert not (tmp_path / "out").exists()
 
 
-def test_the_limit_is_the_checks_own_count():
+def test_the_limit_says_what_the_check_shows_and_leaves_its_counts_to_the_protocol(tmp_path):
     checked = json.loads(replay.CHECKED.read_text())
-    words = story.limit(checked)
-    kept = checked["kept_out"]
-    assert f"was tuned on {checked['fitted']['of']} such comparisons" in words and f"the {len(kept)} comparisons kept out of the tuning: it matched {sum(k['verdict'] == 'passed' for k in kept)}," in words
-    assert sum(k["verdict"] in ("passed", "missed", "inconclusive") for k in kept) == len(kept)
+    words = story.limit(checked, "five")
+    kept = [k["verdict"] for k in checked["kept_out"]]
+    assert set(kept) == {"passed", "missed", "inconclusive"} and "Of those kept aside, some agree today, others do not yet and a few cannot be settled." in words
+    # The kinds are the check's own number, and the test's own: nine made, five used.
+    release = json.loads((replay.ROOT / "releases" / "panel.json").read_text())
+    assert checked["kinds"] == 9 and len(release["recipes"]) == 5 == len(replay.outcome.KINDS) and "The simulator makes nine kinds of company" in words and "this test uses five of them" in words
+    # No count in the passage, nor anywhere on the page; they are where it sends the reader.
+    assert not re.search(r"\d", words) and words.endswith("The exact counts are in the written rules of the test (PROTOCOL.md).")
+    protocol = " ".join(replay.PROTOCOL.read_text(encoding="utf-8").split())
+    assert f"{checked['fitted']['of']} fitted comparisons held on fresh companies; of {len(kept)} comparisons held out, {kept.count('passed')} passed, {kept.count('missed')} missed and {kept.count('inconclusive')} were inconclusive." in protocol
+    replay.build(replay.RECORDINGS, tmp_path / "out")
+    page = " ".join(re.sub(r"<[^>]+>", " ", (tmp_path / "out" / "index.html").read_text(encoding="utf-8")).replace("\N{NO-BREAK SPACE}", " ").split())
+    assert words in page and not re.search(r"\b(?:133|91) (?:such|of them)|\b24 comparisons|matched 10|missed 8", page)
+    # The page's list of limits says the same of the companies as the passage does.
+    assert "They behave like companies" not in page and ("some of those comparisons do not agree yet" in page) == ("missed" in kept)
+    # Every way the check can come out has its words, and none of them says or implies that it is passed while a comparison is open.
+    says = {("passed",): "all agree today.", ("missed",): "none agrees today: others do not yet.", ("inconclusive",): "none agrees today: others cannot be settled yet.",
+            ("passed", "missed"): "some agree today, others do not yet.", ("passed", "inconclusive"): "some agree today, others cannot be settled yet.",
+            ("missed", "inconclusive"): "none agrees today: others do not yet and a few cannot be settled.", ("passed", "missed", "inconclusive"): "some agree today, others do not yet and a few cannot be settled."}
+    for verdicts, end in says.items():
+        said = story.limit({"kinds": 9, "kept_out": [{"verdict": v} for v in verdicts]}, "five")
+        assert f"Of those kept aside, {end}" in said and "The companies are plausible. They are not real, and no amount of agreement would make them so." in said and ("That is where the work is" in said) == (verdicts != ("passed",))
+        assert "shows only that the tuning worked" in said and not re.search(r"validat|proven|realistic|\baccurate", said, re.IGNORECASE)
 
 
 def test_the_header_is_the_wordmark_alone_and_the_limit_is_filled(run, shock, tmp_path):
     build(run, [shock], ["model", "team-detector"], tmp_path)
     page = (tmp_path / "out" / "index.html").read_text()
-    assert "{{" not in page and "kept out of the tuning" in page and 'class="wordmark">TOPAUS<' in page and "c-header__mark" not in page and "c-footer__mark" not in page
+    assert "{{" not in page and "compare with others that were kept aside" in page and 'class="wordmark">TOPAUS<' in page and "c-header__mark" not in page and "c-footer__mark" not in page

@@ -148,6 +148,16 @@ def test_the_words_follow_the_ranges(run):
         assert low == 0 or high == 0 or row[5].rstrip("*") == (f"{first} named more" if low > 0 else f"{second} named more" if high < 0 else "Cannot be told apart")
 
 
+def test_how_often_a_model_rings_for_nothing_is_said_from_its_share():
+    share = lambda *of: outcome.tenths([{"share": s} for s in of])  # noqa: E731
+    assert [share(0.84, 0.87), share(0.8, 0.9), share(0.61), share(0.5, 0.9), share()] == ["in more than eight in ten healthy companies", "in at least eight in ten healthy companies", "in more than six in ten healthy companies", "", ""]
+    shares = [run["models"][m]["false_alarms"]["share"] for run, m in ((FIRST, "haiku-graded"), (SECOND, "luna-graded"))]
+    assert all(s > 0.8 for s in shares) and min(shares) < 0.9
+    parts = told()
+    assert any(s.startswith("Haiku 5.5 and GPT-6 Luna named fewer, and raised the alarm in more than eight in ten healthy companies, 98 of 116 and 101 of 116.") for s in part(parts, "result-shows"))
+    assert "raised the alarm in more than eight in ten of the companies where nothing was wrong." in part(parts, "result-short") and "almost everywhere" not in json.dumps(parts)
+
+
 def test_a_pair_whose_word_is_not_its_file_s_is_refused():
     run = deepcopy(SECOND)
     run["across_runs"]["pairs"][0]["say"] = "first named more"
@@ -605,13 +615,15 @@ def test_no_figure_of_a_running_text_can_be_cut_from_its_of(tmp_path, monkeypatc
     markup = page(tmp_path, monkeypatch)
     text = [re.sub(r"<[^>]+>", "", m[2]) for m in re.finditer(r"<(p|li|h[1-6])\b[^>]*>(.*?)</\1>", markup, re.DOTALL)]
     assert any("\N{NO-BREAK SPACE}of\N{NO-BREAK SPACE}" in t for t in text) and any("\N{NO-BREAK SPACE}of\N{NO-BREAK SPACE}the\N{NO-BREAK SPACE}" in t for t in text)
-    cut = re.compile(rf"\d[\d.,]*%?\s(?:of\sthe|of|and|to)\s[+−]?\$?\d|(?<![\w.\N{{NO-BREAK SPACE}}])\d(?:[\d.,]*\d)?%?\s(?:{replay.COUNTS})\b|\bof(?:\sthe)?\s\d")
+    cut = re.compile(rf"\d[\d.,]*%?\s(?:of\sthe|of|and|to)\s[+−]?\$?\d|(?<![\w.\N{{NO-BREAK SPACE}}])\d(?:[\d.,]*\d)?%?\s(?:{replay.COUNTS})\b|\b(?i:{replay.WORDED})\s(?:{replay.COUNTS})\b|\bof(?:\sthe)?\s\d")
     # A number holds the word it counts, and no other: not a "this" that follows a day, and never two words, which a narrow column could not hold.
     for said, kept in (("30 days", "30_days"), ("3 minutes", "3_minutes"), ("113 companies", "113_companies"), ("1.0 million tokens", "1.0_million tokens"), ("116 healthy companies", "116_healthy companies"),
-                       ("By day 581 this company", "By day 581 this company"), ("14 where", "14 where"), ("of the 44 problems", "of_the_44_problems"), ("on day 90 to day 720", "on day 90 to day 720")):
+                       ("By day 581 this company", "By day 581 this company"), ("14 where", "14 where"), ("of the 44 problems", "of_the_44_problems"), ("on day 90 to day 720", "on day 90 to day 720"),
+                       ("nine kinds of company", "nine_kinds of company"), ("Nine kinds", "Nine_kinds"), ("five of them", "five of them"), ("ten points are ten more", "ten_points are ten more"), ("often two", "often two")):
         assert replay._kept(said) == kept.replace("_", "\N{NO-BREAK SPACE}"), said
     # The browser check looks for the same words, from the same list.
-    assert replay.COUNTS in (Path(__file__).parent / "browser" / "site-check.mjs").read_text(encoding="utf-8")
+    script = (Path(__file__).parent / "browser" / "site-check.mjs").read_text(encoding="utf-8")
+    assert script.count(f"(?:{replay.COUNTS})") == 2 and "|".join(f"[{w[0].upper()}{w[0]}]{w[1:]}" for w in replay.WORDED.split("|")) in script
     assert any("\N{NO-BREAK SPACE}points" in t for t in text)
     # In a table the same is one piece: a difference with its unit; a range has no room for it on a phone, and gives it in its heading.
     cells = re.findall(r"<td[^>]*>(.*?)</td>", markup)

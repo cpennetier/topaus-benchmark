@@ -825,7 +825,9 @@ UNIT = r"(?:points?|million)\b"
 # a number are never held: a piece that cannot break must fit the narrowest column it can stand in.
 COUNTS = ("cases|closed|companies|company|comparisons|day|days|false|healthy|kinds|looks|million|minutes|models|pairs|people|point|points|practice|problems|questions|readers|records|"
           "row|rows|teams|times|tokens|turns|uses|watches|ways")
-JOINED = re.compile(rf"[+−]?\$?\d[\d.,]*%? (?:of the|of|and|to) (?=[+−]?\$?\d)|(?<![\w.\N{{NO-BREAK SPACE}}])[+−]?\$?\d(?:[\d.,]*\d)?%? (?=(?:{COUNTS})\b)|\bof(?: the)? (?=\d)")
+# The same for a number written as a word.
+WORDED = "two|three|four|five|six|seven|eight|nine|ten"
+JOINED = re.compile(rf"[+−]?\$?\d[\d.,]*%? (?:of the|of|and|to) (?=[+−]?\$?\d)|(?<![\w.\N{{NO-BREAK SPACE}}])[+−]?\$?\d(?:[\d.,]*\d)?%? (?=(?:{COUNTS})\b)|\b(?i:{WORDED}) (?=(?:{COUNTS})\b)|\bof(?: the)? (?=\d)")
 
 
 # The name of a model and its version, on either side of the space between them: "Claude Opus 5.6", "GPT-6.2 Sol".
@@ -965,7 +967,7 @@ def build(recordings: Path, out: Path, base: str | None = None, links: Sequence[
     filled["links"] = "".join(f'\n          <a class="c-link t-ui t-link" href="{html.escape(address)}">{html.escape(words)}</a>' for words, address in LINKS)
     filled["footer"] = "".join(f'<li><a class="t-nav" href="{html.escape(address)}">{html.escape(words)}</a></li>' for words, address in links)
     filled["footer"] = f'<nav aria-label="Elsewhere"><ul class="c-footer__legal">{filled["footer"]}</ul></nav>' if links else ""
-    filled["limit"] = html.escape(story.limit(json.loads(CHECKED.read_text(encoding="utf-8"))))
+    filled["limit"] = html.escape(story.limit(json.loads(CHECKED.read_text(encoding="utf-8")), outcome.count(len(outcome.KINDS))))
     front = re.sub(r"\{\{(.+?)\}\}", lambda m: filled[m[1]], page)
     front = _held(_unbroken(_under(front, base) if base else front), models)
     if picture:

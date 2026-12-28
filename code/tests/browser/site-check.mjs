@@ -131,7 +131,7 @@ const broken = () => {
     const texts = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
     let whole = 0;
     while (texts.nextNode()) {
-      for (const m of texts.currentNode.data.matchAll(/[+−]?\$?\d[\d.,]*%?[ \u00a0](?:of[ \u00a0]the|of|and|to)[ \u00a0][+−]?\$?\d[\d.,]*%?|(?<![\w.\u00a0])[+−]?\$?\d(?:[\d.,]*\d)?%?[ \u00a0](?:cases|closed|companies|company|comparisons|day|days|false|healthy|kinds|looks|million|minutes|models|pairs|people|point|points|practice|problems|questions|readers|records|row|rows|teams|times|tokens|turns|uses|watches|ways)\b|\bof(?:[ \u00a0]the)?[ \u00a0]\d+|\b(?:Claude[ \u00a0])?[A-Z][a-z]+[ \u00a0]\d+\.\d+|\b[A-Z]{2,}-\d[\d.]*[ \u00a0][A-Z][a-z]+/g)) {
+      for (const m of texts.currentNode.data.matchAll(/[+−]?\$?\d[\d.,]*%?[ \u00a0](?:of[ \u00a0]the|of|and|to)[ \u00a0][+−]?\$?\d[\d.,]*%?|(?<![\w.\u00a0])[+−]?\$?\d(?:[\d.,]*\d)?%?[ \u00a0](?:cases|closed|companies|company|comparisons|day|days|false|healthy|kinds|looks|million|minutes|models|pairs|people|point|points|practice|problems|questions|readers|records|row|rows|teams|times|tokens|turns|uses|watches|ways)\b|\b(?:[Tt]wo|[Tt]hree|[Ff]our|[Ff]ive|[Ss]ix|[Ss]even|[Ee]ight|[Nn]ine|[Tt]en)[ \u00a0](?:cases|closed|companies|company|comparisons|day|days|false|healthy|kinds|looks|million|minutes|models|pairs|people|point|points|practice|problems|questions|readers|records|row|rows|teams|times|tokens|turns|uses|watches|ways)\b|\bof(?:[ \u00a0]the)?[ \u00a0]\d+|\b(?:Claude[ \u00a0])?[A-Z][a-z]+[ \u00a0]\d+\.\d+|\b[A-Z]{2,}-\d[\d.]*[ \u00a0][A-Z][a-z]+/g)) {
         whole += /^[+−$\d]/.test(m[0]);
         const range = document.createRange();
         range.setStart(texts.currentNode, m.index);
