@@ -224,7 +224,7 @@ are off unless asked for.
 
 ## Checks
 
-`make test` runs the tests. They need no engine. Two of them read open runs that this repository does not hold, and are skipped unless `TOPAUS_BENCH_RUNS` names their folder.
+`make test` runs the tests, in about nine minutes. They need pytest: `bench/bin/pip install pytest==9.0.1`, then `PYTHON=$PWD/bench/bin/python make test`. They need no engine. Two of them read open runs that this repository does not hold, and are skipped unless `TOPAUS_BENCH_RUNS` names their folder.
 
 On a Mac, 23 tests of `tests/test_makers.py` fail when Python runs from an environment inside your home folder or a temporary one. They start small programs in a sandbox that hides those
 folders, and so hides that Python too. The benchmark is not at fault. With a Python installed elsewhere, such as Homebrew's with the packages in it, they pass. On other systems they are skipped.

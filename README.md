@@ -319,6 +319,10 @@ Ignore the mean that Harbor prints; read these lines.
 **4. Send your own agent.** `code/kaggle/agent_quiet.py` is a whole one in forty lines. For a language model, use one of Harbor's own: `--agent claude-code --model <model>`.
 For all 44 companies, give `--path ../companies`. `code/kaggle/README.md` has every rule, every limit and every refusal.
 
+A language model needs its own sign-in inside the container. If the run ends with "Not logged in", that sign-in is missing.
+Start with one company: `--path build/tasks/<company>`. With Claude Haiku 5.5, one company took me about ten minutes and about 340 tool calls.
+A model may stop before day 720. Harbor does not tell it to go on; its last answer then stands to the end.
+
 **5. See what your agent did.** One page a company, which opens with a double click: the company's days, what your model believed each time it looked, what it asked before it answered, when it called.
 What I had planted, and the score, stay hidden until you ask. It works for any maker's model.
 
@@ -338,6 +342,7 @@ I tried it on practice companies: a page of advice cut the false alarms of a sma
 bench/bin/python kaggle/task_compare.py jobs/<your job> --companies ../companies
 ```
 
+The job must hold at least one healthy company and one with a problem; otherwise the comparison stops and says so.
 The first line says which prompt your agent was given. If the prompt was yours, or if its folder no longer shows which one it was, it says **NOT COMPARABLE** with the results above. Only open companies are read.
 
 An agent sees `instruction.md` and four tools. It must never see `tests/` or `solution/`: the answers are in there.
@@ -378,7 +383,7 @@ said on the practice companies: only their counts, and the recordings that the s
 
 ## What has not been proven
 
-- No language model has yet been tested inside the containers. The reference answer and the silent agent have, on two companies.
+- One language model, Claude Haiku 5.5, has watched one company through the containers, with its own program running outside them. No model has yet run wholly inside them. The reference answer and the silent agent have, on two companies.
 - The simulator was checked against published figures kept aside for that. Fewer than half of those comparisons passed: 10 of 24, 8 failed and 6 could not decide. The companies are plausible. They are not real.
 
 ## Licence
