@@ -51,7 +51,11 @@ ARMS = {
 
 # Versions of the words for the experiment of 25 December 2026 (PROTOCOL.md, section 10). They are apart from `ARMS`, which `ablations.py` runs whole.
 VERSIONS = {"all-three": Arm((), adds=("method", "normal", "examples"))}
-EVERY = ARMS | VERSIONS
+# The words of the third run without the three task parameters (PROTOCOL.md, section 10, 30 December 2026): its days of beginning, its least strength and its length are left out.
+WITHHELD = {"no-parameters": Arm(((
+    "becomes at least one and a half times\nworse, and it stays so for about half a year. If there is one, there is only one, and it begins between day 120 and day 450.",
+    "becomes\nworse. If there is one, there is only one."),))}
+EVERY = ARMS | VERSIONS | WITHHELD
 
 
 def reworded(words: str, arm: str | None, pace: Pace = Pace()) -> str:

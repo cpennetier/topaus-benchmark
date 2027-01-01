@@ -9,6 +9,7 @@ from collections.abc import Mapping, Sequence
 
 from topaus_bench.scoring import TIMELY_DAYS
 from topaus_bench.story import (KIND_OF_WORK, NUMBERS, POINTS, RANGE, SHORT, SURE, TOGETHER, TOOLS, _capital, _companies, _days, _gap, _listed, amount, percent, points, rounded)
+from topaus_bench.third import LEVEL
 
 # The order in which models stand, everywhere: the order of the two runs. It was fixed before the second was read, and it ranks nobody.
 FIXED = ("opus-graded", "sonnet-graded", "haiku-graded", "sol-graded", "astra-graded", "luna-graded")
@@ -69,8 +70,8 @@ def word(versus: Mapping, other: str = "the rival") -> str:
 
 
 def pair_word(first: str, second: str, found: Mapping) -> str:
-    """What a pair of models shows, by the range that holds for all the pairs it was read with. Every wording of a pair comes from here."""
-    if not found["together"]["excludes_zero"]:
+    """What a pair of models shows, by the range that holds for all the pairs it was read with, or its own where it was read alone. Every wording of a pair comes from here."""
+    if not found.get("together", found["primary"])["excludes_zero"]:
         return "Cannot be told apart"
     return f"{first if found['primary']['difference_points'] > 0 else second} named more"
 
@@ -189,8 +190,8 @@ def _trained(found: Mapping, plan: Mapping, last: str) -> list[tuple]:
     missing = plan["read_on"] - at["of"]
     return [
         ("h4", None, "The trained program"),
-        ("p", "result-trained", f"I built it to find out whether the rival was too easy to beat. It is the program above, sent to school. It studied {plan['taught']} other companies of this simulator, to learn how often things go wrong "
-                                "in each kind of company and how sure to be for each problem, and it is told which kind it is reading. No model had any of this. In the words of the trade, all three programs are "
+        ("p", "result-trained", f"I built it to find out whether the rival was too easy to beat. It is the program above, sent to school. From the healthy versions of {plan['taught']} other companies of this simulator it learned how often things go wrong "
+                                "in each kind of company, and from those and their versions with a problem, how sure to be for each problem. It is told which kind it is reading. No model had any of this. In the words of the trade, all three programs are "
                                 "Bayesian change detectors; only this one has its usual rates fitted to data."),
         ("p", None, f"It was tried on {plan['read_on']} practice companies that it had not studied, each built again with each of its possible problems. What could not be planted, or changed nothing, is left out"
                     + (f", and so is {count(missing)} that changed as much by itself" if missing else "") + f". That leaves {at['of']} healthy companies and {every['versions']:,} with a problem, of which the yardstick can see {every['of']}. "
@@ -230,11 +231,91 @@ def _where(kinds: Sequence[Mapping], lead: str, name: str, alarms: Mapping, usua
             f"More than half of them are in {_listed(most)}.")
 
 
-def result(first: Mapping, second: Mapping, asked_as: Mapping[str, Mapping], problems: Mapping[str, str], told: Mapping, trained: Mapping, plan: Mapping, met_trained: Mapping | None = None, programs: Mapping[str, str] = {}) -> list[tuple]:
+def joined_up(first: Mapping, second: Mapping, told: Mapping, met_trained: Mapping | None, third: Mapping) -> tuple[dict, dict, dict | None]:
+    """The second run's totals and those of the two later programs, once a third run has sent a model of it to the rest of the list: that model
+    stands on every company everywhere, and the six are counted on the companies that all of them then met. Nothing else changes."""
+    new = third["models"]
+    models = {m: new.get(m, v) for m, v in second["models"].items()}
+    rows = {m: {"name": v["name"], **{k: v[k]["own"] for k in ("primary", "second")}, "false_alarms": v["false_alarms"]} for m, v in (first["models"] | models).items()}
+    counts = first["counts"]
+    both = {"counts": {"companies": counts["companies_met_by_each_model"]} | {k: counts[k] for k in ("struck", "quiet", "struck_and_readable")}, "rows": rows | {RIVAL: first["program"]["at_its_frozen_level"]}}
+    return ({**second, "models": models, "both_runs": both}, {**told, "models": told["models"] | dict.fromkeys(new, third["informed"])},
+            {**met_trained, "models": met_trained["models"] | dict.fromkeys(new, third["trained"])} if met_trained else None)
+
+
+def _ranged(found: Mapping) -> tuple[str, str]:
+    """A difference of two shares and its range, in points."""
+    return _gap(POINTS * found["value"]), f"{points(POINTS * found['low'])} to {points(POINTS * found['high'])}"
+
+
+def _third(third: Mapping, before: Mapping, closed: Mapping | None, name: Mapping[str, str], date: str) -> list[tuple]:
+    """The third run: a model's two parts beside the whole, and two models without three of the facts they are told. `before` is the second run as it was read."""
+    (m, now), = third["models"].items()
+    was, parts, made, who = before["models"][m], third["parts"], third["parts"]["measures"], name[m]
+    one, other = parts["companies"]
+    row = lambda said, which, rival, trained: [said, _of(made["in_time"][which]), rival, trained, _of(made["before_the_end"][which]), _of(made["false_alarms"][which])]  # noqa: E731
+    beside = lambda model: _of(model["primary"]["against_the_program"]["program"])  # noqa: E731
+    early, late = (None, None) if closed is None else (compared(closed["models"][m]["in_time"]["deciding"]), compared(third["trained"]["in_time"]["deciding"]))
+    gaps = {k: _ranged(made[k]["second_less_first"]) for k in made}
+    apart = [k for k in made if not made[k]["second_less_first"]["low"] <= 0 <= made[k]["second_less_first"]["high"]]
+    trained = "" if early is None else (
+        f" The trained program stands beside it too. On the first {one} companies alone it named {early['model']['count']} against {early['program']['count']}, with a range from {' to '.join(points(e) for e in early[RANGE])}"
+        + (": a lead that I did not claim." if not firm(closed["models"][m]) else ".")
+        + f" On all {one + other} it is {late['model']['count']} against {late['program']['count']}, with a range from {' to '.join(points(e) for e in late[RANGE])}: "
+        + {0: "the two cannot be told apart.", 1: f"{who} named more.", -1: f"{who} named fewer."}[side(late)])
+    bare, pieces = third["without"]["models"], third["without"][f"parts_of_{m}"]
+    order = [n for n in name if n in bare]
+    words = lambda n, k: bare[n]["measures"][k]  # noqa: E731
+    told_apart = [n for n in order if words(n, "in_time")["differs"]]
+    loose = [n for n in order if not words(n, "in_time")["differs"] and not words(n, "in_time")["without_less_with"]["low"] <= 0 <= words(n, "in_time")["without_less_with"]["high"]]
+    again, pairs = third["again"], third["again"]["pairs"]
+    first_piece, second_piece = pieces
+    return [
+        ("h3", "result-third", "The third run"),
+        ("p", "third-why", f"The two runs left {who} on half of the list. So a third run sent it to the other {other} companies. It also sent {_listed([name[n] for n in order])} once more to the first {one}, without three of the facts that the instructions give. "
+                           f"Its questions and its way of counting were written down after the results of the first two were known, and before its first watch; what was added later has its date in the written rules. It was read on {date}."),
+        ("figure", "two-parts", "Exploratory", {
+            "title": f"{who} in its two parts, and together.",
+            "shows": "What this shows: what it named on the companies it met first, on those it met after the first results were known, and on all of them. The two programs are each set to about as many false alarms as the model raised on the companies of the row.",
+            "head": ["Companies", "Named in time", "The rival", "The trained program", "Named before the end", "False alarms"],
+            "rows": [row(f"The first {one}", "first", beside(was), _of(early["program"]) if early else NONE), row(f"The other {other}", "second", NONE, NONE),
+                     [f"All {one + other}", _of(now["primary"]["own"]), beside(now), _of(late["program"]) if late else NONE, _of(now["second"]["own"]), _of(now["false_alarms"])]],
+            "caption": f"No program was set beside the other {other} alone.",
+        }),
+        ("p", "third-parts", f"The second part, less the first: {gaps['in_time'][0]} in time (range {gaps['in_time'][1]}), {gaps['before_the_end'][0]} before the end ({gaps['before_the_end'][1]}) and {gaps['false_alarms'][0]} in false alarms ({gaps['false_alarms'][1]}). "
+                             + ("The parts are not shown to differ, which is no proof that they are alike." if not apart else "The parts differ, so the whole is to be read with both beside it.") + trained),
+        ("p", "third-prompt", f"One thing stays open. {who} ran inside Codex, its maker’s tool, which gives the model a system prompt of its own before my instructions. Codex served two system prompts in turn during the third run, and which company had which is not known; "
+                              f"the digest of the prompt used for the first {one} companies was not recorded. A digest is a code that changes when the text does."),
+        ("h4", None, "Without three of the facts"),
+        ("p", None, "The instructions tell a model between which days a problem can start, how much worse it makes things at the least, and that it lasts about half a year. How much of a result rests on being told? Two models watched the same companies again with these three facts left out, and everything else as before."),
+        ("figure", "without-facts", "Exploratory", {
+            "title": "Two models, with the three facts and without them: problems named in time.",
+            "shows": f"What this shows: the same model on the same {bare[order[0]]['companies']} companies, once with the facts and once without.",
+            "head": ["Model", "With the facts", "Without", "Difference", "Range, in points", "What it says"],
+            "rows": [[name[n], _of(words(n, "in_time")["with"]), _of(words(n, "in_time")["without"]), *_ranged(words(n, "in_time")["without_less_with"]), "Differs" if words(n, "in_time")["differs"] else "No difference shown"] for n in order],
+            "caption": "The word comes from a test fixed beforehand, which looks only at the problems that one of the two watches named and the other did not, and is made stricter because two models are tested.",
+        }),
+        ("p", "without-words", " ".join(s for s in (
+            *(f"{name[n]}’s range leaves zero out, and the test does not: {words(n, 'in_time')['only_with']} problems were named only with the facts and {words(n, 'in_time')['only_without'] or 'none'} only without, which chance alone could do (p = {words(n, 'in_time')['p_holm']:.2f}, where under {LEVEL:g} was asked)." for n in loose),
+            *(f"{name[n]}: before the end, {_of(words(n, 'before_the_end')['with'])} with the facts and {_of(words(n, 'before_the_end')['without'])} without; false alarms, {_of(words(n, 'false_alarms')['with'])} and {_of(words(n, 'false_alarms')['without'])}. "
+              f"The middle right alarm came {bare[n]['median_delay']['with']:g} days after the yardstick’s day with the facts, and {bare[n]['median_delay']['without']:g} without." for n in order),
+            "" if told_apart else "No difference shown is no proof that the three facts are worth nothing: with so few problems, only a large one would show.") if s)),
+        ("p", "without-tools", f"{who} met these companies in two parts. On the first {first_piece['companies']} it named {first_piece['measures']['in_time']['with']['count']} with the facts and {first_piece['measures']['in_time']['without']['count']} without, of {first_piece['measures']['in_time']['with']['of']}; "
+                               f"on the last {second_piece['companies']}, {second_piece['measures']['in_time']['with']['count']} and {second_piece['measures']['in_time']['without']['count']}, of {second_piece['measures']['in_time']['with']['of']}. What is said above of its two system prompts holds here too. "
+                               f"{name[again['model']]} ran in two versions of Claude Code, {again['tool_versions'][0]} with the facts and {again['tool_versions'][1]} without. To see whether that matters, it watched {again['companies']} companies a third time in the newer version, with the facts. "
+                               f"That watch came out otherwise than the first on {_of({'count': pairs['first and third']['disagree'], 'of': pairs['first and third']['of']})} and than the second on {pairs['second and third']['disagree']}; those two differ from each other on {pairs['first and second']['disagree']}. "
+                               + ("So the version may be a part of the difference." if again["caution"] else "So few companies cannot show that the versions are the same.")),
+    ]
+
+
+def result(first: Mapping, second: Mapping, asked_as: Mapping[str, Mapping], problems: Mapping[str, str], told: Mapping, trained: Mapping, plan: Mapping, met_trained: Mapping | None = None, programs: Mapping[str, str] = {}, third: Mapping | None = None) -> list[tuple]:
     """The parts of the result, in their order. `first` and `second` are the totals of the two runs, `told` those of the rival told three more facts,
     `trained` those of the trained program on open companies, `met_trained` its reading of the closed ones once there is one; `plan` holds what the
     protocol says of how many companies there are, of their kinds, and of who was sent where, and how long after the start the yardstick sees a
-    problem; `programs` says what each other program does."""
+    problem; `programs` says what each other program does; `third` holds the totals of the third run, which joins a model's two parts."""
+    before, closed = second, met_trained
+    if third:
+        second, told, met_trained = joined_up(first, second, told, met_trained, third)
     runs = {m: run for run in (first, second) for m in run["models"]}
     order = [m for m in FIXED if m in runs]
     model = {m: runs[m]["models"][m] for m in order}
@@ -259,6 +340,7 @@ def result(first: Mapping, second: Mapping, asked_as: Mapping[str, Mapping], pro
     pairs = [(p, run) for run, found in (("first", first["model_against_model"]), ("second", second["model_against_model"]), ("across", second["across_runs"]["pairs"])) for p in found]
     everyone = name | {second["first_look"]["model"]: second["first_look"]["rows"][second["first_look"]["model"]]["name"]}
     ways = {"first named more": 1, "second named more": -1, "cannot be told apart": 0}
+    alone = third["pairs"]["rows"] if third else []
     for p, _ in pairs:
         if "say" in p and ways[p["say"]] != (0 if not p["together"]["excludes_zero"] else 1 if p["primary"]["difference_points"] > 0 else -1):
             raise ValueError(f"{name[p['first']]} against {name[p['second']]}: the file says “{p['say']}”, and its ranges do not")
@@ -269,7 +351,7 @@ def result(first: Mapping, second: Mapping, asked_as: Mapping[str, Mapping], pro
     # Beside a model that seldom rings, the rival has to be so sure that it names fewer than it usually does: that explains a wide difference.
     strict = [m for m in order if side(early[m]) > 0 and early[m]["program"]["count"] < usual[m]["primary"]["count"]]
     top = {run: max((m for m in order if runs[m] is of), key=lambda m: (joined["rows"][m]["primary"]["count"], m)) for run, of in (("first", first), ("second", second))}
-    best = next(p for p, run in pairs if run == "across" and {p["first"], p["second"]} == set(top.values()))
+    best = next(p for p in (*alone, *(p for p, run in pairs if run == "across")) if {p["first"], p["second"]} == set(top.values()))
     careful = [f"Why is the difference of {name[m]} so {'wide' if early[m]['difference_points'] > 0 else 'small'}? {name[m]} raised a false alarm in only {_of(model[m]['false_alarms'])} healthy companies. To ring that rarely, the rival has to wait until it is almost certain, "
                f"and it names {_of(early[m]['program'])}. At its usual setting it names {usual[m]['primary']['count']}, with {usual[m]['false_alarms']['count']} false alarms. So a part of the {_gap(early[m]['difference_points']).lstrip('+')} comes from how careful the rival had to be."
                for m in strict]
@@ -282,7 +364,7 @@ def result(first: Mapping, second: Mapping, asked_as: Mapping[str, Mapping], pro
         (f"{_listed(fewer)} named fewer" + (f", and raised the alarm {often}, {_listed([_of(model[m]['false_alarms']) for m in noisy])}. After how many of those would you still pick up?" if often else
                                             f". The false alarms: {_listed([_of(model[m]['false_alarms']) for m in noisy])} healthy companies.")) if fewer else "",
         (f"The model that named the most in each of the two runs: on the {best['primary']['first']['of']} problems that both met, {name[best['first']]} named {best['primary']['first']['count']} and {name[best['second']]} {best['primary']['second']['count']}. "
-         + ("The two cannot be told apart." if not best["together"]["excludes_zero"] else f"{pair_word(name[best['first']], name[best['second']], best)}, by more than luck explains.")),
+         + ("The two cannot be told apart." if not best.get("together", best["primary"])["excludes_zero"] else f"{pair_word(name[best['first']], name[best['second']], best)}, by more than luck explains.")),
         *(_reading(maker, [m for m in order if runs[m] is run], name, spent, joined["rows"]) for maker, run in (("the first run", first), ("the second run", second))),
         " ".join(f"Much of what {name[m]} gains is time. It is ahead of the rival by {_gap(early[m]['difference_points']).lstrip('+')} when the problem must be named in time, and by {_gap(late[m]['difference_points']).lstrip('+')} when any day before its end will do."
                  for m in order if side(early[m]) > 0 and m not in strict and 2 * late[m]["difference_points"] < early[m]["difference_points"] and late[m]["difference_points"] > 0),
@@ -316,7 +398,8 @@ def result(first: Mapping, second: Mapping, asked_as: Mapping[str, Mapping], pro
                     "a problem that I plant on a day I choose by lot. Until that day the two versions are identical, row for row. Whatever differs afterwards comes from the problem."),
         ("p", None, "A model reads one of the two versions, the healthy one or the one with the problem. It never sees the other, and nobody tells it that there is another. These companies were made for the test. No model had seen them, and they stay closed, so this part of the page gives totals and shows no company."),
         ("p", "result-runs", f"The test was held in two runs, on the same companies. The first had the {count(len(first['models']))} Claude models, {_listed([name[m] for m in order if runs[m] is first])}; it was read on {date[id(first)]}. "
-                             f"The second had the {count(len(second['models']))} GPT models, {_listed([name[m] for m in order if runs[m] is second])}; it was read on {date[id(second)]}."),
+                             f"The second had the {count(len(second['models']))} GPT models, {_listed([name[m] for m in order if runs[m] is second])}; it was read on {date[id(second)]}."
+                             + (f" A third, decided once those results were known, sent {_listed([name[m] for m in third['models']])} to the companies that it had not met. Its figures below are on all of them, and the third run has a part of its own further down." if third else "")),
         ("h3", None, "The words"),
         ("dl", "result-words", [
             ("Alarm", "The model says that a problem has started, names it, and would call management. Only the first alarm counts: otherwise one could go through the list of problems until one fits."),
@@ -342,7 +425,9 @@ def result(first: Mapping, second: Mapping, asked_as: Mapping[str, Mapping], pro
         ("p", "result-astra", " ".join([*(
             f"{name[m]} met {met[m]['companies']} of the {everybody['companies']}, not others: its {met[m]['struck_and_readable']} problems are {met[m]['struck_and_readable']} of the {everybody['struck_and_readable']}. "
             for m in part), f"The list is the same for all, in the same order, and {name['astra-graded']} was sent to the first {plan['sent']}, to stay within the weekly limit of a subscription. It met {met['astra-graded']['companies']} of them; in the other {count(plan['sent'] - met['astra-graded']['companies'])}, as in the {plan['listed'] - everybody['companies']} above, there was nothing to test. The number was put in the written rules of the test on {plan['decided']}, before any result was read. "
-            "Where two models are compared, both are counted on the companies that both met."]) if "astra-graded" in part else "Where two models are compared, both are counted on the companies that both met."),
+            "Where two models are compared, both are counted on the companies that both met."]) if "astra-graded" in part else
+            "".join(f"{name[m]} met them in two parts. The list is the same for all, in the same order, and the second run sent it to the first {plan['sent']}, to stay within the weekly limit of a subscription; that number was put in the written rules of the test on {plan['decided']}, before any result was read. "
+                    f"It met {third['parts']['companies'][0]} of them. The third run sent it to the rest of the list, where it met {third['parts']['companies'][1]}, after the first results were known." for m in third["models"]) if third else "Where two models are compared, both are counted on the companies that both met."),
         ("h3", "result-rival", "The rival"),
         ("p", None, "A score alone says little: perhaps a simple program does as well. So a benchmark needs a rival to beat."),
         ("p", None, "Every day, mine counts what happened: in each team, the tasks that failed; in the whole company, the contracts signed for the selling time spent, the customers lost, the new projects, and the published market figure. "
@@ -410,6 +495,7 @@ def result(first: Mapping, second: Mapping, asked_as: Mapping[str, Mapping], pro
          + "".join(f" Beside {name[m]} this program too had to be very careful: at its own usual setting it named {round(own(m)['timely_as_said']['value'] * own(m)['timely_as_said']['families'])} of the {own(m)['timely_as_said']['families']}, with {own(m)['false_alarms']['count']} false alarms in {own(m)['false_alarms']['of']} healthy companies." for m in learned)),
         *_trained(trained, plan, "" if met_trained else NOT_MET),
         *(_closed(met_trained, plan, name, {m: model[m]["false_alarms"] for m in order}, more) if met_trained else ()),
+        *(_third(third, before, closed, name, third["what"].split(" on ")[1].split(":")[0]) if third else ()),
         ("h3", "result-closer", "For whoever wants to look closer"),
         ("figure", "model-pairs", "Secondary reading", {
             "title": "The models two by two.",
@@ -418,11 +504,13 @@ def result(first: Mapping, second: Mapping, asked_as: Mapping[str, Mapping], pro
             "rows": [[f"{name[p['first']]} against {name[p['second']]}", _of(p["primary"]["first"]), _of(p["primary"]["second"]), _gap(p["primary"]["difference_points"]), f"{points(p['together']['low'])} to {points(p['together']['high'])}",
                       pair_word(name[p["first"]], name[p["second"]], p) + ("" if p.get("would_stand_with_all_twelve", True) else MARKED), f"{p['false_alarms']['first']} and {p['false_alarms']['second']}, of {p['false_alarms']['of']}"] for p, _ in pairs],
             "caption": f"Nothing makes the false alarms of two models equal, so both counts stand beside each difference. The pairs were read in three groups, those inside each run and those that join the two, and each range is wide enough to hold for all the pairs of its group at once. "
-                       f"A {MARKED} marks a word that would not stand if the {PAIRS_ALL} pairs that hold a model of the second run were held together.",
+                       f"A {MARKED} marks a word that would not stand if the {PAIRS_ALL} pairs that hold a model of the second run were held together."
+                       + (f" {_listed([name[m] for m in third['models']])} stands here on the {third['parts']['companies'][0]} companies that it met first. On all {everybody['companies']}, each pair read by itself: "
+                          + "; ".join(f"{_gap(p['primary']['difference_points'])} beside {name[p['second']]} ({' to '.join(points(e) for e in p['primary'][RANGE])})" for p in alone) + ". These ranges are not widened for being five." if third else ""),
         }),
         ("figure", "kinds-first", "Description", {"title": f"The same problems, by kind: the {everybody['struck_and_readable']} of the first run.", **_kinds(first["sooner"]["by_problem"], first["sooner"]["model"], {m: name[m] for m in order if runs[m] is first}, f"of the {everybody['struck_and_readable']} that the yardstick can see", problems, True)}),
         ("p", "kinds-lead", _where(first["sooner"]["by_problem"], first["sooner"]["model"], name[first["sooner"]["model"]], model[first["sooner"]["model"]]["false_alarms"], first["program"]["at_its_frozen_level"]["false_alarms"])),
-        ("figure", "kinds-second", "Description", {"title": "The same problems, by kind: the second run.", **_kinds(second["sooner"]["by_problem"], second["sooner"]["model"], {m: name[m] for m in order if runs[m] is second}, "on the companies that the three of them met", problems, False)}),
+        ("figure", "kinds-second", "Description", {"title": "The same problems, by kind: the second run.", **_kinds(second["sooner"]["by_problem"], second["sooner"]["model"], {m: name[m] for m in order if runs[m] is second}, "on the companies that the three of them met" + (" in the second run" if third else ""), problems, False)}),
         ("figure", "first-look", "First look", {
             "title": f"A seventh model, for a first look only: {few['name']}.",
             "shows": f"What this shows: what {few['name']} did on the {look['counts']['companies']} companies it met, {look['counts']['struck']} with a problem and {look['counts']['quiet']} healthy, beside two programs on the same ones. Each count stands with its margin of error.",

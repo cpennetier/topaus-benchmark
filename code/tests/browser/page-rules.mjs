@@ -16,6 +16,7 @@ export const gathered = () => {
     toldMore: rows('told-more'),
     trained: rows('with-trained'),
     pairs: rows('model-pairs'),
+    twoParts: rows('two-parts'),
     order: [...document.querySelectorAll('#result .c-figure')].map((figure) => figure.id),
     closed: range.toString(),
     money: [...document.querySelectorAll('#result p, #result figcaption')].filter((node) => !node.querySelector('p')).map((node) => [text(node), text(node.closest('.c-figure') || node)]),
@@ -49,13 +50,15 @@ function money(sentences) {
   });
 }
 
-const ORDER = ['the-companies', 'told-sides', 'same-companies', 'in-time', 'before-end', 'told-more', 'with-trained', 'model-pairs', 'kinds-first', 'kinds-second', 'first-look', 'readers-figure'];
+const ORDER = ['the-companies', 'told-sides', 'same-companies', 'in-time', 'before-end', 'told-more', 'with-trained', 'two-parts', 'without-facts', 'model-pairs', 'kinds-first', 'kinds-second', 'first-look', 'readers-figure'];
 
 export function rules(page) {
   const wrong = [...against(page.inTime), ...against(page.beforeEnd), ...against(page.toldMore), ...against(page.trained), ...money(page.money)];
   if ([page.inTime, page.beforeEnd, page.toldMore].some((rows) => rows.length < 6)) wrong.push('a model of the result is not on the page');
   // The trained program's table stands once that program has read the closed companies.
-  if (page.order.join() !== ORDER.filter((id) => id !== 'with-trained' || page.trained.length).join()) wrong.push('the figures of the result do not stand in their order');
+  // So do the two figures of the third run, once it is read.
+  const stands = (id) => (id === 'with-trained' ? page.trained.length : id === 'two-parts' || id === 'without-facts' ? page.twoParts.length : true);
+  if (page.order.join() !== ORDER.filter(stands).join()) wrong.push('the figures of the result do not stand in their order');
   if (!page.pairs.length || !page.pairs.every((row) => / against /.test(row[0]) && /^\d+ and \d+, of \d+$/.test(row[6]))) wrong.push('the models two by two are not told with their false alarms');
   if (/\bday \d|Company \d/.test(page.closed)) wrong.push('the result of the closed companies names a day or a company');
   // The middle company is said with what it is, where its figures stand; the run's own limit is said where the numbers are called development numbers.

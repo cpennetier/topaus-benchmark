@@ -30,6 +30,11 @@ def spread(all_: list[Family], count: int | None) -> list[Family]:
     return [family for i in range(count) for family in found[(2 * i + 1) * len(found) // (2 * count)]]
 
 
+def later(all_: list[Family], after: int) -> list[Family]:
+    """The companies after the first `after` in the run's order, each with its siblings."""
+    return [family for siblings in in_turn(all_)[after:] for family in siblings] if after else all_
+
+
 def only(all_: list[Family], cells: list[str]) -> list[Family]:
     """The families of the recipes, or of the recipes' problems, that are named."""
     found = [f for f in all_ if not cells or {f.recipe, f"{f.recipe}/{f.plant.problem}"} & set(cells)]
@@ -105,6 +110,9 @@ def main() -> None:
     parser.add_argument("--investigate", action="append", default=[], metavar="NAME",
                         help="also run this language model of data/investigators.json; NAME~2 is a second run of it. Finished episodes are kept")
     parser.add_argument("--families", type=int, help="only this many families, spread evenly over the split, for a pilot")
+    parser.add_argument("--after", type=int, default=0, metavar="N", help="leave out the first N companies in the run's order; --families then counts from there")
+    parser.add_argument("--meets", type=int, metavar="N", help="of the companies chosen, only the first N to which a language model is sent; they must have been built")
+    parser.add_argument("--count", action="store_true", help="only say how many companies are chosen and how many of them language models are sent to")
     parser.add_argument("--only", action="append", default=[], metavar="RECIPE[/PROBLEM]",
                         help="only these families, so that several machines share a survey; the release's list of problems stays whole")
     parser.add_argument("--part", metavar="I/N", help="only the I-th of N shares of the companies, every cell alike")
@@ -142,7 +150,15 @@ def main() -> None:
                     "packages": {p: version(p) for p in ("numpy", "scipy", "pyarrow")}}
             with drawn_from(engine, release.populations, args.lab or args.checkout) as source:
                 everyone = list(families(release, args.split, key, source.drawn and source.drawn.units))
-                chosen = spread(part(only(named(everyone, args.companies), args.only), args.part), args.families)
+                chosen = spread(later(part(only(named(everyone, args.companies), args.only), args.part), args.after), args.families)
+                if args.meets is not None or args.count:
+                    sent = [siblings for siblings in in_turn(chosen) if plan.meets(siblings)]
+                    if args.count:
+                        print(f"{len(in_turn(chosen))} companies, {len(sent)} of them met by a language model")
+                        return
+                    if args.meets > len(sent):
+                        sys.exit(f"only {len(sent)} companies are built and met by a language model")
+                    chosen = [family for siblings in sent[:args.meets] for family in siblings]
                 if not run_split(source, plan, chosen, note, args.workers, until):
                     sys.exit("Stopped before the end. Run the same command again to go on, or with --score-only to read what there is.")
         if sealed:          # another investigator may still have to meet these companies

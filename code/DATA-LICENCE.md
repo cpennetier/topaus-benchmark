@@ -33,7 +33,7 @@ training a model on them for commercial purposes.
 show a model any of them.
 
 The programs that read, score and draw them are code, and stay under Apache 2.0. So do the files of totals, `site/first-run.json`,
-`site/second-run.json`, `site/forecasts.json`, `data/informed-sealed.json`, `data/trained.json`, `data/trained-sealed.json` and `data/yardstick-days.json`: they hold counts, shares and ranges over many companies, and no company's record, day or answer. Anyone may reuse them.
+`site/second-run.json`, `site/third-run.json`, `site/forecasts.json`, `data/informed-sealed.json`, `data/trained.json`, `data/trained-sealed.json` and `data/yardstick-days.json`: they hold counts, shares and ranges over many companies, and no company's record, day or answer. Anyone may reuse them.
 
 The recordings include outputs of AI models, at present Anthropic's Claude models. Their use may also be subject to the terms of the model's maker.
 

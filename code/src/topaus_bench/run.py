@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import tempfile
 import threading
 import time
@@ -206,6 +207,17 @@ def read_distance(value: Mapping) -> Distance:
 AT_ONCE = 2
 
 
+class Spent(RuntimeError):
+    """What an investigator may use of its subscription is used. Nothing of this episode is kept, and nobody else is sent."""
+
+
+class Breach(RuntimeError):
+    """A tool that is none of the episode's ran. The model is stopped, and this company is not met again."""
+
+
+AGAIN = 1        # how often a company is met again after the harness lost its episode
+
+
 @dataclass(frozen=True)
 class Plan:
     """What to do with every family. Without programs a run only measures what the plants moved."""
@@ -241,10 +253,42 @@ class Plan:
 
         It sees the one side the family shows, because two companies that are equal to the byte until the change give it away;
         none where the plant did nothing or the company did as much by itself, nor on the half that levels are chosen on, where no table is read."""
-        if family.shown in SIDES and family.half == "evaluation" and not pointless:
+        if self._sends(family) and not pointless:
             name = episode_id(self.key, family, family.shown)
             for investigator, drive in self.models.items():
                 yield name, drive, self.out / "episodes" / investigator / f"{name}.json"
+
+    @staticmethod
+    def _sends(family: Family) -> bool:
+        return family.shown in SIDES and family.half == "evaluation"
+
+    def meets(self, siblings: Sequence[Family]) -> bool:
+        """Whether language models are sent to this company, once it has been built and measured."""
+        there = [f for f in siblings if self._sends(f) and self.measured(f).exists()]
+        return any(not self.pointless(f, json.loads(self.measured(f).read_text(encoding="utf-8"))) for f in there)
+
+    def lost(self, path: Path) -> list[dict]:
+        """The episodes an investigator had with one company that ended by no fault of its model, once it had begun to work. `path` is
+        where the one that is kept belongs."""
+        kept = self.out / "lost" / path.parent.name / path.name
+        return json.loads(kept.read_text(encoding="utf-8")) if kept.exists() else []
+
+    def given_up(self, path: Path) -> bool:
+        lost = self.lost(path)
+        return len(lost) > AGAIN or any(one["breach"] for one in lost)
+
+    def meet(self, built: Built, drive: Drive, path: Path) -> None:
+        """One episode. One that is lost is written down, and the next that is kept says so."""
+        begun: list = []
+        try:
+            kept = play(built, built.family.shown, path.stem, drive, self.release.shares(self.split, built.family.recipe), begun)
+        except Exception as error:
+            # Before the first thing a model does nothing is lost: a sign-in, a network or a check that failed.
+            if begun and not isinstance(error, Spent) or isinstance(error, Breach):
+                write_json(self.out / "lost" / path.parent.name / path.name, [*self.lost(path), {
+                    "when": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "error": f"{type(error).__name__}: {error}"[:500], "breach": isinstance(error, Breach)}])
+            raise
+        write_json(path, kept | ({"lost_before": lost} if (lost := self.lost(path)) else {}))
 
     def measured(self, family: Family) -> Path:
         return self.out / "truth" / "families" / f"{family.id}.json"
@@ -262,7 +306,7 @@ class Plan:
         if not self._programs_done(family):
             return False
         pointless = self.pointless(family, json.loads(self.measured(family).read_text(encoding="utf-8")))
-        return all(path.exists() for *_, path in self.episodes(family, pointless))
+        return all(path.exists() or self.given_up(path) for *_, path in self.episodes(family, pointless))
 
     def run(self, source: CompanySource, family: Family, twin: dict | None = None) -> None:
         """Build one family, measure it, let every program read both its companies and send the models through one."""
@@ -277,11 +321,11 @@ class Plan:
         except tuple(UNBUILT) as error:
             write_json(self.unbuilt(family), {"family": asdict(family), "why": UNBUILT[type(error)], "reason": str(error)})
             return
-        for name, drive, path in self.episodes(family, self.pointless(family, json.loads(self.measured(family).read_text(encoding="utf-8")))):
-            if not path.exists():
+        for _, drive, path in self.episodes(family, self.pointless(family, json.loads(self.measured(family).read_text(encoding="utf-8")))):
+            if not path.exists() and not self.given_up(path):
                 if (self.out / "STOP").exists():
                     return
-                write_json(path, play(built, family.shown, name, drive, self.release.shares(self.split, family.recipe)))
+                self.meet(built, drive, path)
 
     def _read(self, built: Built) -> None:
         """What every program says of both companies, on every day."""
@@ -315,14 +359,24 @@ def run_split(source: CompanySource, plan: Plan, families: Sequence[Family], not
             raise ValueError(f"{plan.out} holds a run of another configuration or engine: see {name}")
         write_json(before, value)
 
+    spent, failed = threading.Event(), []
+
     def one(siblings: Sequence[Family]) -> bool:
         twin: dict = {}
         for family in siblings:
             if plan.done(family):
                 continue
-            if time.monotonic() >= until or (plan.out / "STOP").exists():
+            if time.monotonic() >= until or spent.is_set() or (plan.out / "STOP").exists():
                 return False
-            plan.run(source, family, twin)
+            try:
+                plan.run(source, family, twin)
+            except (Spent, Breach) as used:
+                spent.set()
+                print(f"Stopped: {used}", file=sys.stderr, flush=True)
+                return False
+            except Exception as error:      # the other companies go on, and the run says so when it has written down what there is
+                failed.append(error)
+                return False
             if not plan.done(family):           # told to stop between two of its episodes
                 return False
         return True
@@ -335,18 +389,30 @@ def run_split(source: CompanySource, plan: Plan, families: Sequence[Family], not
     write_json(plan.out / "truth" / "key.json", known | {
         episode_id(plan.key, f, side): {"family": f.id, "side": side} for f in built for side in SIDES})
     mine, asked = set(plan.models) or {"programs"}, max(len(families), before.get("families", 0))
-    stopped = set(before.get("stopped", ())) - (mine if finished and len(families) == asked else set()) | (set() if finished else mine)
+    # A model that stopped is named until it has met as many companies as it was sent to.
+    waits = {name: before.get("sent_to", {}).get(name, asked) for name in before.get("stopped", ())}
+    waits = {n: size for n, size in waits.items() if not (finished and n in mine and len(families) >= size)}
+    waits |= {} if finished else {n: max(len(families), waits.get(n, 0)) for n in mine}
+    lost = {d.name: sorted(p.stem for p in d.glob("*.json") if plan.given_up(p)) for d in (plan.out / "lost").glob("*")}
     write_json(plan.out / "manifest.json", {
+        **({"lost": found} if (found := {n: names for n, names in sorted(lost.items()) if names}) else {}),
         "release": plan.release.digest(), "families": asked, "built": len(list((plan.out / "truth" / "families").glob("*.json"))),
-        **({"unfinished": True, "stopped": sorted(stopped)} if stopped else {}),
+        **({"unfinished": True, "stopped": sorted(waits), "sent_to": waits} if waits else {}),
         "programs": list(investigators.PROGRAMS) if plan.programs else before.get("programs", []),
         "models": sorted(set(before.get("models", ())) | set(plan.models)), **note})
+    if failed:
+        raise failed[0]
     return finished
 
 
-def play(built: Built, side: str, name: str, drive: Drive, shares: Mapping[str, float]) -> dict:
-    """One episode, as everything that was shown and done."""
+def play(built: Built, side: str, name: str, drive: Drive, shares: Mapping[str, float], begun: list | None = None) -> dict:
+    """One episode, as everything that was shown and done. `begun` gets what its investigator did, even if the episode is lost."""
     events: list[dict] = []
-    episode = Episode(name, built.release.visits, lambda days: built.shown(side, days), tuple(shares), listen=events.append)
+
+    def hear(event: dict) -> None:
+        events.append(event)
+        if begun is not None and event["action"]["type"] != "arrive":
+            begun.append(event["action"]["type"])
+    episode = Episode(name, built.release.visits, lambda days: built.shown(side, days), tuple(shares), listen=hear)
     session = drive(episode, shares)
     return {"id": name, "events": events, "reports": [asdict(r) for r in episode.reports], "session": session}

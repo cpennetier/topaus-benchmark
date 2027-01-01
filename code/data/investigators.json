@@ -14,6 +14,8 @@
  "opus-fixed-pace": {"as": "opus-graded", "arm": "fixed-pace"},
  "haiku-all-three": {"as": "haiku-graded", "arm": "all-three"},
  "sonnet-all-three": {"as": "sonnet-graded", "arm": "all-three"},
+ "opus-no-parameters": {"as": "opus-graded", "arm": "no-parameters"},
+ "astra-no-parameters": {"as": "astra-graded", "arm": "no-parameters"},
  "luna-graded": {"program": "codex", "model": "gpt-6-luna", "effort": "high", "ask": "graded"},
  "sol-graded": {"program": "codex", "model": "gpt-6.2-sol", "effort": "high", "ask": "graded"},
  "astra-graded": {"program": "codex", "model": "gpt-6.3-astra", "effort": "high", "ask": "graded"},

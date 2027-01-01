@@ -6,12 +6,14 @@ tools, the caps and the shape of what is recorded are the same. What keeps each 
 1. Codex runs as its own local server, in the mode where a thread has the tools its caller gives and no other. Before each
    episode it is pointed at an address on this machine that records what it would send: exactly the four tools, its own system
    prompt and our words, or nothing runs.
-2. Antigravity runs a custom agent without its default tools. It keeps four generic ones, `LEFT`, and shows its model none of ours, so
-   the agent's one line of instructions holds their descriptions. Before each episode it is pointed at the same kind of address,
-   whose answers make it use each of the four on a file planted in its own folder: it must send only what is written here, and
-   never the file. A call of any other tool ends the run.
+2. Antigravity runs a custom agent without its default tools. It keeps three generic ones, `LEFT`. It shows its model our four, or
+   one tool that calls them all, as it picks for each process, so the agent's one line of instructions holds their descriptions.
+   Before each episode it is pointed at the same kind of address, whose answers make it use each tool on a file planted in its
+   own folder: it must send only what is written here, and never the file. Any other tool that runs ends the run.
 3. Both start in an empty directory, inside a sandbox of the operating system that hides every file under the users' and the
    temporary folders but the program's own, and starts no other program than itself and the pipe to the harness.
+
+Both programs update themselves; TOPAUS_CODEX and TOPAUS_ANTIGRAVITY name a copy that stays as it is for a whole run.
 
 No key reaches a program, so each runs on its subscription. A subscription's meter is read before and after."""
 from __future__ import annotations
@@ -36,14 +38,19 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from typing import Any
 
-from topaus_bench import claude, mcp
+from topaus_bench import arms, claude, mcp
 from topaus_bench.claude import _COUNTS, _end, _signal, CONTINUE, Failed, IDLE, instructions, Refused
 from topaus_bench.env import Episode
+from topaus_bench.run import Breach, Spent
 
 CODEX = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 ANTIGRAVITY = str(Path.home() / ".gemini" / "bin" / "agy")
-LEFT = ("call_mcp_tool", "list_resources", "read_resource", "manage_task")     # what Antigravity cannot be made to drop
+LEFT = ("list_resources", "read_resource", "manage_task")     # what Antigravity cannot be made to drop
+GENERIC = "call_mcp_tool"                                     # its one tool for a server's tools
+OWN = {f"mcp_{mcp.NAME}_{name}": name for name in mcp.TOOLS}  # their names where it shows them instead; it picks one way or the other for each process
 WEEK = 92                       # percent of a subscription's week used at which nothing is started: its owner needs the rest
+WINDOW = 10                     # percent of Google's five hours that must be left to start: several episodes share them
+CAPS = claude.Caps(seconds=3 * 3600)      # Codex asks for one action a turn, so its 600 actions are 600 turns: 18 seconds each
 ANSWERS = 60                    # seconds a program has to answer the harness, which is no work of its model
 _KEPT = {"HOME", "PATH", "USER", "LOGNAME", "SHELL", "LANG", "LC_ALL", "TERM"}
 
@@ -58,11 +65,15 @@ class Maker:
     effort: str
     ask: str
     command: tuple[str, ...] = ()
+    arm: str | None = None         # one of `arms.EVERY` that changes words only
 
 
 def named(name: str) -> Callable[[Episode, Mapping[str, float]], dict]:
     """The driver of one investigator, whoever made it. `name~2` is a second run of `name`."""
-    given = json.loads((claude.ROOT / "data" / "investigators.json").read_text(encoding="utf-8"))[name.partition("~")[0]]
+    everyone = json.loads((claude.ROOT / "data" / "investigators.json").read_text(encoding="utf-8"))
+    given = everyone[name.partition("~")[0]]
+    if "arm" in given and "program" in (usual := everyone[given["as"]]):
+        given = usual | {"arm": given["arm"]}
     if "program" not in given:
         return partial(claude.investigate, model=claude.Model.named(name))
     return partial(investigate, maker=Maker(name=name, **given))
@@ -129,7 +140,7 @@ def box(base: Path, starts: Sequence[str], reads: Sequence[Path], hides: Sequenc
 
 def _spare(used: float) -> None:
     if used >= WEEK:
-        raise Refused(f"{used}% of the subscription's week is used; nothing starts at {WEEK}%")
+        raise Spent(f"{used}% of the subscription's week is used; nothing starts at {WEEK}%")
 
 
 _WORDS = "What do you see?"          # what a program is told while its requests are read
@@ -207,6 +218,7 @@ class _Boxed:
     """What the two programs that run in a sandbox share."""
 
     _process: _Process | None = None
+    shown: str | None = "directly"        # how its model was given the four tools
 
     def cut(self) -> None:
         """End it from the clock's thread; what it was saying ends with it."""
@@ -226,7 +238,7 @@ class Codex(_Boxed):
     def __init__(self, maker: Maker, base: Path, episode: Episode, tools: mcp.Tools, heard: Heard) -> None:
         self._maker, self._base, self._tools, self._heard = maker, base, tools, heard
         self._offered = [{"type": "function", **t} for t in mcp.described(episode.problems, maker.ask)]
-        self._command = maker.command or (CODEX,)
+        self._command = maker.command or (os.environ.get("TOPAUS_CODEX", CODEX),)
         self.version = subprocess.run([*self._command, "--version"], capture_output=True, text=True, timeout=60, check=True).stdout.strip()
         catalogue = json.loads(subprocess.run([*self._command, "debug", "models"], capture_output=True, text=True, timeout=60, check=True).stdout)["models"]
         self._own = next((m["base_instructions"] for m in catalogue if m["slug"] == maker.model), None)
@@ -335,7 +347,7 @@ class Codex(_Boxed):
             elif "id" in message and method:
                 raise Refused(f"Codex asked for {method}")
             elif method == "item/started" and item.get("type") not in _SILENT:
-                raise Refused(f"Codex did something that is no tool of the episode: {item.get('type')}")
+                raise Breach(f"Codex did something that is no tool of the episode: {item.get('type')}")
             elif method == "item/completed" and item.get("type") == "agentMessage":
                 self._heard.text(item["text"])
             elif method == "item/completed" and item.get("type") == "contextCompaction":
@@ -347,7 +359,10 @@ class Codex(_Boxed):
                 self._heard.close(last["inputTokens"] - last["cachedInputTokens"], last["cachedInputTokens"], last["outputTokens"])
             elif method == "turn/completed":
                 turn = params["turn"]
-                yield "answered" if turn["status"] == "completed" else f"failed: {turn.get('error') or turn['status']}"
+                error = turn.get("error") or {}
+                if error.get("codexErrorInfo") == "usageLimitExceeded":
+                    raise Spent(error.get("message"))
+                yield "answered" if turn["status"] == "completed" else f"failed: {error or turn['status']}"
                 continue
             yield None
 
@@ -379,6 +394,7 @@ mcpServers: {servers}
 ---
 {line}
 """
+_LIMIT = re.compile(r"usage limit|quota|RESOURCE_EXHAUSTED", re.I)
 _STAND_IN = "gemini-4-hydrogen-low"      # a model it accepts without a sign-in, to read what it sends
 
 
@@ -387,14 +403,15 @@ class Antigravity(_Boxed):
 
     def __init__(self, maker: Maker, base: Path, episode: Episode, tools: mcp.Tools, heard: Heard) -> None:
         self._maker, self._base, self._heard = maker, base, heard
-        self._command = maker.command or (ANTIGRAVITY,)
+        self._command = maker.command or (os.environ.get("TOPAUS_ANTIGRAVITY", ANTIGRAVITY),)
         self.version = self._run("--version")
         self._episode, self._tools = episode, tools
         self._projects = Path.home() / ".gemini" / "config" / "projects"
         # It shows its model that a server exists, and not what its tools are.
-        self._line = f"Use the tools of the server `{mcp.NAME}` with `call_mcp_tool`. They are: {json.dumps(mcp.described(episode.problems, maker.ask))}"
+        self._line = f"Use the tools of the server `{mcp.NAME}` each by its own name or, where only that is offered, through `call_mcp_tool`. They are: {json.dumps(mcp.described(episode.problems, maker.ask))}"
         self._doors: list[tuple[Path, socket.socket, threading.Thread]] = []
         self._limit = episode.limits.seconds + 10
+        self.shown: str | None = None
 
     def _start(self, model: str, tools: mcp.Tools, address: str | None = None) -> _Process:
         door = self._base / f"s{len(self._doors)}"
@@ -446,9 +463,11 @@ class Antigravity(_Boxed):
     def begin(self) -> dict:
         self.check()
         meter = self.meter()
-        if not meter.get("five_hour_left_percent") or "weekly_left_percent" not in meter:
-            raise Failed(f"no Gemini allowance can be read or is left: {meter}")
+        if not {"five_hour_left_percent", "weekly_left_percent"} <= meter.keys():
+            raise Failed(f"no Gemini allowance can be read: {meter}")
         _spare(100 - meter["weekly_left_percent"])
+        if meter["five_hour_left_percent"] < WINDOW:
+            raise Spent(f"{meter['five_hour_left_percent']}% of Gemini's five hours is left; nothing starts under {WINDOW}%")
         self._start(self._maker.model, self._tools)
         return meter
 
@@ -473,6 +492,8 @@ class Antigravity(_Boxed):
                 self._step(event["step_update"])
             elif kind == "result":
                 result = event["result"]
+                if result["status"] != "SUCCESS" and _LIMIT.search(str(result.get("error"))):
+                    raise Spent(result["error"])
                 yield "answered" if result["status"] == "SUCCESS" else f"failed: {result.get('error') or result['status']}"
                 continue
             yield None
@@ -482,11 +503,18 @@ class Antigravity(_Boxed):
             self._heard.text(step.get("text_delta", ""))
             if step["state"] != "ACTIVE" and (used := step.get("usage")):
                 self._heard.close(used["input_tokens"], used["cache_read_tokens"], used["output_tokens"])
+        elif step["step_type"] == "tool" and step["state"] == "DONE" and (name := step["tool_info"]["name"]) not in LEFT:
+            if name not in OWN and name != GENERIC:
+                raise Breach(f"Antigravity ran {name}, which is no tool of the episode")
+            self.shown = "directly" if name in OWN else "through one generic tool"
         elif step["step_type"] == "tool" and step["state"] == "ACTIVE":
             name, given = step["tool_info"]["name"], step["tool_info"].get("parameters") or {}
-            if name not in LEFT:
-                raise Refused(f"Antigravity used {name}, which is no tool of the episode")
-            called = (given.get("ToolName"), given.get("Arguments")) if name == "call_mcp_tool" else (name, given)
+            if name in OWN:
+                called = OWN[name], {k: v for k, v in given.items() if k != "toolSummary"}      # a field it adds for its own screen
+            elif name == GENERIC:
+                called = given.get("ToolName"), given.get("Arguments")
+            else:       # a name nobody has is the model's mistake, and the program tells it so; one that runs ends the episode, above
+                called = name, given
             # The call follows the answer that made it.
             (self._heard.turns[-1]["calls"].append({"name": called[0], "input": called[1]}) if self._heard.turns else self._heard.call(*called))
 
@@ -503,8 +531,9 @@ class Antigravity(_Boxed):
         # It keeps a project of every folder it was started in; those of this episode are ours to remove.
         here = f'"{(self._base / "empty").as_uri()}"'
         for project in self._projects.glob("*.json"):
-            if here in project.read_text(encoding="utf-8"):
-                project.unlink()
+            with contextlib.suppress(FileNotFoundError):       # episodes side by side each remove their own
+                if here in project.read_text(encoding="utf-8"):
+                    project.unlink()
 
 
 # What it puts around our words: the time of day, and the model's name.
@@ -535,7 +564,7 @@ def left_problems(sent: Sequence[dict], line: str, mark: str, calls: int) -> lis
     out = []
     for request in sent:
         names = sorted(t["name"] for group in request.get("tools") or [] for t in group.get("functionDeclarations") or [group])
-        if names != sorted(LEFT):
+        if names not in (sorted([*LEFT, GENERIC]), sorted([*LEFT, *OWN])):
             out.append(f"tools: {names}")
         if (told := "".join(p["text"] for p in request["systemInstruction"]["parts"]).strip()) != f"<System Prompt>\n{line}\n</System Prompt>":
             out.append(f"system prompt: {len(told)} characters")
@@ -587,25 +616,35 @@ def _converse(program: Any, episode: Episode, heard: Heard, caps: claude.Caps, o
     raise Failed(f"the program ended: {program.last()}")
 
 
-def investigate(episode: Episode, shares: Mapping[str, float], *, maker: Maker, caps: claude.Caps = claude.Caps()) -> dict:
+def _last_reading(program: Any) -> dict:
+    """The meter after an episode. The episode is over and stands, so a reading that fails is written down and loses nothing."""
+    try:
+        return program.spent()
+    except Exception as error:
+        return {"unread": f"{type(error).__name__}: {error}"[:300]}
+
+
+def investigate(episode: Episode, shares: Mapping[str, float], *, maker: Maker, caps: claude.Caps = CAPS) -> dict:
     """Let the model take one episode to its end, as `claude.investigate` does."""
+    if maker.arm is not None and (arms.EVERY[maker.arm].tools != arms.TOOLS or not arms.EVERY[maker.arm].pace.free):
+        raise Refused(f"{maker.arm} changes the tools or the pace, and another maker's model is only given other words")
     with tempfile.TemporaryDirectory(prefix="tb-", dir="/tmp") as made:
         base = Path(made).resolve()
         (base / "empty").mkdir()
         episode.ask = maker.ask
-        opening = f"{instructions(maker.ask, shares, episode.visits)}\n\n{mcp.arrival(episode.reset()[0])}"
+        opening = f"{instructions(maker.ask, shares, episode.visits, maker.arm)}\n\n{mcp.arrival(episode.reset()[0])}"
         finished = threading.Event()
         heard = Heard(maker.model, lambda: episode.today)
         program = PROGRAMS[maker.program](maker, base, episode, mcp.Tools(episode, finished.set), heard)
         try:
             before = program.begin()
             ended, continues = _converse(program, episode, heard, caps, opening, finished)
-            after = program.spent()
+            after = _last_reading(program)
         finally:
             program.stop()
     if ended == "finished" and not episode.over:          # its last action was spent before the last day
         ended = "actions"
     left = 0 if ended == "finished" else episode.abandon(ended)
-    return {"investigator": maker.name, "program": maker.program, "version": program.version, "model": maker.model, "answered_by": sorted({t["model"] for t in heard.turns}), "effort": maker.effort, "ask": maker.ask,
-            "caps": asdict(caps), "ended": ended, "days_unwatched": left, "seconds": round(heard.seconds, 1), "usage": heard.spent(),
+    return {"investigator": maker.name, "program": maker.program, "version": program.version, "model": maker.model, "answered_by": sorted({t["model"] for t in heard.turns}), "effort": maker.effort, "ask": maker.ask, **({} if maker.arm is None else {"arm": maker.arm}),
+            "tools_shown": program.shown, "caps": asdict(caps), "ended": ended, "days_unwatched": left, "seconds": round(heard.seconds, 1), "usage": heard.spent(),
             "compactions": heard.compactions, "told_to_continue": continues, "meter": {"before": before, "after": after}, "turns": heard.turns}

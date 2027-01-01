@@ -1,3 +1,4 @@
+import inspect
 import json
 import signal
 import sys
@@ -10,6 +11,7 @@ from topaus_bench import claude, makers, mcp
 from topaus_bench.claude import Caps, Failed, Refused
 from topaus_bench.env import Budget, Episode
 from topaus_bench.makers import investigate, Maker, sent_problems
+from topaus_bench.run import Breach, Spent
 
 TESTS = Path(__file__).parent
 SHARES = {"delivery-shock": 1.0}
@@ -55,6 +57,28 @@ def test_a_whole_episode_has_the_shape_of_a_claude_episode(monkeypatch, maker, t
 
 
 @boxed
+@pytest.mark.parametrize("maker,how,shown", [(CODEX, "plain", "directly"), (AGY, "plain", "through one generic tool"), (AGY, "direct", "directly")])
+def test_the_record_says_how_the_tools_were_shown_and_the_calls_are_the_same(monkeypatch, maker, how, shown):
+    e, session = play(monkeypatch, maker, how)
+    assert session["tools_shown"] == shown and session["ended"] == "finished" and [r.visit for r in e.reports] == [10, 20]
+    assert session["turns"][0]["calls"] == [{"name": "query", "input": {"sql": "SELECT count(*) FROM headcount"}}]
+
+
+@boxed
+@pytest.mark.parametrize("maker,what", [(CODEX, "commandExecution"), (AGY, "run_command")])
+def test_a_foreign_tool_that_runs_is_a_breach(monkeypatch, maker, what):
+    with pytest.raises(Breach, match=what):
+        play(monkeypatch, maker, "shell")
+
+
+@boxed
+def test_a_tool_that_does_not_exist_is_the_models_mistake_and_costs_no_episode(monkeypatch):
+    e, session = play(monkeypatch, AGY, "misnamed")
+    assert session["ended"] == "finished" and [r.visit for r in e.reports] == [10, 20] and session["tools_shown"] == "through one generic tool"
+    assert session["turns"][0]["calls"] == [{"name": "query", "input": {"sql": "SELECT 1"}}]
+
+
+@boxed
 def test_a_program_in_its_sandbox_reads_no_file_and_starts_no_other(monkeypatch, tmp_path):
     home = tmp_path / ".codex"
     (home / "sessions").mkdir(parents=True)
@@ -65,18 +89,40 @@ def test_a_program_in_its_sandbox_reads_no_file_and_starts_no_other(monkeypatch,
 
 @boxed
 @pytest.mark.parametrize("maker,how,why", [
-    (CODEX, "extra", "apply_patch"), (CODEX, "instructed", "words"), (CODEX, "shell", "commandExecution"), (CODEX, "key", "apiKey"), (CODEX, "spent", "92%"),
-    (AGY, "extra", "run_command"), (AGY, "leaking", "planted file"), (AGY, "instructed", "words"), (AGY, "shell", "run_command"), (AGY, "other", "it runs other"), (AGY, "low", "92%")])
+    (CODEX, "extra", "apply_patch"), (CODEX, "instructed", "words"), (CODEX, "key", "apiKey"),
+    (AGY, "extra", "run_command"), (AGY, "leaking", "planted file"), (AGY, "instructed", "words"), (AGY, "other", "it runs other")])
 def test_anything_beyond_the_four_tools_or_the_plan_is_refused(monkeypatch, maker, how, why):
     with pytest.raises(Refused, match=why):
         play(monkeypatch, maker, how)
 
 
 @boxed
-@pytest.mark.parametrize("maker,how,why", [(CODEX, "broken", "usage limit"), (AGY, "broken", "quota"), (AGY, "spent", "allowance")])
+@pytest.mark.parametrize("maker,how,why", [(CODEX, "broken", "stream lost"), (AGY, "broken", "stream lost")])
 def test_a_failure_of_the_program_is_not_an_answer(monkeypatch, maker, how, why):
     with pytest.raises(Failed, match=why):
         play(monkeypatch, maker, how)
+
+
+@boxed
+@pytest.mark.parametrize("maker,how,why", [
+    (CODEX, "spent", "95%"), (CODEX, "limited", "come back later"), (AGY, "low", "95%"), (AGY, "spent", "five hours"), (AGY, "limited", "usage limit")])
+def test_a_used_up_subscription_says_so(monkeypatch, maker, how, why):
+    with pytest.raises(Spent, match=why):
+        play(monkeypatch, maker, how)
+
+
+@boxed
+@pytest.mark.parametrize("maker", [CODEX, AGY])
+def test_a_finished_episode_outlives_a_failed_last_reading_of_the_meter(monkeypatch, maker):
+    e, session = play(monkeypatch, maker, "unread")
+    assert session["ended"] == "finished" and [r.visit for r in e.reports] == [10, 20] and session["turns"][-1]["text"] == "done"
+    assert session["meter"]["before"] and "no meter" in session["meter"]["after"]["unread"] or "exit status" in session["meter"]["after"]["unread"]
+
+
+def test_no_guard_ends_an_episode_before_its_actions_are_used():
+    # One action a turn: six hundred turns, each reading a conversation as long as a model may hold, at a slow model's pace.
+    caps = inspect.signature(investigate).parameters["caps"].default
+    assert caps.tokens >= Budget().actions * 250_000 and caps.seconds >= Budget().actions * 18
 
 
 @boxed
@@ -130,16 +176,19 @@ def test_it_leaves_no_project_of_its_folders_and_touches_no_other(monkeypatch, t
     monkeypatch.setenv("HOME", str(tmp_path))
     projects = tmp_path / ".gemini" / "config" / "projects"
     projects.mkdir(parents=True)
+    (projects / "gone.json").symlink_to(tmp_path / "removed by another episode")
     (projects / "mine.json").write_text('{"folderUri": "file:///private/tmp/tb-mine/empty"}')
     assert play(monkeypatch, AGY, "plain")[1]["ended"] == "finished"
-    assert [p.name for p in projects.iterdir()] == ["mine.json"]
+    assert sorted(p.name for p in projects.iterdir()) == ["gone.json", "mine.json"]
 
 
 def test_every_investigator_has_its_driver_and_claude_keeps_its_own():
     listed = json.loads((claude.ROOT / "data" / "investigators.json").read_text())
     for name, given in listed.items():
         driver = makers.named(f"{name}~2")
-        if "program" in given:
+        usual = listed[given["as"]] if "as" in given else given          # an arm is driven as the investigator it changes
+        if "program" in usual:
+            given = usual
             assert driver.keywords["maker"].name == f"{name}~2" and given["program"] in makers.PROGRAMS and given["ask"] == "graded"
         else:
             assert driver.func is claude.investigate and driver.keywords["model"] == claude.Model.named(f"{name}~2")

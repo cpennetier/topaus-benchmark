@@ -13,10 +13,11 @@ from pathlib import Path
 import pytest
 from made_up_second_run import every_wording, made_up
 
-from topaus_bench import changes, outcome, replay, story
+from topaus_bench import changes, outcome, replay, story, third
 
 of = lambda path: json.loads(path.read_text(encoding="utf-8"))  # noqa: E731
 FIRST, SECOND, ASKED_AS, TOLD, TRAINED, CLOSED = (of(p) for p in (replay.FIRST, replay.SECOND, replay.ASKED_AS, replay.TOLD_TOO, replay.TRAINED, replay.TRAINED_CLOSED))
+THIRD = of(replay.THIRD)            # the page as it is joins it to the two runs; what the two say alone, and the made-up ones, are read without it
 PLAN = replay.planned()
 WORDED = every_wording(FIRST)       # together these print every wording of a comparison: the tests below prove it from the code that writes them
 RUNS = [SECOND, *WORDED]
@@ -24,8 +25,8 @@ CLAUDE, GPT = ({m: v["name"] for m, v in run["models"].items()} for run in (FIRS
 NAMES = CLAUDE | GPT
 
 
-def told(second=SECOND, trained=TRAINED, closed=CLOSED):
-    return outcome.result(FIRST, second, ASKED_AS, replay.PROBLEMS, TOLD, trained, PLAN, closed)
+def told(second=SECOND, trained=TRAINED, closed=CLOSED, third=None):
+    return outcome.result(FIRST, second, ASKED_AS, replay.PROBLEMS, TOLD, trained, PLAN, closed, third=third)
 
 
 def figures(parts) -> dict:
@@ -40,6 +41,7 @@ def page(tmp_path, monkeypatch, run=None) -> str:
     if run is not None:
         monkeypatch.setattr(replay, "SECOND", tmp_path / "second-run.json")
         replay.SECOND.write_text(json.dumps(run))
+        monkeypatch.setattr(replay, "THIRD", tmp_path / "no-third-run.json")
     replay.build(replay.RECORDINGS, tmp_path / "out")
     return (tmp_path / "out" / "index.html").read_text(encoding="utf-8")
 
@@ -294,7 +296,7 @@ def test_one_word_has_one_meaning(tmp_path, monkeypatch):
     result = words(markup[markup.index('id="result"'):markup.index('id="roads"')])
     # A run is one of the two sittings of the test, introduced before anything speaks of one; one company built twice has two versions.
     runs = re.findall(r"[^.]*\bruns?\b[^.]*", result)
-    assert runs and "The test was held in two runs, on the same companies" in runs[0] and not [r for r in runs if not re.search(r"two runs|first run|second run|each run|of (?:a|its) run", r)]
+    assert runs and "The test was held in two runs, on the same companies" in runs[0] and not [r for r in runs if not re.search(r"two runs|first run|second run|third run|each run|of (?:a|its) run", r)]
     twice = words(markup[markup.index('id="twice"'):markup.index('id="result"')])
     # Nowhere on the page is a company run twice, or again: it is built.
     whole = words(markup)
@@ -341,12 +343,12 @@ def test_the_limits_are_said_and_no_model_is_judged(tmp_path, monkeypatch):
 
 
 def test_no_company_of_a_closed_run_is_told(tmp_path, monkeypatch):
-    raw = replay.FIRST.read_text(encoding="utf-8") + replay.SECOND.read_text(encoding="utf-8")
+    raw = "".join(p.read_text(encoding="utf-8") for p in (replay.FIRST, replay.SECOND, replay.THIRD))
     assert not re.search(r"\b(?=\d*[a-f])[0-9a-f]{16}\b|\brecipe\b|\bfamily\b", re.sub(r'"(read_at_commit|results_sha256)": "[0-9a-f]+"', "", raw))
     markup = page(tmp_path, monkeypatch)
     closed = markup[markup.index('id="result-title"'):markup.index('id="practice-title"')]
     assert not re.search(r"\bday \d|Company \d|\b(?=\d*[a-f])[0-9a-f]{16}\b", words(closed)) and "they stay closed" in closed
-    for name, path in (("first-run.json", replay.FIRST), ("second-run.json", replay.SECOND)):
+    for name, path in (("first-run.json", replay.FIRST), ("second-run.json", replay.SECOND), ("third-run.json", replay.THIRD)):
         assert of(tmp_path / "out" / "data" / name) == of(path)
 
 
@@ -357,7 +359,9 @@ def test_the_trained_program_is_told_from_its_file():
     said = " ".join(s for kind, name, s, *_ in told() if kind == "p")
     at = TRAINED["rates"]["equal"]
     every = at["problems"]["every problem"]
-    assert "It studied 244 other companies of this simulator" in said and "No model had any of this." in said and "It was tried on 250 practice companies" in said
+    assert "From the healthy versions of 244 other companies of this simulator it learned how often things go wrong in each kind of company" in said
+    assert "and from those and their versions with a problem, how sure to be for each problem" in said
+    assert "alarm levels also on their struck versions" in replay.PROTOCOL.read_text(encoding="utf-8") and "No model had any of this." in said and "It was tried on 250 practice companies" in said
     assert "That leaves 249 healthy companies and 1,041 with a problem, of which the yardstick can see 751." in said and "and so is one that changed as much by itself" in said
     assert "named 565 of the 751 in time, the rival 466 and the rival told three more facts 467. That is 13.2 points more than the rival (range +9.5 to +16.7) and 13.0 points more than" in said
     for less, program in (("registered", outcome.RIVAL), ("informed", outcome.INFORMED)):
@@ -455,6 +459,84 @@ def test_every_wording_of_that_reading_follows_its_ranges(tmp_path, monkeypatch)
     assert outcome.NOT_MET not in " ".join(str(p) for p in told())
 
 
+# ── The third run ──
+
+
+def test_the_third_run_s_totals_agree_with_the_two_runs_before_it():
+    astra, was = THIRD["models"]["astra-graded"], SECOND["models"]["astra-graded"]
+    parts, pooled = THIRD["parts"]["measures"], {"in_time": astra["primary"]["own"], "before_the_end": astra["second"]["own"], "false_alarms": astra["false_alarms"]}
+    for key, whole in pooled.items():
+        assert all(parts[key]["first"][k] + parts[key]["second"][k] == whole[k] for k in ("count", "of")), key
+    assert [parts[k]["first"]["count"] for k in pooled] == [was["primary"]["own"]["count"], was["second"]["own"]["count"], was["false_alarms"]["count"]] == [37, 47, 2]
+    assert astra["met"]["companies"] == sum(THIRD["parts"]["companies"]) == astra["episodes"] == FIRST["counts"]["companies_met_by_each_model"]
+    # The model told the three facts is the one of the two runs, on the companies that all six had met.
+    rows = SECOND["both_runs"]["rows"]
+    for m, row in THIRD["without"]["models"].items():
+        assert [row["measures"][k]["with"]["count"] for k in pooled] == [rows[m][k]["count"] for k in ("primary", "second", "false_alarms")] and row["companies"] == 113
+    for key in pooled:
+        for side in ("with", "without"):
+            assert sum(p["measures"][key][side]["count"] for p in THIRD["without"]["parts_of_astra-graded"]) == THIRD["without"]["models"]["astra-graded"]["measures"][key][side]["count"]
+    # The rival at its usual setting is the first run's, and what stands beside the two later programs is the same watch.
+    usual = astra["program_at_its_frozen_level_as_said"]
+    assert all(usual[k]["count"] == FIRST["program"]["at_its_frozen_level"][k]["count"] for k in ("primary", "second", "false_alarms"))
+    assert THIRD["informed"]["in_time"][outcome.INFORMED]["model"] == THIRD["trained"]["in_time"]["deciding"]["model"] == astra["primary"]["own"]["count"]
+
+
+def test_every_model_stands_on_every_company_once_the_third_run_is_read():
+    parts = told(third=THIRD)
+    found = figures(parts)
+    row = lambda name: next(r for r in found[name]["rows"] if r[0] == "GPT-6.3 Astra")  # noqa: E731
+    assert row("in-time")[1:] == ["70 of 89", "40 of 89", "8 of 116", "5 of 116", "+34 points", "+17 to +52", "More than the rival"]
+    assert row("before-end")[1:5] == ["93 of 112", "75 of 112", "8 of 116", "5 of 116"] and row("told-more")[1:3] == ["70 of 89", "46 of 89"]
+    assert row("with-trained")[1:] == ["70 of 89", "67 of 89", "8 of 116", "11 of 116", "+3 points", "−8 to +24", "Cannot be told apart from this program"]
+    assert not [r for r in found["with-trained"]["rows"] if r[-1].startswith("More")] and "do not claim that lead" not in part(parts, "trained-words")
+    assert found["same-companies"]["title"] == "The six models on the same 228 companies."
+    assert [r[1:4] for r in found["same-companies"]["rows"]] == [["69", "92", "15"], ["59", "84", "25"], ["25", "32", "98"], ["64", "84", "15"], ["70", "93", "8"], ["24", "29", "101"], ["48", "83", "9"]]
+    assert found["the-companies"]["head"] == ["Companies met by", "Six models", "What they are for"]
+    assert "on the 89 problems that both met, GPT-6.3 Astra named 70 and Opus 5.6 69. The two cannot be told apart." in " ".join(part(parts, "result-shows"))
+    # The other five are as the two runs left them.
+    before = figures(told())
+    assert all([r for r in found[n]["rows"] if r[0] != "GPT-6.3 Astra"] == [r for r in before[n]["rows"] if r[0] != "GPT-6.3 Astra"] for n in ("in-time", "before-end", "told-more", "with-trained"))
+    assert found["model-pairs"]["rows"] == before["model-pairs"]["rows"] and "on the 113 companies that it met first" in found["model-pairs"]["caption"]
+
+
+def test_the_two_parts_are_told_beside_the_whole_and_no_lead_over_the_trained_program():
+    parts = told(third=THIRD)
+    assert [r[1:] for r in figures(parts)["two-parts"]["rows"]] == [["37 of 44", "12 of 44", "27 of 44", "47 of 56", "2 of 57"], ["33 of 45", "–", "–", "46 of 56", "6 of 59"], ["70 of 89", "40 of 89", "67 of 89", "93 of 112", "8 of 116"]]
+    said = part(parts, "third-parts")
+    assert "−11 points in time (range −27 to +5)" in said and "not shown to differ, which is no proof that they are alike" in said
+    assert "On the first 113 companies alone it named 37 against 27, with a range from +2 to +70: a lead that I did not claim. On all 228 it is 70 against 67, with a range from −8 to +24: the two cannot be told apart." in said
+    assert "after the results of the first two were known" in part(parts, "third-why")
+    prompt = part(parts, "third-prompt")
+    assert "Codex served two system prompts in turn during the third run, and which company had which is not known; the digest of the prompt used for the first 113 companies was not recorded." in prompt
+
+
+def test_what_three_facts_are_worth_is_told_by_the_corrected_test():
+    parts = told(third=THIRD)
+    rows = figures(parts)["without-facts"]["rows"]
+    assert rows == [["Opus 5.6", "36 of 44", "35 of 44", "−2 points", "−11 to +7", "No difference shown"], ["GPT-6.3 Astra", "37 of 44", "33 of 44", "−9 points", "−18 to −2", "No difference shown"]]
+    said = part(parts, "without-words")
+    assert "GPT-6.3 Astra’s range leaves zero out" in said and "0.25" in said and "no proof that the three facts are worth nothing" in said
+    other = deepcopy(THIRD)
+    other["without"]["models"]["astra-graded"]["measures"]["in_time"]["differs"] = True
+    assert figures(told(third=other))["without-facts"]["rows"][1][-1] == "Differs"
+    assert "2.1.355" in part(parts, "without-tools") and "2.1.358" in part(parts, "without-tools") and "3 of 24" in part(parts, "without-tools")
+
+
+def test_every_number_of_the_joined_result_is_a_total_of_its_files():
+    allowed = numbers([FIRST, SECOND, THIRD, TOLD, TRAINED, CLOSED, PLAN, ASKED_AS]) | {str(story.TIMELY_DAYS), str(story.SURE), str(outcome.PAIRS_ALL), str(PLAN["yardstick"]["middle"] + story.TIMELY_DAYS), story.percent(PLAN["yardstick"]["seen"] / PLAN["yardstick"]["cases"]).rstrip("%")}
+    counts = FIRST["counts"]
+    own = THIRD["informed"]["own_level"][outcome.INFORMED]["timely_as_said"]
+    allowed |= {str(counts["struck"] - counts["struck_and_readable"]), str(PLAN["listed"] - counts["companies_met_by_each_model"]), str(sum(k["model"] - k["program"] for k in FIRST["sooner"]["by_problem"])), str(sum(e["kept"] + e["lost"] for e in SECOND["episodes"].values())), str(round(own["value"] * own["families"]))}
+    allowed |= {str(sum(n)) for run_ in (FIRST, SECOND) for k in [run_["sooner"]["by_problem"]] for n in ([x["of"] for x in k], [x["program"] for x in k], [x["model"] for x in k], *([x["other_models"][m] for x in k] for m in k[0]["other_models"]))}
+    allowed |= set(THIRD["again"]["tool_versions"]) | {f"{third.LEVEL:g}"} | {story.points(THIRD["parts"]["measures"]["in_time"]["second_less_first"]["value"] * 100).lstrip("−+")}
+    text = json.dumps(told(third=THIRD), ensure_ascii=False)
+    for name in sorted({*NAMES.values(), *(r["name"] for r in SECOND["first_look"]["rows"].values()), *(a.get("model", "") for a in ASKED_AS.values())} - {""}, key=len, reverse=True):
+        text = text.replace(name, "")
+    printed = {n.rstrip(",.") for n in re.findall(r"\d[\d,.]*", text)}
+    assert len(printed) > 100 and printed - allowed == set()
+
+
 # ── What the browser check holds, held here without a browser ──
 
 
@@ -526,7 +608,7 @@ def gathered(markup: str) -> dict:
     said = [n for n in result.all() if n.tag in ("p", "figcaption") and not any(c.tag == "p" for c in n.all())]
     between = Document(markup[markup.rindex("<", 0, markup.index('id="result-title"')):markup.rindex("<h3", 0, markup.index('id="practice-title"'))].rsplit('<div class="c-opener">', 1)[0])
     return {"inTime": rows("in-time"), "beforeEnd": rows("before-end"), "toldMore": rows("told-more"), "trained": rows("with-trained"), "pairs": rows("model-pairs"), "order": [n.attributes.get("id") for n in result.all() if n.has("c-figure")],
-            "closed": between.root.text(), "money": [[n.text(), (n.within("c-figure") or n).text()] for n in said], "result": result.text(), "body": document.root.seen()}
+            "twoParts": rows("two-parts"), "closed": between.root.text(), "money": [[n.text(), (n.within("c-figure") or n).text()] for n in said], "result": result.text(), "body": document.root.seen()}
 
 
 RULES = Path(__file__).parent / "browser" / "page-rules.mjs"
@@ -544,6 +626,14 @@ def test_the_browser_checks_rules_hold_on_the_page_and_on_the_made_up_ones(tmp_p
         fields = gathered(page(tmp_path / f"{n}", monkeypatch, run))
         assert set(fields) == set(re.findall(r"^    (\w+)(?::|,)", RULES.read_text(encoding="utf-8").split("return {")[1].split("};")[0], re.MULTILINE))
         assert fields["money"] and len(fields["inTime"]) == len(fields["beforeEnd"]) == len(fields["toldMore"]) == len(fields["trained"]) == 6 and ruled(fields) == []
+    # The page as it is, whose third run adds two figures.
+    (tmp_path / "now").mkdir()
+    with monkeypatch.context() as as_it_is:
+        as_it_is.setattr(replay, "SECOND", replay.SITE / "second-run.json")
+        as_it_is.setattr(replay, "THIRD", replay.SITE / "third-run.json")
+        now = gathered(page(tmp_path / "now", as_it_is))
+    assert len(now["twoParts"]) == 3 and {"two-parts", "without-facts"} <= set(now["order"]) and ruled(now) == []
+    assert any("do not stand in their order" in w for w in ruled(now | {"order": [name for name in now["order"] if name != "without-facts"]}))
     # The trained program's table is asked for only where there is one.
     assert ruled(fields | {"trained": [], "order": [name for name in fields["order"] if name != "with-trained"]}) == []
     # Each rule bites: a page that breaks it is refused, for that reason and no other.
@@ -638,7 +728,7 @@ def test_no_figure_of_a_running_text_can_be_cut_from_its_of(tmp_path, monkeypatc
                 yield from said(v, k)
         elif isinstance(value, str):
             yield key, value
-    files = sorted(p for p in (tmp_path / "out" / "data").rglob("*.json") if p.name not in ("first-run.json", "second-run.json"))      # those two are totals, given as they are
+    files = sorted(p for p in (tmp_path / "out" / "data").rglob("*.json") if p.name not in replay.TOTALS)      # those are totals, given as they are
     told = [pair for path in files for pair in said(json.loads(path.read_text(encoding="utf-8")))]
     assert sum("\N{NO-BREAK SPACE}" in t for _, t in told) > 100
     assert not [c for key, t in told if key != "sql" for c in whole(t)] and not [t for key, t in told if key == "sql" and "\N{NO-BREAK SPACE}" in t]
@@ -662,14 +752,14 @@ def test_no_model_s_name_can_part_from_its_version(tmp_path, monkeypatch):
         assert body.count(whole) >= 3 and not re.search(rf">[^<]*{re.escape(name).replace(chr(92) + ' ', '.')}", body.replace(whole, "")), name
         # Its label in a cell of a narrow screen begins the line, and has room there; and the script, which has no such span, never writes the name.
         assert (len(name) + 1) * SIZE["t-td"] * MONO <= (280 - REM) / 2 and all(h.startswith(name) for h in re.findall(r'data-label="([^"]*)"', markup.replace(chr(160), " ")) if name in h)
-        assert not [p for p in (tmp_path / "out" / "data").rglob("*.json") if p.name != "second-run.json" and name.split()[0] in p.read_text(encoding="utf-8")]
+        assert not [p for p in (tmp_path / "out" / "data").rglob("*.json") if p.name not in ("second-run.json", "third-run.json") and name.split()[0] in p.read_text(encoding="utf-8")]
     # What is copied, or searched, is the model's own name: the span adds no letter.
     assert "GPT-6.2 Sol" in words(markup) and not re.search("[\N{NON-BREAKING HYPHEN}\N{WORD JOINER}\N{SOFT HYPHEN}]", markup)
     assert replay._held("<title>A-1</title><body><p title=\"A-1\">A-1, B 2</p>", ["A-1", "B 2"]) == '<title>A-1</title><body><p title="A-1"><span class="whole">A-1</span>, B 2</p>'
     shown = re.sub(r"<(script|style)\b.*?</\1>", "", markup, flags=re.DOTALL)
     # The visible text, and the label that a cell carries on a narrow screen; the names of regions, read aloud only, may keep a plain space.
     pieces = [html.unescape(t) for t in (*re.findall(r">([^<]+)<", shown), *re.findall(r'data-label="([^"]*)"', shown))]
-    data = "".join(p.read_text(encoding="utf-8") for p in (tmp_path / "out" / "data").rglob("*.json") if p.name not in ("first-run.json", "second-run.json"))      # totals, as they are
+    data = "".join(p.read_text(encoding="utf-8") for p in (tmp_path / "out" / "data").rglob("*.json") if p.name not in replay.TOTALS)      # totals, as they are
     for name in names:
         whole = name.replace(" ", "\N{NO-BREAK SPACE}")
         assert any(whole in t for t in pieces) and not [t for t in pieces if name in t], name

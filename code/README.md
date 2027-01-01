@@ -10,8 +10,9 @@ known, and each company has a **twin**: the same company, with the same chance e
 change.
 
 **Status.** The rules were frozen on 24 December 2026, before any sealed company existed (`PROTOCOL.md`, section 8). The first sealed
-run, three Claude models and the programs, was read once, on 25 December 2026; the second, other makers' models on the same companies, was read once, on 26 December 2026
-(section 10). Both are given as totals: what was planted in any one sealed company stays unpublished, because those companies remain the scored exam. Results on open engine companies exist too: development companies, on which the rules
+run, three Claude models and the programs, was read once, on 25 December 2026; the second, other makers' models on the same companies, was read once, on 26 December 2026;
+a third, decided after both, sent Astra to the companies it had not met and two models to the first 113 without the task parameters, and was read on 31 December 2026
+(section 10). All three are given as totals: what was planted in any one sealed company stays unpublished, because those companies remain the scored exam. Results on open engine companies exist too: development companies, on which the rules
 were set, and a rehearsal. They are not the benchmark's results.
 
 ## One episode
@@ -166,7 +167,7 @@ These are programs:
 | `betting-test` | Bets against "nothing changed" every day, on every start, size and group of teams at once. Its own alarms keep one in ten by a theorem, for steady rates, with no level chosen |
 | `change-posterior` | The program to beat. Bayes' rule over the same stories. Gives the chance of each problem every day; learns from no company. Like the models it is told that half the companies change and which problems are possible. It is not told, as they are, when a change may begin, its least strength and its length; it is given the right count for every problem |
 | `change-posterior-informed` | The same with those three facts. Exploratory, built after the first reading, in no registered comparison. Read once on the sealed companies, after both runs: `data/informed-sealed.json`, totals only (`PROTOCOL.md`, section 10) |
-| `change-posterior-learned` | A trained program: the informed one, handed the kind of company too, with usual rates and a level for every problem learned from 244 open companies of this simulator, which no language model had. Exploratory, in no registered comparison. On open companies it names 13 points more in time than `change-posterior` at equal false alarms. Read once on the sealed companies: `data/trained-sealed.json`, totals only. Opus is not shown to differ from it, and a lead of Astra over it is not firm (`PROTOCOL.md`, section 10) |
+| `change-posterior-learned` | A trained program: the informed one, handed the kind of company too, with usual rates fitted on the healthy versions of 244 open companies of this simulator, and a level for every problem set on their healthy and affected versions, which no language model had. Exploratory, in no registered comparison. On open companies it names 13 points more in time than `change-posterior` at equal false alarms. Read once on the sealed companies: `data/trained-sealed.json`, totals only. Neither Opus nor Astra, on all 228 companies, is shown to differ from it (`site/third-run.json` for Astra; `PROTOCOL.md`, section 10) |
 | `linear-reader` | A linear model over what these read, taught on the calibration half. Gives chances |
 | `reference-reader` | Is told the problem and the unit. An upper reference, not a competitor |
 
@@ -189,8 +190,8 @@ the window while the scroll moves the days, forward and back. Then the visitor i
 company stand on the day two of them call with different names for the problem; the visitor chooses whom to believe, the
 rest of the year plays, and the page says what each choice was worth and what the problem had cost by each day. Then the
 result, written by `outcome.py`: what was done and what each word means, the rival and what each side is told, then the six models on the
-closed companies, from the totals of the two runs alone (`site/first-run.json`, `site/second-run.json`: no company, no day), what they show and
-do not show, and two later programs that test the rival itself; then the practice companies a visitor can replay, every reader once, one square a company. Then one company on every road a decision
+closed companies, from the totals of the three runs alone (`site/first-run.json`, `site/second-run.json`, `site/third-run.json`: no company, no day), what they show and
+do not show, two later programs that test the rival itself, and the third run, which joins a model's two parts; then the practice companies a visitor can replay, every reader once, one square a company. Then one company on every road a decision
 could take, where the work goes, and what the page cannot claim. Look at it with
 `PYTHONPATH=src python3 -m topaus_bench.replay show build/site`. `?clip=<n>` shows one section alone, for a recording
 of the screen. `tests/browser/site-check.mjs` plays the built page in a browser with the network refused, at four widths

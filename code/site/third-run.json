@@ -1,0 +1,986 @@
+{
+ "what": "Third sealed run of the benchmark, read on 31 December 2026: GPT-6.3 Astra on 115 further companies, joined to its 113 of the second run, and two models without three facts of their instructions. Exploratory: decided after the first two runs were read. Totals only: nothing here is about one company.",
+ "read_at_commit": {
+  "first_part": "0a3f02b3cb574f8334571762cde1fcf8d0dc37cb",
+  "without_the_facts": "31f2c5899fe2095d5034633f39d1d76f8809e6fd"
+ },
+ "results_sha256": "a3b95933f0cc01449220d7bc1d424e9d233e8fcaa10d6edc8d37c56c77d76c7e",
+ "computed_from": {
+  "astra-beside-the-baselines.json": "19dd767f32f7a885236909028ef15b63585423d1b9a7435e6da257ca82598715",
+  "astra-halves.json": "008b3480087276a13ebc6ff7780addc5c15ec8a65db2592c58411cca031b031c",
+  "astra-without-parameters-after.json": "326b5f8eddd81a97f12229a37c79a22883d93bb7007fb76bc48c0f64d6045583",
+  "astra-without-parameters-before.json": "413c2214b25b71e1eaebda6049c80510378d3ed302d23d158bd0658cd91152c3",
+  "opus-control.json": "2c35164c4b8f374644111b41ead554569a09ca79ce6cfa488552a6d0b095d867",
+  "six-models.txt": "a0fc0d5b3b962f44d7b72b7cab7f6729a20ab53c4e4e7c52a2af18c641cdd05b",
+  "without-parameters.json": "e4e5bf26680c666d122c3e568f5f46255d316a3c4dd360aae45c6b5df83f1412"
+ },
+ "counts": {
+  "companies_met_by_each_model": 228,
+  "struck": 112,
+  "quiet": 116,
+  "struck_and_readable": 89
+ },
+ "models": {
+  "astra-graded": {
+   "name": "GPT-6.3 Astra",
+   "primary": {
+    "own": {
+     "count": 70,
+     "of": 89,
+     "share": 0.7865168539325843
+    },
+    "against_the_program": {
+     "model": {
+      "count": 70,
+      "of": 89
+     },
+     "program": {
+      "count": 40,
+      "of": 89
+     },
+     "difference_points": 33.70786516853933,
+     "interval_95_points": [
+      16.853932584269664,
+      51.68539325842697
+     ],
+     "interval_95_three_together_points": [
+      13.48314606741573,
+      55.0561797752809
+     ],
+     "excludes_zero": true,
+     "excludes_zero_three_together": true,
+     "program_false_alarms_same_companies": {
+      "count": 5,
+      "of": 116
+     },
+     "only_the_model": 30,
+     "only_the_program": 0
+    }
+   },
+   "second": {
+    "own": {
+     "count": 93,
+     "of": 112,
+     "share": 0.8303571428571429
+    },
+    "first_named_on_the_last_day": 0,
+    "against_the_program": {
+     "model": {
+      "count": 93,
+      "of": 112
+     },
+     "program": {
+      "count": 75,
+      "of": 112
+     },
+     "difference_points": 16.071428571428573,
+     "interval_95_points": [
+      4.464285714285714,
+      27.67857142857143
+     ],
+     "interval_95_three_together_points": [
+      2.6785714285714284,
+      31.25
+     ],
+     "excludes_zero": true,
+     "excludes_zero_three_together": true,
+     "program_false_alarms_same_companies": {
+      "count": 5,
+      "of": 116
+     },
+     "only_the_model": 19,
+     "only_the_program": 1
+    }
+   },
+   "false_alarms": {
+    "count": 8,
+    "of": 116,
+    "share": 0.06896551724137931
+   },
+   "alarms_before_the_start": {
+    "count": 1,
+    "of": 112,
+    "share": 0.008928571428571428
+   },
+   "middle_company": {
+    "looks": 48,
+    "tokens_read": 6735327,
+    "tokens_written": 20977,
+    "minutes": 14.3
+   },
+   "episodes": 228,
+   "ended_at_the_last_day": 228,
+   "met": {
+    "companies": 228,
+    "struck": 112,
+    "quiet": 116,
+    "struck_and_readable": 89
+   },
+   "program_at_its_frozen_level_as_said": {
+    "primary": {
+     "count": 48,
+     "of": 89
+    },
+    "second": {
+     "count": 83,
+     "of": 112
+    },
+    "false_alarms": {
+     "count": 9,
+     "of": 116
+    },
+    "alarms_before_the_start": {
+     "count": 2,
+     "of": 112
+    }
+   }
+  }
+ },
+ "pairs": {
+  "note": "Each pair is read alone, with its own 95% range; the scorer prints these ranges in whole points. Not corrected for being five.",
+  "rows": [
+   {
+    "first": "astra-graded",
+    "second": "opus-graded",
+    "primary": {
+     "first": {
+      "count": 70,
+      "of": 89
+     },
+     "second": {
+      "count": 69,
+      "of": 89
+     },
+     "difference_points": 1.1235955056179776,
+     "interval_95_points": [
+      -4,
+      7
+     ],
+     "excludes_zero": false
+    },
+    "false_alarms": {
+     "first": 8,
+     "second": 15,
+     "of": 116
+    }
+   },
+   {
+    "first": "astra-graded",
+    "second": "sonnet-graded",
+    "primary": {
+     "first": {
+      "count": 70,
+      "of": 89
+     },
+     "second": {
+      "count": 59,
+      "of": 89
+     },
+     "difference_points": 12.359550561797754,
+     "interval_95_points": [
+      2,
+      22
+     ],
+     "excludes_zero": true
+    },
+    "false_alarms": {
+     "first": 8,
+     "second": 25,
+     "of": 116
+    }
+   },
+   {
+    "first": "astra-graded",
+    "second": "haiku-graded",
+    "primary": {
+     "first": {
+      "count": 70,
+      "of": 89
+     },
+     "second": {
+      "count": 25,
+      "of": 89
+     },
+     "difference_points": 50.561797752808985,
+     "interval_95_points": [
+      39,
+      62
+     ],
+     "excludes_zero": true
+    },
+    "false_alarms": {
+     "first": 8,
+     "second": 98,
+     "of": 116
+    }
+   },
+   {
+    "first": "astra-graded",
+    "second": "sol-graded",
+    "primary": {
+     "first": {
+      "count": 70,
+      "of": 89
+     },
+     "second": {
+      "count": 64,
+      "of": 89
+     },
+     "difference_points": 6.741573033707865,
+     "interval_95_points": [
+      -2,
+      16
+     ],
+     "excludes_zero": false
+    },
+    "false_alarms": {
+     "first": 8,
+     "second": 15,
+     "of": 116
+    }
+   },
+   {
+    "first": "astra-graded",
+    "second": "luna-graded",
+    "primary": {
+     "first": {
+      "count": 70,
+      "of": 89
+     },
+     "second": {
+      "count": 24,
+      "of": 89
+     },
+     "difference_points": 51.68539325842696,
+     "interval_95_points": [
+      39,
+      63
+     ],
+     "excludes_zero": true
+    },
+    "false_alarms": {
+     "first": 8,
+     "second": 101,
+     "of": 116
+    }
+   }
+  ]
+ },
+ "informed": {
+  "before_the_end": {
+   "change-posterior": {
+    "false_alarms": {
+     "count": 5,
+     "of": 116
+    },
+    "families": 112,
+    "interval": {
+     "high": 0.2767857142857143,
+     "low": 0.044642857142857144
+    },
+    "joint": {
+     "high": 0.3125,
+     "low": 0.026785714285714284
+    },
+    "matched": 75,
+    "model": 93,
+    "model_only": 19,
+    "program_only": 1,
+    "rate_on_development_twins": 0.06557377049180328,
+    "value": 0.16071428571428573
+   },
+   "change-posterior-informed": {
+    "false_alarms": {
+     "count": 9,
+     "of": 116
+    },
+    "families": 112,
+    "interval": {
+     "high": 0.25,
+     "low": 0.008928571428571428
+    },
+    "joint": {
+     "high": 0.30357142857142855,
+     "low": 0.0
+    },
+    "matched": 80,
+    "model": 93,
+    "model_only": 15,
+    "program_only": 2,
+    "rate_on_development_twins": 0.06557377049180328,
+    "value": 0.11607142857142858
+   }
+  },
+  "false_alarms": 8,
+  "in_time": {
+   "change-posterior": {
+    "false_alarms": {
+     "count": 5,
+     "of": 116
+    },
+    "families": 89,
+    "interval": {
+     "high": 0.5168539325842697,
+     "low": 0.16853932584269662
+    },
+    "joint": {
+     "high": 0.550561797752809,
+     "low": 0.1348314606741573
+    },
+    "matched": 40,
+    "model": 70,
+    "model_only": 30,
+    "program_only": 0,
+    "rate_on_development_twins": 0.06557377049180328,
+    "value": 0.33707865168539325
+   },
+   "change-posterior-informed": {
+    "false_alarms": {
+     "count": 9,
+     "of": 116
+    },
+    "families": 89,
+    "interval": {
+     "high": 0.48314606741573035,
+     "low": 0.11235955056179775
+    },
+    "joint": {
+     "high": 0.5393258426966292,
+     "low": 0.07865168539325842
+    },
+    "matched": 46,
+    "model": 70,
+    "model_only": 26,
+    "program_only": 2,
+    "rate_on_development_twins": 0.06557377049180328,
+    "value": 0.2696629213483146
+   }
+  },
+  "own_level": {
+   "change-posterior": {
+    "alarms_before_start": {
+     "count": 2,
+     "interval": [
+      0.0021699463849355802,
+      0.06301894718796731
+     ],
+     "of": 112
+    },
+    "by_end_as_said": {
+     "families": 112,
+     "high": 0.8214285714285714,
+     "low": 0.6607142857142857,
+     "value": 0.7410714285714286
+    },
+    "false_alarms": {
+     "count": 9,
+     "interval": [
+      0.03609081495307304,
+      0.1421765067189978
+     ],
+     "of": 116
+    },
+    "identified_by_end": {
+     "families": 112,
+     "high": 0.8214285714285714,
+     "low": 0.6607142857142857,
+     "value": 0.7410714285714286
+    },
+    "timely": {
+     "families": 89,
+     "high": 0.6404494382022472,
+     "low": 0.43820224719101125,
+     "value": 0.5393258426966292
+    },
+    "timely_as_said": {
+     "families": 89,
+     "high": 0.6404494382022472,
+     "low": 0.43820224719101125,
+     "value": 0.5393258426966292
+    }
+   },
+   "change-posterior-informed": {
+    "alarms_before_start": {
+     "count": 2,
+     "interval": [
+      0.0021699463849355802,
+      0.06301894718796731
+     ],
+     "of": 112
+    },
+    "by_end_as_said": {
+     "families": 112,
+     "high": 0.8482142857142857,
+     "low": 0.6964285714285714,
+     "value": 0.7767857142857143
+    },
+    "false_alarms": {
+     "count": 13,
+     "interval": [
+      0.06103900047136123,
+      0.18401534282248
+     ],
+     "of": 116
+    },
+    "identified_by_end": {
+     "families": 112,
+     "high": 0.8482142857142857,
+     "low": 0.6964285714285714,
+     "value": 0.7767857142857143
+    },
+    "timely": {
+     "families": 89,
+     "high": 0.7191011235955056,
+     "low": 0.5168539325842697,
+     "value": 0.6179775280898876
+    },
+    "timely_as_said": {
+     "families": 89,
+     "high": 0.7191011235955056,
+     "low": 0.5168539325842697,
+     "value": 0.6179775280898876
+    }
+   }
+  },
+  "quiet": 116,
+  "struck": 112
+ },
+ "trained": {
+  "before_the_end": {
+   "deciding": {
+    "allowed": [
+     17,
+     249
+    ],
+    "false_alarms": {
+     "count": 11,
+     "of": 116
+    },
+    "families": 112,
+    "interval": {
+     "high": 0.10714285714285714,
+     "low": -0.09821428571428571
+    },
+    "joint": {
+     "high": 0.125,
+     "low": -0.11607142857142858
+    },
+    "matched": 94,
+    "model": 93,
+    "model_only": 6,
+    "program_only": 7,
+    "value": -0.008928571428571428
+   },
+   "secondary": {
+    "allowed": [
+     16,
+     244
+    ],
+    "false_alarms": {
+     "count": 13,
+     "of": 116
+    },
+    "families": 112,
+    "interval": {
+     "high": 0.026785714285714284,
+     "low": -0.10714285714285714
+    },
+    "joint": {
+     "high": 0.044642857142857144,
+     "low": -0.125
+    },
+    "matched": 98,
+    "model": 93,
+    "model_only": 4,
+    "program_only": 9,
+    "value": -0.044642857142857144
+   }
+  },
+  "false_alarms": 8,
+  "in_time": {
+   "deciding": {
+    "allowed": [
+     17,
+     249
+    ],
+    "false_alarms": {
+     "count": 11,
+     "of": 116
+    },
+    "families": 89,
+    "interval": {
+     "high": 0.23595505617977527,
+     "low": -0.07865168539325842
+    },
+    "joint": {
+     "high": 0.2696629213483146,
+     "low": -0.10112359550561797
+    },
+    "matched": 67,
+    "model": 70,
+    "model_only": 7,
+    "program_only": 4,
+    "value": 0.033707865168539325
+   },
+   "secondary": {
+    "allowed": [
+     16,
+     244
+    ],
+    "false_alarms": {
+     "count": 13,
+     "of": 116
+    },
+    "families": 89,
+    "interval": {
+     "high": 0.07865168539325842,
+     "low": -0.11235955056179775
+    },
+    "joint": {
+     "high": 0.10112359550561797,
+     "low": -0.12359550561797752
+    },
+    "matched": 72,
+    "model": 70,
+    "model_only": 5,
+    "program_only": 7,
+    "value": -0.02247191011235955
+   }
+  },
+  "quiet": 116,
+  "struck": 112
+ },
+ "parts": {
+  "companies": [
+   113,
+   115
+  ],
+  "given_up": 0,
+  "measures": {
+   "before_the_end": {
+    "first": {
+     "count": 47,
+     "of": 56
+    },
+    "second": {
+     "count": 46,
+     "of": 56
+    },
+    "second_less_first": {
+     "high": 0.125,
+     "low": -0.1607142857142857,
+     "value": -0.017857142857142905
+    }
+   },
+   "false_alarms": {
+    "first": {
+     "count": 2,
+     "of": 57
+    },
+    "second": {
+     "count": 6,
+     "of": 59
+    },
+    "second_less_first": {
+     "high": 0.15254237288135594,
+     "low": -0.019922688076122505,
+     "value": 0.06660719595599168
+    }
+   },
+   "in_time": {
+    "first": {
+     "count": 37,
+     "of": 44
+    },
+    "second": {
+     "count": 33,
+     "of": 45
+    },
+    "second_less_first": {
+     "high": 0.05101010101010095,
+     "low": -0.2656565656565657,
+     "value": -0.10757575757575766
+    }
+   }
+  },
+  "median_delay": {
+   "first": 3.5,
+   "second": 3.0
+  }
+ },
+ "without": {
+  "models": {
+   "astra-graded": {
+    "companies": 113,
+    "left_out": 0,
+    "measures": {
+     "before_the_end": {
+      "differs": false,
+      "only_with": 3,
+      "only_without": 1,
+      "p": 0.625,
+      "p_holm": 1.0,
+      "with": {
+       "count": 47,
+       "of": 56
+      },
+      "without": {
+       "count": 45,
+       "of": 56
+      },
+      "without_less_with": {
+       "families": 56,
+       "high": 0.03571428571428571,
+       "low": -0.10714285714285714,
+       "value": -0.03571428571428571
+      }
+     },
+     "false_alarms": {
+      "differs": false,
+      "only_with": 2,
+      "only_without": 4,
+      "p": 0.6875,
+      "p_holm": 1.0,
+      "with": {
+       "count": 2,
+       "of": 57
+      },
+      "without": {
+       "count": 4,
+       "of": 57
+      },
+      "without_less_with": {
+       "families": 57,
+       "high": 0.12280701754385964,
+       "low": -0.05263157894736842,
+       "value": 0.03508771929824561
+      }
+     },
+     "in_time": {
+      "differs": false,
+      "only_with": 4,
+      "only_without": 0,
+      "p": 0.125,
+      "p_holm": 0.25,
+      "with": {
+       "count": 37,
+       "of": 44
+      },
+      "without": {
+       "count": 33,
+       "of": 44
+      },
+      "without_less_with": {
+       "families": 44,
+       "high": -0.022727272727272728,
+       "low": -0.18181818181818182,
+       "value": -0.09090909090909091
+      }
+     }
+    },
+    "median_delay": {
+     "with": 3.5,
+     "without": 8.0
+    }
+   },
+   "opus-graded": {
+    "companies": 113,
+    "left_out": 0,
+    "measures": {
+     "before_the_end": {
+      "differs": false,
+      "only_with": 2,
+      "only_without": 0,
+      "p": 0.5,
+      "p_holm": 1.0,
+      "with": {
+       "count": 45,
+       "of": 56
+      },
+      "without": {
+       "count": 43,
+       "of": 56
+      },
+      "without_less_with": {
+       "families": 56,
+       "high": 0.0,
+       "low": -0.08928571428571429,
+       "value": -0.03571428571428571
+      }
+     },
+     "false_alarms": {
+      "differs": false,
+      "only_with": 6,
+      "only_without": 5,
+      "p": 1.0,
+      "p_holm": 1.0,
+      "with": {
+       "count": 8,
+       "of": 57
+      },
+      "without": {
+       "count": 7,
+       "of": 57
+      },
+      "without_less_with": {
+       "families": 57,
+       "high": 0.08771929824561403,
+       "low": -0.12280701754385964,
+       "value": -0.017543859649122806
+      }
+     },
+     "in_time": {
+      "differs": false,
+      "only_with": 3,
+      "only_without": 2,
+      "p": 1.0,
+      "p_holm": 1.0,
+      "with": {
+       "count": 36,
+       "of": 44
+      },
+      "without": {
+       "count": 35,
+       "of": 44
+      },
+      "without_less_with": {
+       "families": 44,
+       "high": 0.06818181818181818,
+       "low": -0.11363636363636363,
+       "value": -0.022727272727272728
+      }
+     }
+    },
+    "median_delay": {
+     "with": 8.0,
+     "without": 8.0
+    }
+   }
+  },
+  "parts_of_astra-graded": [
+   {
+    "companies": 54,
+    "measures": {
+     "before_the_end": {
+      "with": {
+       "count": 23,
+       "of": 27
+      },
+      "without": {
+       "count": 23,
+       "of": 27
+      },
+      "only_with": 1,
+      "only_without": 1,
+      "without_less_with": {
+       "families": 27,
+       "high": 0.1111111111111111,
+       "low": -0.1111111111111111,
+       "value": 0.0
+      }
+     },
+     "false_alarms": {
+      "with": {
+       "count": 1,
+       "of": 27
+      },
+      "without": {
+       "count": 2,
+       "of": 27
+      },
+      "only_with": 1,
+      "only_without": 2,
+      "without_less_with": {
+       "families": 27,
+       "high": 0.14814814814814814,
+       "low": -0.07407407407407407,
+       "value": 0.037037037037037035
+      }
+     },
+     "in_time": {
+      "with": {
+       "count": 17,
+       "of": 20
+      },
+      "without": {
+       "count": 14,
+       "of": 20
+      },
+      "only_with": 3,
+      "only_without": 0,
+      "without_less_with": {
+       "families": 20,
+       "high": 0.0,
+       "low": -0.3,
+       "value": -0.15
+      }
+     }
+    },
+    "median_delay": {
+     "with": 3.0,
+     "without": 13.0
+    }
+   },
+   {
+    "companies": 59,
+    "measures": {
+     "before_the_end": {
+      "with": {
+       "count": 24,
+       "of": 29
+      },
+      "without": {
+       "count": 22,
+       "of": 29
+      },
+      "only_with": 2,
+      "only_without": 0,
+      "without_less_with": {
+       "families": 29,
+       "high": 0.0,
+       "low": -0.1724137931034483,
+       "value": -0.06896551724137931
+      }
+     },
+     "false_alarms": {
+      "with": {
+       "count": 1,
+       "of": 30
+      },
+      "without": {
+       "count": 2,
+       "of": 30
+      },
+      "only_with": 1,
+      "only_without": 2,
+      "without_less_with": {
+       "families": 30,
+       "high": 0.13333333333333333,
+       "low": -0.06666666666666667,
+       "value": 0.03333333333333333
+      }
+     },
+     "in_time": {
+      "with": {
+       "count": 20,
+       "of": 24
+      },
+      "without": {
+       "count": 19,
+       "of": 24
+      },
+      "only_with": 1,
+      "only_without": 0,
+      "without_less_with": {
+       "families": 24,
+       "high": 0.0,
+       "low": -0.125,
+       "value": -0.041666666666666664
+      }
+     }
+    },
+    "median_delay": {
+     "with": 4.0,
+     "without": 7.5
+    }
+   }
+  ]
+ },
+ "again": {
+  "model": "opus-graded",
+  "tool_versions": [
+   "2.1.355",
+   "2.1.358"
+  ],
+  "companies": 24,
+  "left_out": 0,
+  "watches": [
+   {
+    "false_alarms": 2,
+    "in_time": 9,
+    "name": "opus-graded",
+    "quiet": 12,
+    "readable": 10
+   },
+   {
+    "false_alarms": 1,
+    "in_time": 9,
+    "name": "opus-graded~2",
+    "quiet": 12,
+    "readable": 10
+   },
+   {
+    "false_alarms": 1,
+    "in_time": 8,
+    "name": "opus-graded~3",
+    "quiet": 12,
+    "readable": 10
+   }
+  ],
+  "pairs": {
+   "first and second": {
+    "disagree": 2,
+    "of": 24,
+    "same": {
+     "alarm": {
+      "count": 22,
+      "of": 24
+     },
+     "in_time": {
+      "count": 10,
+      "of": 10
+     },
+     "named": {
+      "count": 22,
+      "of": 24
+     }
+    }
+   },
+   "first and third": {
+    "disagree": 3,
+    "of": 24,
+    "same": {
+     "alarm": {
+      "count": 22,
+      "of": 24
+     },
+     "in_time": {
+      "count": 9,
+      "of": 10
+     },
+     "named": {
+      "count": 22,
+      "of": 24
+     }
+    }
+   },
+   "second and third": {
+    "disagree": 3,
+    "of": 24,
+    "same": {
+     "alarm": {
+      "count": 22,
+      "of": 24
+     },
+     "in_time": {
+      "count": 9,
+      "of": 10
+     },
+     "named": {
+      "count": 22,
+      "of": 24
+     }
+    }
+   }
+  },
+  "caution": false
+ },
+ "system_prompts": {
+  "model": "astra-graded",
+  "readings": {
+   "first_text": 226,
+   "second_text": 50
+  },
+  "note": "Readings of the tool's catalogue once a minute while the last 59 companies without the facts were watched. Which company had which text is not known."
+ }
+}

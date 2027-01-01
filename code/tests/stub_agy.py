@@ -17,7 +17,11 @@ if args == ["--version"]:
     print("0.0.0")
     sys.exit()
 if args == ["usage"]:
-    print(f"Gemini Models\tWeekly Limit Remaining\t{8 if how == 'low' else 92}%\tx\nGemini Models\tFive Hour Limit Remaining\t{0 if how == 'spent' else 100}%\tx\nClaude and GPT models\tWeekly Limit Remaining\t0%\t")
+    if how == "unread":
+        if os.path.exists("read-once"):
+            sys.exit("no meter")
+        open("read-once", "w").close()
+    print(f"Gemini Models\tWeekly Limit Remaining\t{5 if how == 'low' else 92}%\tx\nGemini Models\tFive Hour Limit Remaining\t{0 if how == 'spent' else 100}%\tx\nClaude and GPT models\tWeekly Limit Remaining\t0%\t")
     sys.exit()
 
 given = {a: args[i + 1] for i, a in enumerate(args[:-1]) if a.startswith("--")}
@@ -49,14 +53,20 @@ def answer(text):
 
 def call(name, **what):
     answer("x")
-    say("step_update", state="ACTIVE", step_type="tool", tool_info={"name": "call_mcp_tool", "parameters": {"ServerName": "company", "ToolName": name, "Arguments": what}})
-    return ask("tools/call", name=name, arguments=what)["result"]
+    info = {"name": "call_mcp_tool", "parameters": {"ServerName": "company", "ToolName": name, "Arguments": what}}
+    if how == "direct":
+        info = {"name": f"mcp_company_{name}", "parameters": {**what, "toolSummary": "Daily work"}}
+    say("step_update", state="ACTIVE", step_type="tool", tool_info=info)
+    result = ask("tools/call", name=name, arguments=what)["result"]
+    say("step_update", state="DONE", step_type="tool", tool_info=info)
+    return result
 
 
 def play_recorded(address, words):
     """What the program sends to its model, and what it does with the answers."""
     line = agent.split("---\n", 2)[2].strip()
-    tools = ["call_mcp_tool", "list_resources", "read_resource", "manage_task"] + (["run_command"] if how == "extra" else [])
+    ours = [f"mcp_company_{t}" for t in ("query", "note", "report", "advance")] if how == "direct" else ["call_mcp_tool"]
+    tools = [*ours, "list_resources", "read_resource", "manage_task"] + (["run_command"] if how == "extra" else [])
     note = "\n<USER_SETTINGS_CHANGE>\nMy rules.\n</USER_SETTINGS_CHANGE>" if how == "instructed" else ""
     told = [{"text": f"<USER_REQUEST>\n{words}\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-01-01T00:00:00Z.\n</ADDITIONAL_METADATA>{note}"}]
     contents = [{"role": "user", "parts": told}]
@@ -66,7 +76,7 @@ def play_recorded(address, words):
             [part] = json.loads(reply.read().decode().removeprefix("data: "))["candidates"][0]["content"]["parts"]
         if "functionCall" not in part:
             return
-        if part["functionCall"]["name"] == "call_mcp_tool":       # the real program passes it on to the server
+        if part["functionCall"]["name"] == "call_mcp_tool" and how != "direct":       # the real program passes it on to the server
             given = part["functionCall"]["args"]
             assert ask("tools/call", name=given["ToolName"], arguments=given["Arguments"])["result"]["isError"]
         uri = part["functionCall"]["args"].get("Uri")
@@ -88,8 +98,15 @@ if how == "asleep":
     time.sleep(60)
 if how == "shell":
     say("step_update", state="ACTIVE", step_type="tool", tool_info={"name": "run_command", "parameters": {}})
+    say("step_update", state="DONE", step_type="tool", tool_info={"name": "run_command", "parameters": {}})
+if how == "misnamed":
+    answer("x")
+    say("step_update", state="ACTIVE", step_type="tool", tool_info={"name": "query", "parameters": {"sql": "SELECT 1"}})
+    say("step_update", state="ERROR", step_type="tool", tool_info={"name": "query", "parameters": {}, "error": {"message": "unknown tool"}})
 if how == "broken":
-    say("result", status="ERROR", error="quota")
+    say("result", status="ERROR", error="stream lost")
+if how == "limited":
+    say("result", status="ERROR", error="5-hour usage limit reached")
 over = False
 while not over:
     assert call("query", sql="SELECT count(*) FROM headcount")["isError"] is False

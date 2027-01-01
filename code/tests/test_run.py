@@ -16,14 +16,14 @@ from fake import FakeCompanies
 from topaus_bench import results
 from topaus_bench.answers import Answers
 from topaus_bench import __main__ as command
-from topaus_bench.__main__ import only, part, spread
+from topaus_bench.__main__ import later, only, part, spread
 from topaus_bench.declared import declared, verdict
 from topaus_bench.design import KEYS, Plant, Release, families, in_turn
 from topaus_bench.investigators import DECLARES, PROGRAMS, READING, Planted, floor, reference
 from topaus_bench.signals import Watch
 from topaus_bench.reader import Linear
 from topaus_bench.record import Record
-from topaus_bench.run import Plan, run_split
+from topaus_bench.run import Breach, Plan, run_split, Spent
 from topaus_bench.same import differing, digests
 from topaus_bench.scoring import Stay, rate_at
 from topaus_bench.source import PlantRefused, Unreadable
@@ -952,3 +952,91 @@ def test_a_survey_holds_a_gap_over_a_twin_that_had_nothing(tmp_path):
     r = results.survey(out)
     assert json.loads((out / "survey.json").read_text()) == r and "the twin had none" in results.damage_table(r)
     assert results.timing_table(r) and all(row["held"] == dict.fromkeys(row["held"]) for row in r["families"] if row["family"] == family["family"]["id"])
+
+
+def test_a_used_up_budget_stops_the_run_and_is_written_down(tmp_path):
+    everyone = [f for t in in_turn(families(SIBLINGS, "sealed", b"k")) for f in t]
+    met, started = [], []
+
+    def spends(episode, shares):
+        started.append(episode.id)
+        if len(met) == 3:
+            raise Spent("95% of the week is used")
+        met.append(episode.id)
+        return acting("never")(episode, shares)
+    todo = Plan(SIBLINGS, "sealed", b"k", True, {"calm": spends}, tmp_path)
+    said = lambda: json.loads((tmp_path / "manifest.json").read_text())  # noqa: E731
+    assert run_split(FakeCompanies(), todo, everyone, {}) is False
+    # Nobody is sent after the one that found the budget used, what was finished is kept, and the run says it is not whole.
+    assert len(started) == 4 and len(list((tmp_path / "episodes" / "calm").iterdir())) == 3 and said()["stopped"] == ["calm"]
+    assert run_split(FakeCompanies(), replace(todo, models={"calm": acting("never")}), everyone, {}) and "unfinished" not in said()
+
+
+def test_a_run_that_fails_is_written_down_before_it_says_so(tmp_path):
+    everyone = [f for t in in_turn(families(SIBLINGS, "sealed", b"k")) for f in t]
+
+    def fails(episode, shares):
+        raise RuntimeError("stream lost")
+    todo = Plan(SIBLINGS, "sealed", b"k", True, {"calm": fails}, tmp_path)
+    with pytest.raises(RuntimeError, match="stream lost"):
+        run_split(FakeCompanies(), todo, everyone, {})
+    assert json.loads((tmp_path / "manifest.json").read_text())["stopped"] == ["calm"] and (tmp_path / "truth" / "key.json").exists()
+
+
+def test_a_model_asked_for_the_first_companies_is_done_when_it_met_them(tmp_path):
+    turn = in_turn(families(SIBLINGS, "sealed", b"k"))
+    all_, few = [f for t in turn for f in t], [f for t in turn[:4] for f in t]
+    todo = Plan(SIBLINGS, "sealed", b"k", True, {"calm": acting("never")}, tmp_path)
+    said = lambda: json.loads((tmp_path / "manifest.json").read_text())  # noqa: E731
+    assert run_split(FakeCompanies(), todo, all_, {})
+    (tmp_path / "STOP").touch()
+    assert not run_split(FakeCompanies(), replace(todo, models={"loud": acting("always")}), few, {}) and said()["stopped"] == ["loud"]
+    (tmp_path / "STOP").unlink()
+    assert run_split(FakeCompanies(), replace(todo, models={"loud": acting("always")}), few, {}) and "unfinished" not in said()
+    # They are the first in the run's order, whole companies, and not a sample of their own.
+    assert [f.id for f in spread(all_, 4)] == [f.id for f in few] and spread(all_, None) == all_
+
+
+def test_an_episode_the_harness_lost_is_met_again_once_and_the_record_says_so(tmp_path):
+    everyone = [f for t in in_turn(families(SIBLINGS, "sealed", b"k"))[:4] for f in t]
+    said = lambda p: json.loads(p.read_text())  # noqa: E731
+    fate = {}                       # how many times each company's episode is still to be lost, and whether its model has acted by then
+
+    def unlucky(episode, shares):
+        times, acted = fate.get(episode.id, (0, True))
+        if times:
+            fate[episode.id] = times - 1, acted
+            episode.reset()
+            if acted:
+                episode.step({"type": "query", "sql": "SELECT 1"})
+            raise RuntimeError("the pipe broke")
+        return acting("never")(episode, shares)
+    todo = Plan(SIBLINGS, "sealed", b"k", True, {"calm": unlucky}, tmp_path)
+    ids = [path.stem for f in everyone if todo.measured(f).exists() or run_split(FakeCompanies(), replace(todo, models={}), everyone, {})
+           for *_, path in todo.episodes(f, todo.pointless(f, said(todo.measured(f))))]
+    ids = list(dict.fromkeys(ids))       # the siblings of a quiet company show the same episode
+    once, twice, before = ids[:3]
+    fate |= {once: (1, True), twice: (2, True), before: (3, False)}      # the third never got as far as its model
+    for _ in range(3):
+        with pytest.raises(RuntimeError, match="pipe broke"):
+            run_split(FakeCompanies(), todo, everyone, {})
+    assert run_split(FakeCompanies(), todo, everyone, {})
+    met = {p.stem: said(p) for p in (tmp_path / "episodes" / "calm").iterdir()}
+    assert set(met) == set(ids) - {twice} and met[once]["lost_before"][0]["error"] == "RuntimeError: the pipe broke"
+    assert all("lost_before" not in e for n, e in met.items() if n != once)
+    # Lost twice, it is not met a third time: the run is whole without it and says which.
+    assert len(said(tmp_path / "lost" / "calm" / f"{twice}.json")) == 2 and said(tmp_path / "manifest.json")["lost"] == {"calm": [twice]}
+    assert not (tmp_path / "lost" / "calm" / f"{before}.json").exists()
+
+
+def test_a_foreign_tool_that_ran_stops_the_model_and_its_company_is_not_met_again(tmp_path):
+    everyone = [f for t in in_turn(families(SIBLINGS, "sealed", b"k")) for f in t]
+    met = []
+
+    def breaks_out(episode, shares):
+        met.append(episode.id)
+        raise Breach("it ran view_file")
+    todo = Plan(SIBLINGS, "sealed", b"k", True, {"calm": breaks_out}, tmp_path)
+    for _ in range(2):
+        assert run_split(FakeCompanies(), todo, everyone, {}) is False
+    assert len(met) == len(set(met)) == 2 and json.loads((tmp_path / "manifest.json").read_text())["lost"] == {"calm": sorted(met)}

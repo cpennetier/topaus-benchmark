@@ -115,7 +115,7 @@ def main() -> None:
     else:
         runs = {out: made_up(first, lean={"won": 1.0, "lost": -1.0}[asked]) if asked in ("won", "lost") else made_up(first, int(asked))}
     with tempfile.TemporaryDirectory() as folder:
-        replay.SECOND = Path(folder) / "second-run.json"
+        replay.SECOND, replay.THIRD = Path(folder) / "second-run.json", Path(folder) / "no-third-run.json"
         for where, run in runs.items():
             replay.SECOND.write_text(json.dumps(run), encoding="utf-8")
             replay.build(replay.RECORDINGS, where)

@@ -56,7 +56,9 @@ PROTOCOL = ROOT / "PROTOCOL.md"
 CHECKED = ROOT / "data" / "calibration.json"   # how far the simulator's companies resemble real ones
 TOLD_TOO = ROOT / "data" / "informed-sealed.json"  # the totals of the rival told what the models are told, on the companies of both runs
 SECOND = SITE / "second-run.json"  # the totals of the other makers' run on the same companies; read once on 26 December 2026
-FIRST = SITE / "first-run.json"    # the totals of the first run on the closed companies: no company, no day; the result's only source
+FIRST = SITE / "first-run.json"    # the totals of the first run on the closed companies: no company, no day
+THIRD = SITE / "third-run.json"    # the totals of the third: a model on the companies it had not met, and two without three facts; without this file the page tells the two runs
+TOTALS = ("first-run.json", "second-run.json", "third-run.json")        # published as they are, never as sentences
 DAYS = ROOT / "data" / "yardstick-days.json"      # how long after the start of a problem the yardstick sees it, on open companies, written by `yardstick`
 ASKED_AS = ROOT / "data" / "investigators.json"  # each investigator's model, effort and program
 BOUND = ROOT / "data" / "engine.toml"          # the one engine whose studies are shown: the release's
@@ -934,9 +936,12 @@ def build(recordings: Path, out: Path, base: str | None = None, links: Sequence[
                    "scene rule": _e(played["seen"]["rule"])}
     of = lambda path: json.loads(path.read_text(encoding="utf-8"))  # noqa: E731
     pages["first-run.json"], pages["second-run.json"] = first, second = of(FIRST), of(SECOND)
+    third = of(THIRD) if THIRD.exists() else None
+    if third:
+        pages["third-run.json"] = third
     look = second["first_look"]
     models = {m["name"] for run in (first, second) for m in run["models"].values()} | {look["rows"][look["model"]]["name"]}      # every model that the result can name
-    filled["result"] = _parts(outcome.result(first, second, of(ASKED_AS), PROBLEMS, of(TOLD_TOO), of(TRAINED), planned(), of(TRAINED_CLOSED) if TRAINED_CLOSED.exists() else None, {name: does for name, (_, does) in PROGRAMS.items()}))
+    filled["result"] = _parts(outcome.result(first, second, of(ASKED_AS), PROBLEMS, of(TOLD_TOO), of(TRAINED), planned(), of(TRAINED_CLOSED) if TRAINED_CLOSED.exists() else None, {name: does for name, (_, does) in PROGRAMS.items()}, third))
     board = {"companies": [], "rows": []}
     if SCORES.exists():
         board = json.loads(SCORES.read_text(encoding="utf-8"))
@@ -954,7 +959,7 @@ def build(recordings: Path, out: Path, base: str | None = None, links: Sequence[
         of_the_release(tried.get("engine", "none"), "the forecasts of the site", beside=True)
         filled["forecasts"] = _e(story.forecasts(tried))
     pages["index.json"] = {
-        "status": "Two kinds of numbers stand on this page. The results are the two runs on the closed companies, each read once: those companies stay closed, and none of them is shown. "
+        "status": "Two kinds of numbers stand on this page. The results are the runs on the closed companies, each read once: those companies stay closed, and none of them is shown. "
                   "Everything a visitor can play or replay is an open practice company, and its numbers are practice numbers.",
         "figure": "Fig.",
         # Whether the page has a company to play, and that it has the result.
@@ -974,8 +979,8 @@ def build(recordings: Path, out: Path, base: str | None = None, links: Sequence[
         front = _preview(front, picture[0], preview[1])
     _clear(out)
     for name, value in pages.items():
-        # The two files of totals are given as they are; the rest are sentences to be drawn.
-        write_json(out / "data" / name, value if name in ("first-run.json", "second-run.json") else unbroken_words(value))
+        # The files of totals are given as they are; the rest are sentences to be drawn.
+        write_json(out / "data" / name, value if name in TOTALS else unbroken_words(value))
     for name in FILES:
         shutil.copyfile(SITE / name, out / name)
     shutil.copytree(SITE / "vendor", out / "vendor")

@@ -10,7 +10,7 @@ Section 9 lists every rule that was changed after a development table had been s
 
 *The text was corrected after the freeze: see the entry "text only" in section 10.*
 
-*This copy differs in 19 places from the one in the private repository, where that one points to material that is not in this copy. No rule and no number differs.*
+*This copy differs in 20 places from the one in the private repository, where that one points to material that is not in this copy, or names who handled a step. No rule and no number differs.*
 
 ## 1. The question
 
@@ -1412,3 +1412,129 @@ The registered and the informed counts are those of the entry of 26 December, 20
 - **What was checked:** the registered program said of every company, on every day, what is stored for it in both runs, and its comparisons came out as both `results.json` hold them; the informed program's rows equal `data/informed-sealed.json` in every field; all 12,501 files of the first run and 12,379 of the second had the same content and the same date after as before. The key's folder was not opened. Beforehand
   the command was tried on open rehearsals; two of those trials stopped, because the two runs chosen did not hold the same companies, and because the scorer keeps no such row for a repeat meeting. No sealed file was open then.
 - The file, totals only: `data/trained-sealed.json`, SHA-256 `54887a6d2658b44632c94fdc2cbb84b3d57b520b318206877e25ce66c02a1d0d`. `python3 -m topaus_bench.learned sealed` made it. **No further program reads these companies.**
+
+**30 December 2026, 04:21 UTC, a third run: Astra on the other companies, and two models without the task parameters. Written before any episode of it.** After both sealed readings: every result of the six models on these companies was known when this was written. The first two runs are not changed, and nothing is added to their folders. No episode of this run had started.
+
+- **Two questions.**
+  - *Run A, Astra on the other companies.* What does `astra-graded` do on the companies of the list that it has not met? Section 8 sent it to the first 120 of 240, to save the subscription. This run sends it to the last 120, so that six models have met the same 228 companies.
+  - *Run B, without the task parameters.* The instructions tell every model three numbers about a change: it begins between day 120 and day 450, it makes what it strikes at least one and a half times worse, and it lasts about half a year. How much of what Opus and Astra do depends on being told them?
+- **The companies.** Run A: the last 120 in the run's order, of which 115 are expected to qualify by the rule of section 5: 56 struck, 45 of them readable, and 59 quiet. Run B: the first 120, of which 113 qualify, the ones that both models have already met with the registered instructions: 56 struck, 44 of them readable, and 57 quiet.
+  The counts follow from the two readings. All companies are drawn from the same key, by the engine and binary of section 8, and built again in new folders. Before any episode every family and every program's answer must equal the first run's by the fingerprints used for the second run; if one differs, the run stops.
+- **The investigators.** Run A: `astra-graded`, as registered. Run B: `astra-no-parameters` and `opus-no-parameters`, which are `astra-graded` and `opus-graded` with the arm `no-parameters` (`arms.py`) and no other difference. Models `gpt-6.3-astra` and `claude-opus-5-6`, effort high, asked for graded chances, the same four tools, 600 actions a watch, and the same guards:
+  150 million tokens, three hours for Codex, one hour for Claude Code.
+- **The words of Run A** are the registered ones: `prompts/watch.md`, SHA-256 `b507750f97d262bc4d4b05657aa7a46af1ca8b3967ee9e44714f187ac64d3fe7`, and `prompts/graded.md`, `25493fcf8ccdc629c7929df30e08d984f1b1a2392879749181080a95976b7d1d`.
+- **The words of Run B** are the same, but for one passage of `prompts/watch.md`. The registered passage:
+
+```text
+A change you are asked about is larger than these: from its first day, what it strikes becomes at least one and a half times
+worse, and it stays so for about half a year. If there is one, there is only one, and it begins between day 120 and day 450.
+```
+
+  becomes:
+
+```text
+A change you are asked about is larger than these: from its first day, what it strikes becomes
+worse. If there is one, there is only one.
+```
+
+  With it `prompts/watch.md` has the SHA-256 `c54f842b61c0bb0cdf72f25b37c8d06d332c1025102872344e1f316740fae2e0`. The three numbers stand nowhere else that a model can read: not in `prompts/graded.md`, the descriptions of the problems, those of the four tools, or those of the tables. The descriptions of the problems still say "from some day, for a while".
+  Everything else is still told: that about half the companies never change, that no company has two changes, how common each problem is, the error of the market figure, and how alarms are judged.
+- **The programs around the models.** Run A and Astra's half of Run B: Codex 0.180.0-alpha.5.1, the same kept copy as in the second run. Codex takes the system prompt of its model from its maker's catalogue, which can change without a new version. The second run did not record that prompt's digest, so it cannot be shown to be the same. Today it is
+  `6bdbfa82ef1a3e743aa606afc378e9ed515a1021c05737761a3614faee9af919`; if it changes during this run, the run stops and says so. Opus: the first run used Claude Code 2.1.355, which is no longer on the machine. The version there now is 2.1.358. So the two sides of Opus's comparison may differ by the command line as well as by the words, and that is said wherever the comparison is printed.
+  Whether a maker changed a model behind its unchanged name cannot be seen from here.
+- **The code.** The path that sends the makers' models to companies is that of `c1e7018e0b64cf08437c02676a6cfe8fa79cb1c4`, which ran the second run, with three additions: an arm of words for the makers' models, a way to begin after the first N companies of the list, and a stop at 92% of the week instead of 95%. The commit that runs is written below before the first episode.
+- **The measures** are those of section 5, by the alarms a model declares, as said. *Primary:* detected in time, the right problem named by the first alarm, after the start and no later than 30 days after the readable day, over the readable companies. *False alarms:* any alarm on a quiet company. *Secondary:* detected before the problem ends, over all struck companies.
+  *Delay:* the days from the readable day to a right first alarm, over the readable companies, one without a right first alarm counting as later than any other; the middle one is given, and of an even number the mean of the two middle ones.
+- **What is computed for Run A,** when it is whole:
+  - The table of the six models on the 228 companies, with Astra's two halves joined, by the scorer as it is.
+  - Astra's comparison with the registered program at Astra's own rate of false alarms, on both measures, by the scorer as it is, on 228 companies. Its rows beside the informed and the trained program are computed again by those programs' own rules, unchanged. These two are no new programs, and they are given beside the rows on 113 companies that were already read.
+  - Astra's two halves against each other, the second less the first: detected in time, false alarms, and before the end. For each, the difference of the two shares with a 95% interval from 10,000 resamples of companies, drawn within each half. *If the interval holds zero,* the halves are not shown to differ, and the joined figure stands alone. *If it does not,* both halves are printed beside every joined figure, and it is said that they differ.
+    The joined figure is printed in either case. Such an interval is no proof that the halves are equal.
+- **What is computed for Run B,** when it is whole, for each model by itself, without the parameters less with them, on the same companies:
+  - Detected in time: the difference of the shares, with a 95% interval from 10,000 resamples of companies, and McNemar's exact two-sided test on the companies that only one of the two watches detects in time.
+  - False alarms: the same on the quiet companies. Before the end: the same on all struck companies.
+  - The middle delay of both.
+  - Holm's correction over the two models, separately for each of the three measures. "Differs" is said only where the corrected p-value is below 0.05.
+- **What each outcome of Run B would mean.** *Fewer detected in time or more false alarms without the parameters:* part of that model's registered result rests on being told them, and the size of that part is the difference. *More detected or fewer false alarms:* being told them held the model back. *No difference shown:* the result is not shown to depend on them; the interval says how large a dependence remains possible, and it is not called equality.
+  No outcome changes a registered result. **What it cannot show:** each company is met once on each side, so a difference holds the model's own variation from one watch to the next as well as the words. With 44 readable companies the test sees large effects only: if every company that differs goes the same way, seven are needed for a corrected p-value below 0.05 in the smaller of the two tests. The registered program and the informed one are not compared with Run B.
+- **The order and what stops it.** Run A first, to its end; its first step is ten companies, the first ten that qualify, to measure time and price. Then Run B, both models side by side. At most four model processes at a time. On Codex nothing starts once 92% of the week is used. Opus starts nothing once 92% of Claude's week is used, unless that week ends in less than 12 hours. What runs goes on to its end, and a stopped run goes on by the same command when there is budget.
+  A result never stops a run. Lost episodes follow the rule of section 8.
+- **Nothing is read in part.** Progress is counted in episodes, minutes and tokens only. Run A is scored when Astra has met every qualifying company of the last 120, or has given one up by the rule for lost episodes. Run B is scored when both models have done the same on the first 120. A run that cannot be completed is scored on none of its companies, and that is said here. A company given up is left out of both sides of its pair and named in the count.
+- **Exploratory.** These runs were added, and their analyses fixed, after the earlier results were known: Astra's first half is known, and so is every "with" side of Run B. Nothing of a "without" side, or of Astra on the other companies, is known.
+- **The commit that runs them,** written on 30 December 2026, 05:10 UTC, before any episode: `8d9a6d2e5c32c492838a9c8aea36d11901916b6a`. Later commits may change text; the run refuses to start if `src/`, `prompts/`, `data/`, `releases/` or `config/` differ from it.
+- **The companies were built with no model** on 30 December 2026, from 04:31 to 05:08 UTC, and compared with the first run by their fingerprints: 1,056 of 1,056 families are drawn the same, the same 53 could not be built, 7,458 of 7,458 answers of programs are equal, and so are 152 of the 153 fields of what was stored of the 1,003 built. The last is the name the engine draws for a
+  family at each build. Of the last 120 companies 115 qualify, and of the first 120, 113.
+- **Added on 30 December 2026, 05:16 UTC, a control for the command line of Opus,** before any episode of Opus in this run. Astra's first ten companies were under way, and none of its answers had been read.
+  - *Why:* the two sides of Opus's comparison differ by the version of Claude Code, 2.1.355 and 2.1.358, as well as by the words.
+  - *The question:* does Opus under 2.1.358, with the registered words, differ from Opus under 2.1.355 by more than its two earlier watches of the same companies differ from each other?
+  - *What runs:* `opus-graded~3`, which is `opus-graded` with nothing changed but the version, on the first 24 companies in the run's order. All 24 qualify. In the first run Opus met them twice, as `opus-graded` and `opus-graded~2`. It runs at the start of Run B, before the companies without the parameters, under the same stop rules, and is met whole or not read.
+  - *What is compared,* company by company and by the alarms declared: whether an alarm was ever raised, which problem the first alarm named, and, in a readable company, whether the problem was detected in time. Two watches disagree on a company if any of these differs. The number of companies on which they disagree is given for the first and second watch, the first and third, and the second and third, with the agreement on each of the three points.
+  - *How it is read:* it is descriptive, and no test is made. If the third watch disagrees with the first, and also with the second, on at least three companies more than those two disagree with each other, Opus's comparison with and without the parameters is printed with the caution that the version may be part of the difference. Otherwise the difference of version is stated in one sentence.
+    24 companies cannot show that the versions are the same. The third watch enters no table of results.
+- **Added at the same time, how Astra's rows beside the other two programs are computed.** What the informed and the trained program say of these companies was saved when they read them once (entries of 26 December, 20:14 UTC, and 27 December, 17:44 UTC), on every quiet company and every changed one that a model met, so also on those that Astra meets now. No program reads a company again. Their levels and the lists that match a rate are the ones of those readings;
+  for the trained program the list of 249 companies decides, and the older one stands beside it. Two things must hold, or nothing is written: the registered program's saved answers equal those stored with the companies, and Opus's rows, computed by the same command, come out as they were read. The code that scores is committed after the code that runs, and the run's code is not touched by it.
+- **Added on 30 December 2026, 23:51 UTC, how Astra's companies without the parameters are finished,** before any of the 59 that are left. No answer of Run B has been read, by anyone or any program: Opus's 113 companies and its control of 24 are whole, and Astra stopped at 54 of 113.
+  - *What happened:* on 30 December 2026 at 19:24 and 19:29 UTC the run's watch read another system prompt for `gpt-6.3-astra` in Codex's catalogue, with the SHA-256 `b4ebd8a627f1b0f835921e1f103aff91e58d16095183f77882dba6cac395c620` (15,852 characters), and Astra's side started nothing more, as written above. The same digest was read again at 19:47 UTC, and the processes set aside for Astra went to Opus.
+    At about 23:50 UTC three readings within one minute gave the registered digest twice and the other one once. So the catalogue serves two texts in turn, and not one after the other. No copy of the registered text was kept, only its digest, so the two cannot be compared.
+  - *What cannot be known:* the code reads the prompt at the start of each episode and sends it, and does not store its digest with the episode. The watch read the catalogue every five minutes and stopped only on two other readings in a row. So for no episode of Astra in this run, in Run A or in Run B, can it be shown which of the two texts it had. The sentence above, that the run stops if the prompt changes, held only from 19:29 UTC.
+  - *What runs:* the 59 companies that are left, as `astra-no-parameters`, by the same code, programs, order and stop rules. The run accepts either of the two digests named here and stops on a third. Each reading of the watch, once a minute, is kept in `prompt-seen.log` with its time, so the share of each text during these hours is known, though not the text of any one episode.
+  - *How it is read:* Astra's comparison with and without the parameters is computed on the 113 companies as written above, and printed with this caution in one sentence: Codex served two system prompts in turn during the third run, and which episode had which is not known. Beside it stand the same figures for the 54 companies met before 19:29 UTC and for the 59 met after this entry, without a test between them. The comparison of Opus does not pass through Codex and is not touched by this.
+  - *A fault of the run's script, found now:* at the end of Run B it wrote that the run was whole though Astra's side had been handed over at 54, because one variable was used for two things. The mark was removed before anything was read, and the script was corrected. The scripts of the run live beside its results and are not part of the committed code.
+
+- **Added on 31 December 2026, 04:36 UTC, a fault in the code that reads Run B, repaired before the comparison is read.** Run B is whole: 113 of 113 companies for each model without the parameters, none given up, and Opus's control of 24. Run A and Opus's control have been computed. The comparison with and without the parameters has not: the step stopped before reading anything, and no figure of it exists.
+  - *The fault:* the code required each watch without the parameters to have met every company that the same model's registered watch met. Opus's registered watch met 228 companies and Run B is its first 113, as this entry of the third run says ("the first 120, of which 113 qualify, the ones that both models have already met with the registered instructions"). So the code refused Opus. The test written with it had only one model, whose two watches met the same list, and could not see this.
+  - *The repair:* the list is the companies that every model of the pairs met with the registered words. Each watch without the parameters must have met, or given up, exactly that list, and is refused otherwise before anything is read. Nothing else in the computation changes. A test with two models, one of which met more with the registered words, fails on the old code and passes on the new.
+  - *Astra's two parts:* the entry of 30 December, 23:51 UTC, promises the same figures for the companies Astra met before 19:29 UTC and for those met after it. The code had no way to compute them. It now takes a list of companies and gives the same figures on those alone, once the pairs are whole on the whole list. The two lists are made from the time each episode's file was last written, 54 before and 59 after; if the counts are other, nothing is computed. These figures are descriptive, as written: no test is made between the two parts, and the p-values printed with them decide nothing.
+  - *The system prompts, as counted:* of the readings of Codex's system prompt kept in `prompt-seen.log` from 30 December, 23:52 UTC, to the end of the run, 226 gave the registered text and 50 the other. Which episode had which is still not known.
+  - *Corrected on 31 December 2026, 04:37 UTC, before Astra's two parts are computed; the words above stay as they were pushed.* The comparison on the 113 companies has been computed. The two parts have not: cut at 19:29 UTC, the files give 51 and 62, so nothing was computed, as written. The reason is that three of the 54 episodes had started before the stop of 19:29 and ended between 19:37 and 19:39 UTC. The 54 are the companies met before the hand-over; the 59 are those met after the entry of 30 December, 23:51 UTC, the first of which ended on 31 December at 00:01 UTC. The cut is therefore that entry's time, 23:51 UTC. No episode's file was written between 19:39 and 00:01 UTC.
+
+**1 January 2027, 06:08 UTC, the third run, as read.** Exploratory: decided after both earlier readings. It was read on 31 December 2026, from 04:28 to 04:38 UTC, once it was whole. Run A and Opus's control were read by the scorer at commit `0a3f02b3cb574f8334571762cde1fcf8d0dc37cb`, and Run B by `31f2c5899fe2095d5034633f39d1d76f8809e6fd`, after the repair of 31 December, 04:36 UTC. This entry only writes down what was read then; nothing is computed for it. The first two runs stand as they were read.
+
+| What | Value |
+| :-- | :-- |
+| SHA-256 of the joined `results.json` | `a3b95933f0cc01449220d7bc1d424e9d233e8fcaa10d6edc8d37c56c77d76c7e` |
+| SHA-256 of `six-models.txt` | `a0fc0d5b3b962f44d7b72b7cab7f6729a20ab53c4e4e7c52a2af18c641cdd05b` |
+| SHA-256 of `astra-beside-the-baselines.json` | `19dd767f32f7a885236909028ef15b63585423d1b9a7435e6da257ca82598715` |
+| SHA-256 of `astra-halves.json` | `008b3480087276a13ebc6ff7780addc5c15ec8a65db2592c58411cca031b031c` |
+| SHA-256 of `opus-control.json` | `2c35164c4b8f374644111b41ead554569a09ca79ce6cfa488552a6d0b095d867` |
+| SHA-256 of `without-parameters.json` | `e4e5bf26680c666d122c3e568f5f46255d316a3c4dd360aae45c6b5df83f1412` |
+| SHA-256 of `astra-without-parameters-before.json` | `413c2214b25b71e1eaebda6049c80510378d3ed302d23d158bd0658cd91152c3` |
+| SHA-256 of `astra-without-parameters-after.json` | `326b5f8eddd81a97f12229a37c79a22883d93bb7007fb76bc48c0f64d6045583` |
+
+- **The episodes:** Astra met the 115 companies of the last 120, and each of the two models without the parameters the 113 of the first 120. None was given up. In the joined table Astra has 228 watches, all to the last day.
+- **The six models on the same 228 companies:**
+
+| Model | In time, of 89 | Before the end, of 112 | False alarms, of 116 |
+| :-- | --: | --: | --: |
+| Opus | 69 | 92 | 15 |
+| Sonnet | 59 | 84 | 25 |
+| Haiku | 25 | 32 | 98 |
+| Sol | 64 | 84 | 15 |
+| Astra | 70 | 93 | 8 |
+| Luna | 24 | 29 | 101 |
+| The registered program, at its frozen level | 48 | 83 | 9 |
+
+- **Astra beside the three programs,** each at Astra's own rate of false alarms, in time, over the 89 readable companies. The other five models' rows are those of the entries of 25, 26 and 27 December.
+
+| The program | Astra | The program | Its false alarms, of 116 | Difference, in points, with its 95% interval |
+| :-- | --: | --: | --: | :-- |
+| The registered program | 70 | 40 | 5 | +34 (+17 to +52) |
+| The informed program | 70 | 46 | 9 | +27 (+11 to +48) |
+| The trained program, set on the 249 companies, which decides | 70 | 67 | 11 | +3 (-8 to +24) |
+| The trained program, set on the older list of 244 | 70 | 72 | 13 | -2 (-11 to +8) |
+
+  Before the end, over the 112 struck ones: 93 against 75, +16 (+4 to +28); against 80, +12 (+1 to +25); against 94, -1 (-10 to +11); and on the older list against 98, -4 (-11 to +3).
+- **The word beside the trained program** is now the same for Opus and for Astra: not shown to differ from it; the lead is over the untrained programs only. Opus's row is unchanged: 69 against 74, -6 (-13 to +7). Astra's row of 27 December, on its first 113 companies, 37 against 27 of 44, stands as it was read, and no lead is claimed from it. The trained program has its rates from the healthy versions of 244 development companies, and its levels from their healthy and affected versions.
+- **Astra's two parts,** the first 113 companies and the other 115, the second less the first: in time 37 of 44 and 33 of 45, -11 points (-27 to +5); before the end 47 of 56 and 46 of 56, -2 (-16 to +13); false alarms 2 of 57 and 6 of 59, +7 (-2 to +15). Every interval holds zero, so the parts are not shown to differ, and the joined figure stands alone as the entry says. That is no proof that they are equal. The middle delay is 3.5 days and 3 days.
+- **Without the task parameters,** on the same 113 companies, 44 of them readable:
+
+| Model | In time, with | Without | Difference, in points | Corrected p | False alarms, of 57, with | Without | Before the end, of 56, with | Without | Middle delay, with | Without |
+| :-- | --: | --: | :-- | --: | --: | --: | --: | --: | --: | --: |
+| Opus | 36 | 35 | -2 (-11 to +7) | 1.00 | 8 | 7 | 45 | 43 | 8 | 8 |
+| Astra | 37 | 33 | -9 (-18 to -2) | 0.25 | 2 | 4 | 47 | 45 | 3.5 | 8 |
+
+  No corrected p-value is below 0.05 on any of the three measures, so neither model is shown to differ. Astra's interval in time leaves zero out and its test does not: four companies were in time only with the parameters, and none only without. The intervals say how large a dependence remains possible. It is not called equality.
+- **The caution on Astra, in one sentence:** Codex served two system prompts in turn during the third run, and which episode had which is not known. It holds for the 115 companies of Run A and for the 113 without the parameters. The digest of the prompt of the second run, which met the first 113 with the registered words, was not recorded.
+- **Astra's two parts of Run B,** descriptive: on the 54 companies met before the stop, 17 of 20 in time with the parameters and 14 without, and false alarms 1 and 2 of 27; on the 59 met after it, 20 and 19 of 24, and false alarms 1 and 2 of 30.
+- **Opus's control for the version of Claude Code,** 24 companies: the first two watches disagree on 2, the first and the third on 3, the second and the third on 3. The rule asks for three more than the first two on both sides, so the caution is not printed. The two sides of Opus's comparison ran in versions 2.1.355 and 2.1.358, and 24 companies cannot show that these are the same.
+- **The totals, for the site:** `site/third-run.json`, SHA-256 `13fc621b4cad1d5e64f92fd0b4261bcd243c07be94de510923210943aa457ba2`. It holds no company, no day and no answer.

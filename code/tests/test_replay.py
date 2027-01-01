@@ -371,8 +371,8 @@ def test_the_explained_case_follows_the_registered_rule(run):
     assert chosen == delays[(len(delays) - 1) // 2][1]
 
 
-# What the build writes besides the cases: the study of decisions in its two files, and the totals of the first run.
-AFTER = 2 * replay.ROADS.exists() + 2      # and the totals of the two runs
+# What the build writes besides the cases: the study of decisions in its two files, and the totals of the runs on the closed companies.
+AFTER = 2 * replay.ROADS.exists() + len(replay.TOTALS)
 
 
 def build(run, chosen, names, tmp_path):

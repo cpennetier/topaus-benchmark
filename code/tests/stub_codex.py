@@ -23,6 +23,7 @@ if args == ["debug", "models"]:
 config = [args[i + 1] for i, a in enumerate(args) if a == "-c"]
 address = next((c.split('base_url="')[1].split('"')[0] for c in config if "base_url" in c), None)
 thread: dict = {}
+signed_in = False
 
 
 def say(**message):
@@ -92,9 +93,12 @@ while message := heard():
         thread = given
         answer = {"model": given["model"], "reasoningEffort": given["config"]["model_reasoning_effort"], "instructionSources": [], "thread": {"id": "t"}}
     elif method == "account/read":
+        signed_in = True
         answer = {"account": {"type": "apiKey" if how == "key" else "chatgpt"}}
     elif method == "account/rateLimits/read":
-        answer = {"rateLimits": {"primary": {"usedPercent": 92 if how == "spent" else 64}, "credits": {"balance": "0"}}}
+        answer = {"rateLimits": {"primary": {"usedPercent": 95 if how == "spent" else 64}, "credits": {"balance": "0"}}}
+    if how == "unread" and method == "account/rateLimits/read" and not signed_in:       # the last reading, by a program of its own
+        sys.exit("no meter")
     if how == "deaf" and method == "account/read":
         time.sleep(60)
     if "id" in message:
@@ -105,7 +109,10 @@ while message := heard():
         if address:
             request(words)
         elif how == "broken":
-            say(method="turn/completed", params={"turn": {"status": "failed", "error": "usage limit reached"}})
+            say(method="turn/completed", params={"turn": {"status": "failed", "error": {"message": "stream lost", "codexErrorInfo": "serverOverloaded"}}})
+            continue
+        elif how == "limited":
+            say(method="turn/completed", params={"turn": {"status": "failed", "error": {"message": "come back later", "codexErrorInfo": "usageLimitExceeded"}}})
             continue
         elif count == 1:
             play(words)
